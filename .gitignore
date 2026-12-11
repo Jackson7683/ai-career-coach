@@ -23,3 +23,4 @@ resources/*.json
 node_modules/
 .turbo/
 apps/web/dist/
+*.tsbuildinfo
