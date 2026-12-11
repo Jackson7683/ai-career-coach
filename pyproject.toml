@@ -1,0 +1,16 @@
+[project]
+name = "ai-coach"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "google-api-python-client>=2.204.1",
+    "google-auth>=2.63.5",
+]
+
+[tool.uv]
+no-build = true   # only prebuilt wheels; resolver backtracks to versions with Intel-Mac wheels
+required-environments = [
+    "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]

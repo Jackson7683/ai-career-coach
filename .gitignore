@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets (never commit)
+.env
+.env.local
+.env.*.local
+resources/*.json
+*service-account*.json
+
+# macOS
+.DS_Store
