@@ -22,3 +22,8 @@ Newest entry at the bottom. Append one entry each time you finish a piece of wor
 - **Changed:** Pushed the local scaffold: `docs/BLUEPRINT.md` (architecture & build blueprint), `tasks.md`, uv Python project (`pyproject.toml`, `uv.lock`, Intel-Mac wheel-only config), `scripts/sync_tasks_to_sheet.py`. Merged the stack layout and hard engineering rules into `CLAUDE.md`.
 - **Next:** Fill in `docs/ARCHITECTURE.md` and `README.md` (currently empty); start the monorepo scaffold per `CLAUDE.md` Stack section.
 - **Open decisions:** Whether `docs/BLUEPRINT.md` serves as Gemini's handover or `docs/handover.md` still gets its own content.
+
+### 2026-12-11 — Claude (claude.ai project thread)
+- **Changed:** Synced `main` with remote (ff3a6db), created branch `claude/project-thread-onyr3w`, ran `uv sync --locked`: the 2 declared deps (`google-api-python-client`, `google-auth`) and their transitive deps installed on Python 3.13; `uv.lock` unchanged; `main.py` runs and `scripts/sync_tasks_to_sheet.py` compiles.
+- **Next:** P1-1 (monorepo + Docker stack). The stack deps (FastAPI, LangGraph, Airflow, React, etc.) are not declared yet; they get added as part of P1-1.
+- **Open decisions:** Remote has both `main` and `master` at the same commit; pick one and delete the other. `sync_tasks_to_sheet.py` defaults to `TASKS.md` but the file is `tasks.md` (works on macOS, fails on Linux/CI).
