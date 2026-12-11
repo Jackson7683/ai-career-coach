@@ -1,0 +1,19 @@
+{
+  "name": "ai-career-coach",
+  "private": true,
+  "packageManager": "npm@10.9.9",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "stack:up": "docker compose -f infra/docker-compose.yml --env-file .env up -d --wait",
+    "stack:down": "docker compose -f infra/docker-compose.yml --env-file .env down"
+  },
+  "devDependencies": {
+    "turbo": "^2"
+  }
+}

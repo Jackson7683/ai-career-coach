@@ -1,4 +1,4 @@
-"""Sync task statuses from TASKS.md to the Google Sheets Jira tracker.
+"""Sync task statuses from tasks.md to the Google Sheets Jira tracker.
 
 Dependencies:
     pip install google-api-python-client google-auth
@@ -26,7 +26,7 @@ SPREADSHEET_ID = os.getenv(
     "19y75ZaNyHCE48NDKCba2HWHoxzi0oZ6tzD3vZIJ1djk",
 )
 SHEET_NAME = os.getenv("TRACKER_SHEET_NAME", "Phase 1 & 2 Backlog")
-TASKS_FILE = Path(os.getenv("TASKS_MD_PATH", "TASKS.md"))
+TASKS_FILE = Path(os.getenv("TASKS_MD_PATH", "tasks.md"))
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
 
 CHECKBOX_TO_STATUS = {

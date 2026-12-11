@@ -1,0 +1,11 @@
+[project]
+name = "mcp-resume-parser"
+version = "0.1.0"
+description = "MCP server: deterministic PDF/DOCX resume parser."
+requires-python = ">=3.13"
+dependencies = []
+
+[tool.uv]
+# Virtual member: root sets no-build = true (wheels only), which blocks building
+# local packages, so this member is not installed. Run its code with src/ on PYTHONPATH.
+package = false

@@ -1,12 +1,22 @@
 [project]
 name = "ai-coach"
 version = "0.1.0"
-description = "Add your description here"
+description = "AI Job-Matching & Skill-Graph Career Coach (workspace root)"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "google-api-python-client>=2.204.1",
     "google-auth>=2.63.5",
+]
+
+[tool.uv.workspace]
+members = [
+    "apps/api",
+    "pipelines",
+    "mcp_servers/job_fetcher",
+    "mcp_servers/resume_parser",
+    "mcp_servers/ats_scorer",
+    "evals",
 ]
 
 [tool.uv]
