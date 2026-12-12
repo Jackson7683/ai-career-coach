@@ -65,6 +65,8 @@ Airflow UI login: `admin` / `AIRFLOW_ADMIN_PASSWORD` from `.env`. DAGs are mount
 
 **uv workspace note:** workspace members are normal installable packages (hatchling, `src/` layout), so `import api`, `import job_fetcher` etc. work after `uv sync --all-packages`. To protect the Intel Mac, `[tool.uv] no-build-package` in the root `pyproject.toml` holds heavy native libraries (numpy, torch, pydantic-core, psycopg, grpcio, …) to prebuilt wheels: uv never compiles them, so it picks a version with a darwin-x86_64 wheel or fails at lock time. When you add a dependency with native code, add it to that list.
 
+**Blueprint folders vs. Python packages:** all folders from the `docs/BLUEPRINT.md` repo tree exist (empty ones hold a `.gitkeep`). Python code lives inside each member's package, so the blueprint's `apps/api/src/agents/` is `apps/api/src/api/agents/` (same for `cache`, `core`, `guardrails`, `routes`) and `pipelines/transform/` is `pipelines/src/pipelines/transform/`. Import them as `api.agents`, `pipelines.transform`.
+
 ## Conventions
 
 - **Branches:** `type/task-id-short-description`, e.g. `feature/p1-1-monorepo-docker-stack`, `fix/p1-3-dedup-hash`. Branch from an up-to-date `main`.
