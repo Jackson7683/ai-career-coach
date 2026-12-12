@@ -9,7 +9,7 @@
   - Set up Turborepo + UV workspace (`apps/api`, `apps/web`, `pipelines`, `ontology`, `mcp_servers`, `evals`, `infra`); configure `infra/docker-compose.yml` (Postgres+`pgvector`, Neo4j, Redis, LocalStack S3, Airflow), `.env.example`, and `CLAUDE.md`.
   - **AC**: `docker compose up` passes healthchecks for all 5 services.
 
-- [~] **P1-2** | **Build Public ATS Connectors (`mcp-job-fetcher`)** (`P0`, `5 pts`, Owner: `Claude Code`, Deps: `P1-1`)
+- [x] **P1-2** | **Build Public ATS Connectors (`mcp-job-fetcher`)** (`P0`, `5 pts`, Owner: `Claude Code`, Deps: `P1-1`)
   - Implement MCP server & Python connectors for Greenhouse, Lever, Ashby JSON APIs + manual JD URL/PDF upload.
   - **AC**: Returns sanitized Pydantic `JobPosting` schema for `>= 3` ATS boards (zero LinkedIn scraping).
 
