@@ -63,7 +63,7 @@ npm run stack:down              # stop (add `-v` to the compose command to wipe 
 
 Airflow UI login: `admin` / `AIRFLOW_ADMIN_PASSWORD` from `.env`. DAGs are mounted from `pipelines/dags`. Connection ids `warehouse_postgres` and `aws_localstack` are preset via env.
 
-**uv workspace note:** the root sets `no-build = true` (wheels only, for Intel-Mac), which also blocks building local packages. So workspace members are *virtual* (`[tool.uv] package = false`): their dependencies are installed, their code is not. Run member code with its `src/` on `PYTHONPATH` (or from its Docker image).
+**uv workspace note:** workspace members are normal installable packages (hatchling, `src/` layout), so `import api`, `import job_fetcher` etc. work after `uv sync --all-packages`. To protect the Intel Mac, `[tool.uv] no-build-package` in the root `pyproject.toml` holds heavy native libraries (numpy, torch, pydantic-core, psycopg, grpcio, …) to prebuilt wheels: uv never compiles them, so it picks a version with a darwin-x86_64 wheel or fails at lock time. When you add a dependency with native code, add it to that list.
 
 ## Conventions
 

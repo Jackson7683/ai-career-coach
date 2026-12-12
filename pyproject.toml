@@ -20,7 +20,17 @@ members = [
 ]
 
 [tool.uv]
-no-build = true   # only prebuilt wheels; resolver backtracks to versions with Intel-Mac wheels
+# Wheels only for heavy native libraries: uv never compiles these from source,
+# so the resolver backtracks to versions that ship Intel-Mac (darwin x86_64)
+# wheels, or fails fast. Our own workspace packages still build normally.
+# Add a package here when it has native code and spotty Intel-Mac wheels.
+no-build-package = [
+    "numpy", "scipy", "pandas", "pyarrow",
+    "torch", "tokenizers", "safetensors", "tiktoken",
+    "pydantic-core", "jiter", "orjson", "rpds-py",
+    "psycopg-binary", "psycopg2-binary", "asyncpg",
+    "grpcio", "cryptography", "lxml", "uvloop", "httptools", "watchfiles",
+]
 required-environments = [
     "sys_platform == 'darwin' and platform_machine == 'x86_64'",
 ]

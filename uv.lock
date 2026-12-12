@@ -42,7 +42,7 @@ requires-dist = [
 [[package]]
 name = "api"
 version = "0.1.0"
-source = { virtual = "apps/api" }
+source = { editable = "apps/api" }
 
 [[package]]
 name = "certifi"
@@ -334,7 +334,7 @@ wheels = [
 [[package]]
 name = "evals"
 version = "0.1.0"
-source = { virtual = "evals" }
+source = { editable = "evals" }
 
 [[package]]
 name = "google-api-core"
@@ -432,17 +432,17 @@ wheels = [
 [[package]]
 name = "mcp-ats-scorer"
 version = "0.1.0"
-source = { virtual = "mcp_servers/ats_scorer" }
+source = { editable = "mcp_servers/ats_scorer" }
 
 [[package]]
 name = "mcp-job-fetcher"
 version = "0.1.0"
-source = { virtual = "mcp_servers/job_fetcher" }
+source = { editable = "mcp_servers/job_fetcher" }
 
 [[package]]
 name = "mcp-resume-parser"
 version = "0.1.0"
-source = { virtual = "mcp_servers/resume_parser" }
+source = { editable = "mcp_servers/resume_parser" }
 
 [[package]]
 name = "opentelemetry-api"
@@ -459,7 +459,7 @@ wheels = [
 [[package]]
 name = "pipelines"
 version = "0.1.0"
-source = { virtual = "pipelines" }
+source = { editable = "pipelines" }
 
 [[package]]
 name = "proto-plus"
