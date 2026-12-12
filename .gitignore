@@ -18,3 +18,9 @@ resources/*.json
 
 # macOS
 .DS_Store
+
+# Node / Turborepo
+node_modules/
+.turbo/
+apps/web/dist/
+*.tsbuildinfo

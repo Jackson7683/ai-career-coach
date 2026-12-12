@@ -1,0 +1,115 @@
+# Local development stack (P1-1). Run from the repo root:
+#   cp .env.example .env
+#   docker compose -f infra/docker-compose.yml --env-file .env up -d --wait
+# `--wait` returns once every service reports healthy.
+
+name: career-coach
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-coach}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-coach_local_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-career_coach}
+      AIRFLOW_DB: ${AIRFLOW_DB:-airflow}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  neo4j:
+    image: neo4j:5-community
+    environment:
+      NEO4J_AUTH: ${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:-neo4j_local_pw}
+      NEO4J_server_memory_heap_max__size: 1G
+    ports:
+      - "${NEO4J_HTTP_PORT:-7474}:7474"
+      - "${NEO4J_BOLT_PORT:-7687}:7687"
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:7474 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  localstack:
+    image: localstack/localstack:4.9
+    environment:
+      SERVICES: s3
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+      S3_RAW_BUCKET: ${S3_RAW_BUCKET:-career-coach-raw}
+    ports:
+      - "${LOCALSTACK_PORT:-4566}:4566"
+    volumes:
+      - ./localstack/init-s3.sh:/etc/localstack/init/ready.d/init-s3.sh:ro
+    healthcheck:
+      # Healthy only after S3 is up AND the ready hook (bucket creation) has finished.
+      test: ["CMD-SHELL", "curl -sf localhost:4566/_localstack/init/ready | grep -q '\"completed\": true'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  airflow:
+    image: apache/airflow:3.1.8
+    command: standalone
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-coach}:${POSTGRES_PASSWORD:-coach_local_pw}@postgres:5432/${AIRFLOW_DB:-airflow}
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: admin:admin
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/simple_auth_manager_passwords.json
+      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-admin_local_pw}
+      # Connections the DAGs will use (P1-4)
+      AIRFLOW_CONN_WAREHOUSE_POSTGRES: postgresql://${POSTGRES_USER:-coach}:${POSTGRES_PASSWORD:-coach_local_pw}@postgres:5432/${POSTGRES_DB:-career_coach}
+      AIRFLOW_CONN_AWS_LOCALSTACK: aws://test:test@/?endpoint_url=http%3A%2F%2Flocalstack%3A4566&region_name=${AWS_DEFAULT_REGION:-us-east-1}
+    entrypoint: >
+      bash -c 'echo "{\"admin\": \"$${AIRFLOW_ADMIN_PASSWORD}\"}" > /opt/airflow/simple_auth_manager_passwords.json
+      && exec /entrypoint "$$@"' --
+    ports:
+      - "${AIRFLOW_PORT:-8080}:8080"
+    volumes:
+      - ../pipelines/dags:/opt/airflow/dags
+    healthcheck:
+      # Healthy when the API server answers and the metadata DB and scheduler report healthy.
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import json, urllib.request
+          h = json.load(urllib.request.urlopen("http://localhost:8080/api/v2/monitor/health", timeout=5))
+          assert h["metadatabase"]["status"] == "healthy" and h["scheduler"]["status"] == "healthy", h
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
+
+volumes:
+  postgres_data:
+  neo4j_data:
+  redis_data:

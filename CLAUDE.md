@@ -43,9 +43,33 @@ Jie (owner) collaborates with three AI agents that don't share context directly:
 3. Zero-hallucination guardrails: enforce Neo4j `EXCLUDES` edges and wrap all external JD text in `<untrusted_job_description>` tags.
 4. Never commit `.env.local` or secret keys.
 
+## Local setup
+
+```bash
+uv sync --all-packages          # Python workspace (root + apps/api, pipelines, mcp_servers/*, evals)
+npm install                     # JS workspace (apps/web) + Turborepo
+cp .env.example .env            # local-only defaults for the Docker stack
+npm run stack:up                # docker compose up -d --wait: returns when all 5 services are healthy
+npm run stack:down              # stop (add `-v` to the compose command to wipe volumes)
+```
+
+| Service | Image | Host port | Healthcheck |
+| --- | --- | --- | --- |
+| Postgres + pgvector | `pgvector/pgvector:pg17` | 5432 | `pg_isready`; init creates `vector` extension and `airflow` DB |
+| Neo4j | `neo4j:5-community` | 7474 / 7687 | HTTP 7474 |
+| Redis | `redis:7-alpine` | 6379 | `redis-cli ping` |
+| LocalStack (S3) | `localstack/localstack:4.9` | 4566 | init hook done; creates `career-coach-raw` bucket |
+| Airflow | `apache/airflow:3.1.8` (standalone, LocalExecutor) | 8080 | `/api/v2/monitor/health` (DB + scheduler) |
+
+Airflow UI login: `admin` / `AIRFLOW_ADMIN_PASSWORD` from `.env`. DAGs are mounted from `pipelines/dags`. Connection ids `warehouse_postgres` and `aws_localstack` are preset via env.
+
+**uv workspace note:** workspace members are normal installable packages (hatchling, `src/` layout), so `import api`, `import job_fetcher` etc. work after `uv sync --all-packages`. To protect the Intel Mac, `[tool.uv] no-build-package` in the root `pyproject.toml` holds heavy native libraries (numpy, torch, pydantic-core, psycopg, grpcio, …) to prebuilt wheels: uv never compiles them, so it picks a version with a darwin-x86_64 wheel or fails at lock time. When you add a dependency with native code, add it to that list.
+
 ## Conventions
 
-_TBD (branch naming, code style, testing, commit messages)._
+- **Branches:** `type/task-id-short-description`, e.g. `feature/p1-1-monorepo-docker-stack`, `fix/p1-3-dedup-hash`. Branch from an up-to-date `main`.
+- **Task tracking:** when starting a task, mark it `[/]` in `tasks.md` and run `uv run python scripts/sync_tasks_to_sheet.py` (needs `GOOGLE_SERVICE_ACCOUNT_JSON` or `GOOGLE_APPLICATION_CREDENTIALS`). Mark `[~]` when its PR is open, `[x]` when merged, and sync again.
+- _TBD: code style, testing, commit messages._
 
 ## Ownership
 
