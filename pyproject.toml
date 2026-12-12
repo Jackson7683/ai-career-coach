@@ -34,3 +34,9 @@ no-build-package = [
 required-environments = [
     "sys_platform == 'darwin' and platform_machine == 'x86_64'",
 ]
+
+[dependency-groups]
+dev = ["pytest>=8.4"]
+
+[tool.pytest.ini_options]
+testpaths = ["mcp_servers/job_fetcher/tests"]
