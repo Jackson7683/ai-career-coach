@@ -22,8 +22,8 @@ from pypdf import PdfReader
 from job_fetcher.connectors import ashby, greenhouse, lever
 from job_fetcher.connectors.base import ConnectorError
 from job_fetcher.http import make_client
-from job_fetcher.models import JobPosting, JobSource
-from job_fetcher.sanitize import clean_plain_text, html_to_text
+from pipelines.transform.models import JobPosting, JobSource
+from pipelines.transform.sanitize import clean_plain_text, html_to_text
 
 BLOCKED_DOMAINS = ("linkedin.com", "lnkd.in", "indeed.com", "glassdoor.com")
 MAX_BYTES = 5 * 1024 * 1024

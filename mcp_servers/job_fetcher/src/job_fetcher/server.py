@@ -12,7 +12,7 @@ from mcp.server.mcpserver import MCPServer
 
 from job_fetcher.connectors import ashby, greenhouse, lever
 from job_fetcher.manual import fetch_job_from_url, parse_job_pdf
-from job_fetcher.models import JobPosting
+from pipelines.transform.models import JobPosting
 
 mcp = MCPServer(
     name="job-fetcher",

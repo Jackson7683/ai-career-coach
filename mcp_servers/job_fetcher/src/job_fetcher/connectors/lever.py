@@ -15,8 +15,8 @@ import httpx
 from job_fetcher.connectors.base import (
     ConnectorError, check_slug, get_json, none_if_blank, parse_datetime, workplace_from,
 )
-from job_fetcher.models import Compensation, JobPosting, JobSource
-from job_fetcher.sanitize import clean_plain_text, html_to_text
+from pipelines.transform.models import Compensation, JobPosting, JobSource
+from pipelines.transform.sanitize import clean_plain_text, html_to_text
 
 BASE_URL = "https://api.lever.co/v0/postings"
 EU_BASE_URL = "https://api.eu.lever.co/v0/postings"

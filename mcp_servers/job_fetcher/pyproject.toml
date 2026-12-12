@@ -6,9 +6,13 @@ requires-python = ">=3.13"
 dependencies = [
     "httpx>=0.28",
     "mcp>=2.3",
+    "pipelines",
     "pydantic>=2.11",
     "pypdf>=6.0",
 ]
+
+[tool.uv.sources]
+pipelines = { workspace = true }
 
 [project.scripts]
 mcp-job-fetcher = "job_fetcher.server:main"

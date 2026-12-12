@@ -14,8 +14,8 @@ import httpx
 from job_fetcher.connectors.base import (
     ConnectorError, check_slug, get_json, none_if_blank, parse_datetime, workplace_from,
 )
-from job_fetcher.models import Compensation, JobPosting, JobSource
-from job_fetcher.sanitize import html_to_text
+from pipelines.transform.models import Compensation, JobPosting, JobSource
+from pipelines.transform.sanitize import html_to_text
 
 BASE_URL = "https://boards-api.greenhouse.io/v1/boards"
 

@@ -6,7 +6,7 @@ import pytest
 
 from job_fetcher.connectors import ConnectorError, ashby, greenhouse, lever
 from job_fetcher.http import make_client
-from job_fetcher.models import JobPosting, JobSource, WorkplaceType
+from pipelines.transform.models import JobPosting, JobSource, WorkplaceType
 
 RAW = Path(__file__).resolve().parents[1] / "samples" / "raw"
 

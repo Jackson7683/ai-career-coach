@@ -9,7 +9,7 @@ from typing import Any
 import httpx
 
 from job_fetcher.http import make_client
-from job_fetcher.models import WorkplaceType
+from pipelines.transform.models import WorkplaceType
 
 _SLUG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$")
 

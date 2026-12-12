@@ -634,6 +634,7 @@ source = { editable = "mcp_servers/job_fetcher" }
 dependencies = [
     { name = "httpx" },
     { name = "mcp" },
+    { name = "pipelines" },
     { name = "pydantic" },
     { name = "pypdf" },
 ]
@@ -642,6 +643,7 @@ dependencies = [
 requires-dist = [
     { name = "httpx", specifier = ">=0.28" },
     { name = "mcp", specifier = ">=2.3" },
+    { name = "pipelines", editable = "pipelines" },
     { name = "pydantic", specifier = ">=2.11" },
     { name = "pypdf", specifier = ">=6.0" },
 ]
@@ -689,6 +691,12 @@ wheels = [
 name = "pipelines"
 version = "0.1.0"
 source = { editable = "pipelines" }
+dependencies = [
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pydantic", specifier = ">=2.11" }]
 
 [[package]]
 name = "pluggy"

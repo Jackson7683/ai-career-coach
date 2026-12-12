@@ -39,4 +39,5 @@ required-environments = [
 dev = ["pytest>=8.4"]
 
 [tool.pytest.ini_options]
-testpaths = ["mcp_servers/job_fetcher/tests"]
+testpaths = ["mcp_servers/job_fetcher/tests", "pipelines/tests"]
+addopts = "--import-mode=importlib"

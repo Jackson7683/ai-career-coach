@@ -3,17 +3,7 @@ import pytest
 
 from job_fetcher.http import make_client
 from job_fetcher.manual import BlockedSourceError, fetch_job_from_url, parse_job_pdf, route_ats_url
-from job_fetcher.models import JobSource
-from job_fetcher.sanitize import html_to_text
-
-
-def test_html_to_text_drops_scripts_and_controls():
-    raw = "<p>Hello&nbsp;<b>world</b></p><script>alert(1)</script><style>p{}</style><p>a​b\x07c</p>"
-    assert html_to_text(raw) == "Hello world\n\nabc"
-
-
-def test_html_to_text_handles_double_escaped_html():
-    assert html_to_text("&lt;ul&gt;&lt;li&gt;One&lt;/li&gt;&lt;li&gt;Two &amp;amp; three&lt;/li&gt;&lt;/ul&gt;") == "- One\n- Two & three"
+from pipelines.transform.models import JobSource
 
 
 @pytest.mark.parametrize(
