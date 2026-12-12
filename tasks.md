@@ -5,7 +5,7 @@
 
 ## Phase 1 (Weeks 1–2): Ingestion, Warehouse & Hybrid Search
 
-- [~] **P1-1** | **Initialize Monorepo & Local Docker Stack** (`P0`, `3 pts`, Owner: `Claude Code + Jie`, Deps: `None`)
+- [x] **P1-1** | **Initialize Monorepo & Local Docker Stack** (`P0`, `3 pts`, Owner: `Claude Code + Jie`, Deps: `None`)
   - Set up Turborepo + UV workspace (`apps/api`, `apps/web`, `pipelines`, `ontology`, `mcp_servers`, `evals`, `infra`); configure `infra/docker-compose.yml` (Postgres+`pgvector`, Neo4j, Redis, LocalStack S3, Airflow), `.env.example`, and `CLAUDE.md`.
   - **AC**: `docker compose up` passes healthchecks for all 5 services.
 
