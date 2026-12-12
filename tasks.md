@@ -54,3 +54,17 @@
 - [ ] **P2-6** | **Assemble 30-Case Golden Dataset & Baseline Eval** (`P1`, `3 pts`, Owner: `Jie + Gemini`, Deps: `P1-6, P2-3`)
   - Curate `evals/golden_dataset/prod_cases.json` with 30 real JDs, verified bullet mappings, and adversarial exclusion checks; run initial retrieval precision baseline.
   - **AC**: Dataset committed and baseline logged.
+
+## Optional / To Discuss (not yet in the blueprint)
+
+> Gaps found while building P1-2 (2026-12-12). Pending Jie + Gemini review before they get Jira IDs or blueprint changes.
+
+- [ ] **OPT-1** | **JD Structured Extractor** (`Optional`, Owner: `TBD`, Deps: `P1-2, P1-3`)
+  - LLM-based extraction from `JobPosting.description_text` into structured fields: seniority (Junior … Staff+), job family / `RoleArchetype` (e.g. "Senior Backend Developer" -> Software Engineer), required skills with `min_years` (feeds `REQUIRES` edges), visa sponsorship, and workplace type where the ATS has none (Greenhouse). Runs in the P1-4 ingestion DAG; precision checked in `evals`.
+  - **Why**: ATS APIs only give title, department, location and free text; no board has a visa or years-of-experience field, and Greenhouse has no remote/hybrid/onsite field.
+  - **AC**: TBD.
+
+- [ ] **OPT-2** | **Industry & Seniority in the Skill Graph** (`Optional`, Owner: `TBD`, Deps: `P2-1`)
+  - Add `Industry` (e.g. Finance, Technology) and `Seniority` to the P2-1 schema, as nodes or as properties on `Company` / `CareerTrack`; map companies to industries with a small curated lookup table rather than LLM guesses.
+  - **Why**: enables Title -> Job Family -> Industry traversal and recommendations by background + years of experience.
+  - **AC**: TBD.
