@@ -1,7 +1,7 @@
 """Fetch live sample responses from the public ATS APIs and normalize them.
 
-    uv run python scripts/fetch_ats_samples.py            # live: hits Greenhouse, Lever, Ashby
-    uv run python scripts/fetch_ats_samples.py --offline  # re-normalize the committed raw samples
+    uv run python mcp_servers/job_fetcher/scripts/fetch_ats_samples.py            # live: hits Greenhouse, Lever, Ashby
+    uv run python mcp_servers/job_fetcher/scripts/fetch_ats_samples.py --offline  # re-normalize the committed raw samples
 
 Live mode writes the full raw responses and the normalized JobPosting JSON to
 mcp_servers/job_fetcher/samples/live/ (git-ignored, the files are large).
@@ -17,14 +17,14 @@ from pathlib import Path
 from job_fetcher.connectors import ashby, greenhouse, lever
 from job_fetcher.http import make_client
 
-SAMPLES = Path(__file__).resolve().parents[1] / "mcp_servers" / "job_fetcher" / "samples"
+SAMPLES = Path(__file__).resolve().parents[1] / "samples"
 DEFAULT_BOARDS = {"greenhouse": "stripe", "lever": "palantir", "ashby": "linear"}
 
 
 def _write(path: Path, data: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"wrote {path.relative_to(SAMPLES.parents[2])}")
+    print(f"wrote {path}")
 
 
 def _normalized(postings: list) -> list[dict]:

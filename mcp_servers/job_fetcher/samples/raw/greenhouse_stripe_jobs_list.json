@@ -82,5 +82,5 @@
       "application_deadline": null
     }
   ],
-  "_sample_note": "First 3 of the board's jobs list (list endpoint without ?content=true); live response is ~500 KB. [... trimmed in the committed sample; run scripts/fetch_ats_samples.py for the full live response]"
+  "_sample_note": "First 3 of the board's jobs list (list endpoint without ?content=true); live response is ~500 KB. [... trimmed in the committed sample; run mcp_servers/job_fetcher/scripts/fetch_ats_samples.py for the full live response]"
 }

@@ -27,9 +27,9 @@ so you can check what each API returns and what our `JobPosting` looks like.
 ## Check the APIs yourself
 
 ```bash
-uv run python scripts/fetch_ats_samples.py            # live: full raw + normalized JSON into samples/live/ (git-ignored)
-uv run python scripts/fetch_ats_samples.py --lever spotify --limit 3
-uv run python scripts/fetch_ats_samples.py --offline  # rebuild samples/normalized/ from samples/raw/
+uv run python mcp_servers/job_fetcher/scripts/fetch_ats_samples.py            # live: full raw + normalized JSON into samples/live/ (git-ignored)
+uv run python mcp_servers/job_fetcher/scripts/fetch_ats_samples.py --lever spotify --limit 3
+uv run python mcp_servers/job_fetcher/scripts/fetch_ats_samples.py --offline  # rebuild samples/normalized/ from samples/raw/
 ```
 
 Or just open the endpoint URLs above in a browser.
