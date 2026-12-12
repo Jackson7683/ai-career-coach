@@ -69,6 +69,7 @@ Airflow UI login: `admin` / `AIRFLOW_ADMIN_PASSWORD` from `.env`. DAGs are mount
 
 - **Branches:** `type/task-id-short-description`, e.g. `feature/p1-1-monorepo-docker-stack`, `fix/p1-3-dedup-hash`. Branch from an up-to-date `main`.
 - **Task tracking:** when starting a task, mark it `[/]` in `tasks.md` and run `uv run python scripts/sync_tasks_to_sheet.py` (needs `GOOGLE_SERVICE_ACCOUNT_JSON` or `GOOGLE_APPLICATION_CREDENTIALS`). Mark `[~]` when its PR is open, `[x]` when merged, and sync again.
+- **Shared schemas:** Pydantic schemas and text sanitizers live in `pipelines/src/pipelines/transform/` (e.g. `JobPosting`), imported as `pipelines.transform` by MCP servers and DAGs (Jie, 2026-12-12). Keep `pipelines` runtime deps light; Airflow-only deps go in an optional extra.
 - _TBD: code style, testing, commit messages._
 
 ## Ownership

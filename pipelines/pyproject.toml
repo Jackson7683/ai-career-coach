@@ -3,7 +3,11 @@ name = "pipelines"
 version = "0.1.0"
 description = "Airflow DAG support code: Pydantic transforms and sanitizers."
 requires-python = ">=3.13"
-dependencies = []
+# Keep runtime deps light: mcp-job-fetcher imports pipelines.transform.
+# Airflow-only deps belong in an optional extra, not here.
+dependencies = [
+    "pydantic>=2.11",
+]
 
 [build-system]
 requires = ["hatchling"]

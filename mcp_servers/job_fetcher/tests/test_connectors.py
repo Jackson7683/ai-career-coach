@@ -1,0 +1,116 @@
+import json
+from pathlib import Path
+
+import httpx
+import pytest
+
+from job_fetcher.connectors import ConnectorError, ashby, greenhouse, lever
+from job_fetcher.http import make_client
+from pipelines.transform.models import JobPosting, JobSource, WorkplaceType
+
+RAW = Path(__file__).resolve().parents[1] / "samples" / "raw"
+
+
+def load(name: str):
+    return json.loads((RAW / name).read_text())
+
+
+def client_for(routes: dict[str, object]) -> httpx.Client:
+    """Mock client: maps URL path -> JSON body (404 otherwise)."""
+    seen: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        body = routes.get(request.url.path)
+        if body is None:
+            return httpx.Response(404, json={"ok": False, "error": "Document not found"})
+        return httpx.Response(200, json=body)
+
+    c = make_client(httpx.MockTransport(handler))
+    c.seen = seen  # type: ignore[attr-defined]
+    return c
+
+
+def test_greenhouse_job_is_unescaped_and_sanitized():
+    c = client_for({"/v1/boards/stripe/jobs/8138044": load("greenhouse_stripe_job_8138044.json")})
+    job = greenhouse.fetch_job("stripe", 8138044, c)
+    assert isinstance(job, JobPosting)
+    assert job.source is JobSource.GREENHOUSE
+    assert job.company == "Stripe"
+    assert job.title == "Account Executive, AI Sales"
+    assert job.department == "1654 Account Executives (AI)"
+    assert job.published_at.isoformat() == "2026-09-18T13:27:51-04:00"
+    text = job.description_text
+    assert text.startswith("About Stripe\n\nStripe is a financial infrastructure platform")
+    assert "everyone's reach" in text
+    assert "<" not in text and "&lt;" not in text and "&amp;" not in text and "nbsp" not in text
+    assert "- Drive deal strategy and commercial negotiations for large, complex renewals" in text
+
+
+def test_greenhouse_list_requests_content():
+    data = {"jobs": [load("greenhouse_stripe_job_8138044.json")], "meta": {"total": 1}}
+    c = client_for({"/v1/boards/stripe/jobs": data})
+    jobs = greenhouse.fetch_jobs("stripe", limit=5, client=c)
+    assert [j.source_job_id for j in jobs] == ["8138044"]
+    assert c.seen[0].url.params["content"] == "true"
+
+
+def test_greenhouse_pay_ranges():
+    raw = load("greenhouse_stripe_job_8138044.json")
+    raw["pay_input_ranges"] = [{"min_cents": 15000000, "max_cents": 20000000, "currency_type": "USD", "title": "Base"}]
+    comp = greenhouse.normalize(raw, "stripe").compensation
+    assert (comp.currency, comp.min_amount, comp.max_amount) == ("USD", 150000.0, 200000.0)
+
+
+def test_lever_postings():
+    c = client_for({"/v0/postings/palantir": load("lever_palantir_postings_limit1.json")})
+    [job] = lever.fetch_jobs("palantir", limit=1, client=c)
+    assert job.source is JobSource.LEVER
+    assert job.title == "Administrative Business Partner"
+    assert job.workplace_type is WorkplaceType.HYBRID
+    assert job.country == "SG"
+    assert job.employment_type == "Full-time"
+    assert job.team == "Administrative"
+    assert job.published_at.year == 2026
+    assert "What We Require\n- At least three years" in job.description_text
+    assert str(job.apply_url).endswith("/apply")
+    assert c.seen[0].url.params["mode"] == "json"
+
+
+def test_lever_unknown_company_raises():
+    c = client_for({})
+    with pytest.raises(ConnectorError, match="Not found"):
+        lever.fetch_jobs("plaid", client=c)
+
+
+def test_ashby_board():
+    c = client_for({"/posting-api/job-board/linear": load("ashby_linear_job_board.json")})
+    [job] = ashby.fetch_jobs("linear", client=c)
+    assert job.source is JobSource.ASHBY
+    assert job.workplace_type is WorkplaceType.REMOTE
+    assert (job.department, job.team, job.location) == ("Product", "Engineering", "Europe")
+    assert job.description_text.startswith("At Linear, we're building")
+    assert job.compensation is None
+    assert c.seen[0].url.params["includeCompensation"] == "true"
+
+
+def test_ashby_compensation_and_unlisted():
+    raw = load("ashby_linear_job_board.json")
+    job = dict(raw["jobs"][0])
+    job["compensation"] = {
+        "scrapeableCompensationSalarySummary": "$180K - $250K",
+        "summaryComponents": [{"compensationType": "Salary", "interval": "1 YEAR",
+                               "currencyCode": "USD", "minValue": 180000, "maxValue": 250000}],
+    }
+    hidden = dict(job, id="hidden", isListed=False)
+    c = client_for({"/posting-api/job-board/linear": {"jobs": [job, hidden]}})
+    jobs = ashby.fetch_jobs("linear", client=c)
+    assert [j.source_job_id for j in jobs] == [job["id"]]
+    assert jobs[0].compensation.summary == "$180K - $250K"
+    assert jobs[0].compensation.max_amount == 250000
+
+
+@pytest.mark.parametrize("bad", ["../etc", "a/b", "", "x?y=1"])
+def test_board_slug_validation(bad):
+    with pytest.raises(ValueError):
+        greenhouse.fetch_raw(bad, client=client_for({}))

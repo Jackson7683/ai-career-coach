@@ -24,3 +24,4 @@ node_modules/
 .turbo/
 apps/web/dist/
 *.tsbuildinfo
+mcp_servers/job_fetcher/samples/live/

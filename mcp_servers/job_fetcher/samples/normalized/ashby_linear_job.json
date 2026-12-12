@@ -1,0 +1,22 @@
+{
+  "source": "ashby",
+  "source_job_id": "d3bc1ced-3ce4-4086-a050-555055dbb1ff",
+  "board": "linear",
+  "company": "linear",
+  "title": "Senior / Staff Fullstack Engineer",
+  "location": "Europe",
+  "all_locations": [
+    "Europe"
+  ],
+  "country": "European Union",
+  "workplace_type": "remote",
+  "employment_type": "FullTime",
+  "department": "Product",
+  "team": "Engineering",
+  "description_text": "At Linear, we're building the product development system for teams and agents. AI is fundamentally changing how software gets built, and we’re shaping the tools this new era requires.\n\nFounded in 2019, Linear has become the platform of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products. Today, our team is distributed across North America, Europe, and Australia, and we’re continuing to grow internationally. What unites us is relentless focus, fast execution, and a deep care for software craftsmanship.\n\nLocation & work mode\n\nLinear is a remote-first company, with optional co-working offices in San Francisco, New York, and London. This role is open to candidates based in North America and Europe. You can work from most timezones within these regions. We value deep focus and async collaboration, with intentional moments to connect in person through team off-sites, optional co-working, and occasional travel.\n\nWhat we're looking for\n- 5+ years of experience building customer-facing products at a high-quality software company\n- Strong React and TypeScript fundamentals, with experience across the full stack (Browser technologies, Node, GraphQL, PostgreSQL)\n\n[... trimmed in the committed sample; run mcp_servers/job_fetcher/scripts/fetch_ats_samples.py for the full live response]",
+  "compensation": null,
+  "job_url": "https://jobs.ashbyhq.com/linear/d3bc1ced-3ce4-4086-a050-555055dbb1ff",
+  "apply_url": "https://jobs.ashbyhq.com/linear/d3bc1ced-3ce4-4086-a050-555055dbb1ff/application",
+  "published_at": "2021-04-27T20:13:45.158000Z",
+  "updated_at": null
+}

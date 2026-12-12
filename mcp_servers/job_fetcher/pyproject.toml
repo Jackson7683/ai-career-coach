@@ -1,9 +1,21 @@
 [project]
 name = "mcp-job-fetcher"
 version = "0.1.0"
-description = "MCP server: public ATS connectors (Greenhouse, Lever, Ashby)."
+description = "MCP server: public ATS connectors (Greenhouse, Lever, Ashby) plus manual JD URL/PDF input."
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "httpx>=0.28",
+    "mcp>=2.3",
+    "pipelines",
+    "pydantic>=2.11",
+    "pypdf>=6.0",
+]
+
+[tool.uv.sources]
+pipelines = { workspace = true }
+
+[project.scripts]
+mcp-job-fetcher = "job_fetcher.server:main"
 
 [build-system]
 requires = ["hatchling"]
