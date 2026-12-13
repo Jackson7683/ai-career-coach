@@ -47,6 +47,7 @@ Jie (owner) collaborates with three AI agents that don't share context directly:
 
 ```bash
 uv sync --all-packages          # Python workspace (root + apps/api, pipelines, mcp_servers/*, evals)
+uv sync --all-packages --all-extras  # same, plus optional extras (pipelines[pii]: Presidio + spaCy model)
 npm install                     # JS workspace (apps/web) + Turborepo
 cp .env.example .env            # local-only defaults for the Docker stack
 npm run stack:up                # docker compose up -d --wait: returns when all 5 services are healthy
@@ -72,6 +73,7 @@ Airflow UI login: `admin` / `AIRFLOW_ADMIN_PASSWORD` from `.env`. DAGs are mount
 - **Branches:** `type/task-id-short-description`, e.g. `feature/p1-1-monorepo-docker-stack`, `fix/p1-3-dedup-hash`. Branch from an up-to-date `main`.
 - **Task tracking:** when starting a task, mark it `[/]` in `tasks.md` and run `uv run python scripts/sync_tasks_to_sheet.py` (needs `GOOGLE_SERVICE_ACCOUNT_JSON` or `GOOGLE_APPLICATION_CREDENTIALS`). Mark `[~]` when its PR is open, `[x]` when merged, and sync again.
 - **Shared schemas:** Pydantic schemas and text sanitizers live in `pipelines/src/pipelines/transform/` (e.g. `JobPosting`), imported as `pipelines.transform` by MCP servers and DAGs (Jie, 2026-12-12). Keep `pipelines` runtime deps light; Airflow-only deps go in an optional extra.
+- **Ingestion guardrails (P1-3):** `pipelines.transform` has `fingerprint_posting` / `InMemoryDedupStore` (SHA-256 dedup; duplicates only bump `last_seen_at` and `frequency_index`), `scrub_injection`, `frame_untrusted_jd` + `UNTRUSTED_JD_SYSTEM_PROMPT`, and `guard_posting` (fingerprint, scrub, mask in that order). Any prompt that includes JD text must use `frame_untrusted_jd` and the system prompt. PII masking is `pipelines.transform.pii` (needs the `pii` extra; imported lazily so the base install stays light).
 - _TBD: code style, testing, commit messages._
 
 ## Ownership

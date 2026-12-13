@@ -30,6 +30,7 @@ no-build-package = [
     "pydantic-core", "jiter", "orjson", "rpds-py",
     "psycopg-binary", "psycopg2-binary", "asyncpg",
     "grpcio", "cryptography", "lxml", "uvloop", "httptools", "watchfiles",
+    "spacy", "thinc", "blis", "murmurhash", "cymem", "preshed", "srsly",
 ]
 required-environments = [
     "sys_platform == 'darwin' and platform_machine == 'x86_64'",
