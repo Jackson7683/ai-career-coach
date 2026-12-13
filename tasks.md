@@ -18,7 +18,7 @@
   - Add SHA-256 fingerprinting (`[Company]+[Title]+[CleanedText]`), Presidio PII scrubber, and `<untrusted_job_description>` XML framing + regex sanitizer.
   - **AC**: Duplicate JDs update timestamp only; adversarial test cases stripped.
 
-- [/] **P1-4** | **Configure Airflow DAGs & S3/Postgres Star Schema** (`P0`, `5 pts`, Owner: `Claude Code`, Deps: `P1-2, P1-3`)
+- [~] **P1-4** | **Configure Airflow DAGs & S3/Postgres Star Schema** (`P0`, `5 pts`, Owner: `Claude Code`, Deps: `P1-2, P1-3`)
   - Build `ats_ingestion_dag.py` and `warehouse_sync_dag.py`; land raw JSON in S3/LocalStack and load `dim_skills`, `dim_companies`, `fact_job_postings`, and `bridge_job_skills` into Postgres (Redshift-compatible DDL). Ensure `pipelines/transform/` populates `industry_sector`, `work_mode` (`remote`/`hybrid`/`onsite`), and `seniority_level` on `fact_job_postings` for Phase 2 MetricFlow slices.
   - **AC**: End-to-end DAG run populates warehouse tables with all MetricFlow slice columns.
 
