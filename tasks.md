@@ -22,7 +22,7 @@
   - Build `ats_ingestion_dag.py` and `warehouse_sync_dag.py`; land raw JSON in S3/LocalStack and load `dim_skills`, `dim_companies`, `fact_job_postings`, and `bridge_job_skills` into Postgres (Redshift-compatible DDL). Ensure `pipelines/transform/` populates `industry_sector`, `work_mode` (`remote`/`hybrid`/`onsite`), and `seniority_level` on `fact_job_postings` for Phase 2 MetricFlow slices.
   - **AC**: End-to-end DAG run populates warehouse tables with all MetricFlow slice columns.
 
-- [ ] **P1-5** | **Implement Chunking & Dense Vector Indexing** (`P0`, `3 pts`, Owner: `Claude Code`, Deps: `P1-4`)
+- [/] **P1-5** | **Implement Chunking & Dense Vector Indexing** (`P0`, `3 pts`, Owner: `Claude Code`, Deps: `P1-4`)
   - Chunk atomic `ResumeBullet`s and JD requirements; generate 1536-dim `text-embedding-3-large` vectors and upsert to `pgvector` (Pinecone-compatible interface).
   - **AC**: Top-K cosine similarity query returns `< 50ms` locally.
 
