@@ -13,7 +13,7 @@
   - Implement MCP server & Python connectors for Greenhouse, Lever, Ashby JSON APIs + manual JD URL/PDF upload.
   - **AC**: Returns sanitized Pydantic `JobPosting` schema for `>= 3` ATS boards (zero LinkedIn scraping).
 
-- [ ] **P1-3** | **Implement Deduplication, PII Masking & Injection Scrubber** (`P0`, `3 pts`, Owner: `Claude Code + Gemini`, Deps: `P1-2`)
+- [~] **P1-3** | **Implement Deduplication, PII Masking & Injection Scrubber** (`P0`, `3 pts`, Owner: `Claude Code + Gemini`, Deps: `P1-2`)
   - Add SHA-256 fingerprinting (`[Company]+[Title]+[CleanedText]`), Presidio PII scrubber, and `<untrusted_job_description>` XML framing + regex sanitizer.
   - **AC**: Duplicate JDs update timestamp only; adversarial test cases stripped.
 
