@@ -1,0 +1,739 @@
+{
+ "_note": "Seed skill taxonomy for P1-4 skill extraction, a stand-in until the Neo4j skill graph (P2-2). Names and aliases match as whole words, case-insensitively, except terms of 4 characters or fewer and those in case_sensitive. match_name=false: only the aliases match (the name alone is too ambiguous).",
+ "skills": [
+  {
+   "name": "Python",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Java",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "JavaScript",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": [
+    "JS"
+   ]
+  },
+  {
+   "name": "TypeScript",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Go",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": [
+    "Golang"
+   ],
+   "match_name": false
+  },
+  {
+   "name": "Rust",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "C++",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": [
+    "CPP"
+   ]
+  },
+  {
+   "name": "C#",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Scala",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Kotlin",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Swift",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Ruby",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "PHP",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "SQL",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "R",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": [
+    "R programming"
+   ],
+   "match_name": false
+  },
+  {
+   "name": "Bash",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": [
+    "shell scripting"
+   ]
+  },
+  {
+   "name": "Solidity",
+   "category": "programming_language",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "React",
+   "category": "framework",
+   "industry_sector": "technology",
+   "aliases": [
+    "React.js",
+    "ReactJS"
+   ]
+  },
+  {
+   "name": "Node.js",
+   "category": "framework",
+   "industry_sector": "technology",
+   "aliases": [
+    "NodeJS",
+    "Node JS"
+   ]
+  },
+  {
+   "name": "GraphQL",
+   "category": "framework",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Django",
+   "category": "framework",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "FastAPI",
+   "category": "framework",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Flask",
+   "category": "framework",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Spring",
+   "category": "framework",
+   "industry_sector": "technology",
+   "aliases": [
+    "Spring Boot",
+    "Spring Framework"
+   ],
+   "match_name": false
+  },
+  {
+   "name": "Ruby on Rails",
+   "category": "framework",
+   "industry_sector": "technology",
+   "aliases": [
+    "Rails"
+   ]
+  },
+  {
+   "name": ".NET",
+   "category": "framework",
+   "industry_sector": "technology",
+   "aliases": [
+    "dotnet"
+   ]
+  },
+  {
+   "name": "Vue.js",
+   "category": "framework",
+   "industry_sector": "technology",
+   "aliases": [
+    "Vue"
+   ]
+  },
+  {
+   "name": "Angular",
+   "category": "framework",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Vert.x",
+   "category": "framework",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "PostgreSQL",
+   "category": "data_platform",
+   "industry_sector": "technology",
+   "aliases": [
+    "Postgres"
+   ]
+  },
+  {
+   "name": "MySQL",
+   "category": "data_platform",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "MongoDB",
+   "category": "data_platform",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Redis",
+   "category": "data_platform",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Elasticsearch",
+   "category": "data_platform",
+   "industry_sector": "technology",
+   "aliases": [
+    "OpenSearch"
+   ]
+  },
+  {
+   "name": "Snowflake",
+   "category": "data_platform",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Redshift",
+   "category": "data_platform",
+   "industry_sector": "technology",
+   "aliases": [
+    "Amazon Redshift"
+   ]
+  },
+  {
+   "name": "BigQuery",
+   "category": "data_platform",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Kafka",
+   "category": "data_platform",
+   "industry_sector": "technology",
+   "aliases": [
+    "Apache Kafka"
+   ]
+  },
+  {
+   "name": "Spark",
+   "category": "data_platform",
+   "industry_sector": "technology",
+   "aliases": [
+    "Apache Spark",
+    "PySpark"
+   ],
+   "case_sensitive": [
+    "Spark"
+   ]
+  },
+  {
+   "name": "Airflow",
+   "category": "data_platform",
+   "industry_sector": "technology",
+   "aliases": [
+    "Apache Airflow"
+   ]
+  },
+  {
+   "name": "dbt",
+   "category": "data_platform",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Sybase",
+   "category": "data_platform",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Neo4j",
+   "category": "data_platform",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Oracle Database",
+   "category": "data_platform",
+   "industry_sector": "technology",
+   "aliases": [
+    "Oracle DB"
+   ]
+  },
+  {
+   "name": "AWS",
+   "category": "cloud_devops",
+   "industry_sector": "technology",
+   "aliases": [
+    "Amazon Web Services"
+   ]
+  },
+  {
+   "name": "GCP",
+   "category": "cloud_devops",
+   "industry_sector": "technology",
+   "aliases": [
+    "Google Cloud"
+   ]
+  },
+  {
+   "name": "Azure",
+   "category": "cloud_devops",
+   "industry_sector": "technology",
+   "aliases": [
+    "Microsoft Azure"
+   ]
+  },
+  {
+   "name": "Kubernetes",
+   "category": "cloud_devops",
+   "industry_sector": "technology",
+   "aliases": [
+    "k8s"
+   ]
+  },
+  {
+   "name": "Docker",
+   "category": "cloud_devops",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Terraform",
+   "category": "cloud_devops",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Linux",
+   "category": "cloud_devops",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "CI/CD",
+   "category": "cloud_devops",
+   "industry_sector": "technology",
+   "aliases": [
+    "continuous integration"
+   ]
+  },
+  {
+   "name": "Git",
+   "category": "cloud_devops",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Machine Learning",
+   "category": "engineering_practice",
+   "industry_sector": "technology",
+   "aliases": [
+    "ML"
+   ]
+  },
+  {
+   "name": "Deep Learning",
+   "category": "engineering_practice",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "NLP",
+   "category": "engineering_practice",
+   "industry_sector": "technology",
+   "aliases": [
+    "natural language processing"
+   ]
+  },
+  {
+   "name": "LLM",
+   "category": "engineering_practice",
+   "industry_sector": "technology",
+   "aliases": [
+    "large language models",
+    "LLMs"
+   ]
+  },
+  {
+   "name": "PyTorch",
+   "category": "engineering_practice",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "TensorFlow",
+   "category": "engineering_practice",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Data Analysis",
+   "category": "engineering_practice",
+   "industry_sector": "technology",
+   "aliases": [
+    "data analytics"
+   ]
+  },
+  {
+   "name": "Statistics",
+   "category": "engineering_practice",
+   "industry_sector": "technology",
+   "aliases": [
+    "statistical analysis"
+   ]
+  },
+  {
+   "name": "Distributed Systems",
+   "category": "engineering_practice",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "System Design",
+   "category": "engineering_practice",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Microservices",
+   "category": "engineering_practice",
+   "industry_sector": "technology",
+   "aliases": []
+  },
+  {
+   "name": "Async Concurrency",
+   "category": "engineering_practice",
+   "industry_sector": "technology",
+   "aliases": [
+    "asynchronous programming",
+    "concurrency"
+   ]
+  },
+  {
+   "name": "Security",
+   "category": "engineering_practice",
+   "industry_sector": "technology",
+   "aliases": [
+    "cybersecurity",
+    "application security"
+   ],
+   "match_name": false
+  },
+  {
+   "name": "FIX protocol",
+   "category": "finance_domain",
+   "industry_sector": "finance",
+   "aliases": [
+    "FIX"
+   ]
+  },
+  {
+   "name": "Financial Modeling",
+   "category": "finance_domain",
+   "industry_sector": "finance",
+   "aliases": []
+  },
+  {
+   "name": "Risk Management",
+   "category": "finance_domain",
+   "industry_sector": "finance",
+   "aliases": []
+  },
+  {
+   "name": "GAAP",
+   "category": "finance_domain",
+   "industry_sector": "finance",
+   "aliases": []
+  },
+  {
+   "name": "Excel",
+   "category": "finance_domain",
+   "industry_sector": "finance",
+   "aliases": [
+    "Microsoft Excel"
+   ],
+   "case_sensitive": [
+    "Excel"
+   ]
+  },
+  {
+   "name": "Bookkeeping",
+   "category": "finance_domain",
+   "industry_sector": "finance",
+   "aliases": []
+  },
+  {
+   "name": "Underwriting",
+   "category": "finance_domain",
+   "industry_sector": "finance",
+   "aliases": []
+  },
+  {
+   "name": "Payments",
+   "category": "finance_domain",
+   "industry_sector": "finance",
+   "aliases": [
+    "payment processing"
+   ]
+  },
+  {
+   "name": "Anti-Money Laundering",
+   "category": "finance_domain",
+   "industry_sector": "finance",
+   "aliases": [
+    "AML"
+   ]
+  },
+  {
+   "name": "Accounting",
+   "category": "finance_domain",
+   "industry_sector": "finance",
+   "aliases": []
+  },
+  {
+   "name": "Patient Care",
+   "category": "healthcare_domain",
+   "industry_sector": "healthcare",
+   "aliases": []
+  },
+  {
+   "name": "EHR",
+   "category": "healthcare_domain",
+   "industry_sector": "healthcare",
+   "aliases": [
+    "electronic health records",
+    "Epic",
+    "Cerner"
+   ]
+  },
+  {
+   "name": "HIPAA",
+   "category": "healthcare_domain",
+   "industry_sector": "healthcare",
+   "aliases": []
+  },
+  {
+   "name": "BLS",
+   "category": "healthcare_domain",
+   "industry_sector": "healthcare",
+   "aliases": [
+    "basic life support"
+   ]
+  },
+  {
+   "name": "Medication Administration",
+   "category": "healthcare_domain",
+   "industry_sector": "healthcare",
+   "aliases": []
+  },
+  {
+   "name": "Phlebotomy",
+   "category": "healthcare_domain",
+   "industry_sector": "healthcare",
+   "aliases": []
+  },
+  {
+   "name": "Medical Coding",
+   "category": "healthcare_domain",
+   "industry_sector": "healthcare",
+   "aliases": [
+    "ICD-10"
+   ]
+  },
+  {
+   "name": "Registered Nurse",
+   "category": "healthcare_domain",
+   "industry_sector": "healthcare",
+   "aliases": [
+    "RN license"
+   ]
+  },
+  {
+   "name": "Project Management",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": []
+  },
+  {
+   "name": "Agile",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": [
+    "Scrum"
+   ]
+  },
+  {
+   "name": "Stakeholder Management",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": []
+  },
+  {
+   "name": "Communication",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": [
+    "communication skills"
+   ],
+   "case_sensitive": [
+    "Communication"
+   ]
+  },
+  {
+   "name": "Leadership",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": []
+  },
+  {
+   "name": "People Management",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": [
+    "team management"
+   ]
+  },
+  {
+   "name": "Customer Service",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": []
+  },
+  {
+   "name": "Sales",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": []
+  },
+  {
+   "name": "Negotiation",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": []
+  },
+  {
+   "name": "Product Management",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": []
+  },
+  {
+   "name": "Figma",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": []
+  },
+  {
+   "name": "UX Design",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": [
+    "user experience design"
+   ]
+  },
+  {
+   "name": "Tableau",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": []
+  },
+  {
+   "name": "Power BI",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": []
+  },
+  {
+   "name": "Salesforce",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": []
+  },
+  {
+   "name": "Supply Chain Management",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": [
+    "supply chain"
+   ]
+  },
+  {
+   "name": "Curriculum Development",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": []
+  },
+  {
+   "name": "Classroom Management",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": []
+  },
+  {
+   "name": "Spanish",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": [
+    "bilingual Spanish"
+   ]
+  },
+  {
+   "name": "Technical Writing",
+   "category": "general_professional",
+   "industry_sector": "cross_industry",
+   "aliases": []
+  }
+ ]
+}

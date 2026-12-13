@@ -76,6 +76,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      localstack:
+        condition: service_healthy
     environment:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-coach}:${POSTGRES_PASSWORD:-coach_local_pw}@postgres:5432/${AIRFLOW_DB:-airflow}
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
@@ -87,6 +89,13 @@ services:
       # Connections the DAGs will use (P1-4)
       AIRFLOW_CONN_WAREHOUSE_POSTGRES: postgresql://${POSTGRES_USER:-coach}:${POSTGRES_PASSWORD:-coach_local_pw}@postgres:5432/${POSTGRES_DB:-career_coach}
       AIRFLOW_CONN_AWS_LOCALSTACK: aws://test:test@/?endpoint_url=http%3A%2F%2Flocalstack%3A4566&region_name=${AWS_DEFAULT_REGION:-us-east-1}
+      # P1-4 DAG code: the workspace packages are mounted, not pip-installed, so
+      # the stock image stays as is. Its Python (3.12) runs this code fine.
+      PYTHONPATH: /opt/airflow/src/pipelines:/opt/airflow/src/job_fetcher
+      S3_RAW_BUCKET: ${S3_RAW_BUCKET:-career-coach-raw}
+      ATS_SAMPLES_DIR: /opt/airflow/samples
+      # true: ats_ingestion reads the committed sample responses instead of the live ATS APIs
+      ATS_USE_SAMPLES: ${ATS_USE_SAMPLES:-false}
     entrypoint: >
       bash -c 'echo "{\"admin\": \"$${AIRFLOW_ADMIN_PASSWORD}\"}" > /opt/airflow/simple_auth_manager_passwords.json
       && exec /entrypoint "$$@"' --
@@ -94,6 +103,9 @@ services:
       - "${AIRFLOW_PORT:-8080}:8080"
     volumes:
       - ../pipelines/dags:/opt/airflow/dags
+      - ../pipelines/src:/opt/airflow/src/pipelines:ro
+      - ../mcp_servers/job_fetcher/src:/opt/airflow/src/job_fetcher:ro
+      - ../mcp_servers/job_fetcher/samples:/opt/airflow/samples:ro
     healthcheck:
       # Healthy when the API server answers and the metadata DB and scheduler report healthy.
       test:
