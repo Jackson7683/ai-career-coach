@@ -105,7 +105,7 @@ def index_resume(store: VectorStore, embedder: Embedder, resume_version_id: str,
 def search(store: VectorStore, embedder: Embedder, text: str, kind: ChunkKind, *, top_k: int = 10,
            filter: dict | None = None) -> list[Match]:
     """Embed `text` and return the top-K chunks of `kind` by cosine similarity."""
-    [vector] = embedder.embed([text])
+    [vector] = embedder.embed([text], query=True)
     return store.query(vector, top_k, NAMESPACES[kind], filter)
 
 

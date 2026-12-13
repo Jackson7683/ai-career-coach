@@ -11,7 +11,7 @@ import pytest
 from pipelines.lake import StagedPosting
 from pipelines.transform import JobPosting, JobSource, fingerprint_posting
 from pipelines.vectors import (
-    ChunkKind, HashingEmbedder, InMemoryVectorStore, OpenAIEmbedder, PgVectorStore, ResumeBullet, SectionKind,
+    ChunkKind, GeminiEmbedder, HashingEmbedder, InMemoryVectorStore, PgVectorStore, ResumeBullet, SectionKind,
     VectorRecord, chunk_job_posting, chunk_resume_bullets, embedder_from_env, index_documents, index_postings,
     index_resume, parse_resume_bullets, search,
 )
@@ -168,18 +168,19 @@ def test_hashing_embedder_is_deterministic_and_normalized():
 
 def test_embedder_from_env():
     assert isinstance(embedder_from_env({}), HashingEmbedder)
-    assert isinstance(embedder_from_env({"OPENAI_API_KEY": "sk-test"}), OpenAIEmbedder)
-    assert isinstance(embedder_from_env({"OPENAI_API_KEY": "sk-test", "EMBEDDING_PROVIDER": "hashing"}),
+    assert isinstance(embedder_from_env({"GEMINI_API_KEY": "g-test"}), GeminiEmbedder)
+    assert isinstance(embedder_from_env({"GOOGLE_API_KEY": "g-test"}), GeminiEmbedder)
+    assert isinstance(embedder_from_env({"GEMINI_API_KEY": "g-test", "EMBEDDING_PROVIDER": "hashing"}),
                       HashingEmbedder)
-    oe = embedder_from_env({"OPENAI_API_KEY": "sk-test"})
-    assert (oe.model, oe.dimensions) == ("text-embedding-3-large", 1536)
+    ge = embedder_from_env({"GEMINI_API_KEY": "g-test"})
+    assert (ge.model, ge.dimensions) == ("gemini-embedding-2", 1536)
     with pytest.raises(EmbeddingError):
-        embedder_from_env({"EMBEDDING_PROVIDER": "openai"})
+        embedder_from_env({"EMBEDDING_PROVIDER": "gemini"})
     with pytest.raises(ValueError):
         embedder_from_env({"EMBEDDING_PROVIDER": "nope"})
 
 
-def test_openai_embedder_request_shape(monkeypatch):
+def test_gemini_embedder_request_shape(monkeypatch):
     sent = []
 
     class Resp:
@@ -198,20 +199,42 @@ def test_openai_embedder_request_shape(monkeypatch):
     def fake_urlopen(req, timeout):
         payload = json.loads(req.data)
         sent.append((req.full_url, req.headers, payload))
-        data = [{"index": i, "embedding": [float(i)] * payload["dimensions"]} for i in range(len(payload["input"]))]
-        return Resp(json.dumps({"data": list(reversed(data))}).encode())
+        embeddings = [{"values": [float(i + 1)] + [0.0] * 3} for i in range(len(payload["requests"]))]
+        return Resp(json.dumps({"embeddings": embeddings}).encode())
 
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
-    e = OpenAIEmbedder("sk-test", dimensions=4, batch_size=2)
-    out = e.embed(["a", "b", ""])
-    assert out == [[0.0] * 4, [1.0] * 4, [0.0] * 4]
+    e = GeminiEmbedder("g-test", dimensions=4, batch_size=2)
+    out = e.embed(["Kafka pipelines", "b", ""])
+    assert out == [[1.0, 0.0, 0.0, 0.0]] * 3  # normalized
     assert len(sent) == 2
     url, headers, payload = sent[0]
-    assert url == "https://api.openai.com/v1/embeddings"
-    assert headers["Authorization"] == "Bearer sk-test"
-    assert payload == {"model": "text-embedding-3-large", "input": ["a", "b"], "dimensions": 4,
-                       "encoding_format": "float"}
-    assert sent[1][2]["input"] == [" "]  # empty strings are replaced; the API rejects them
+    assert url == "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-2:batchEmbedContents"
+    assert headers["X-goog-api-key"] == "g-test"
+    assert payload["requests"][0] == {
+        "model": "models/gemini-embedding-2",
+        "content": {"parts": [{"text": "title: none | text: Kafka pipelines"}]},
+        "output_dimensionality": 4,
+    }
+    assert sent[1][2]["requests"][0]["content"]["parts"][0]["text"] == "title: none | text:  "
+
+    e.embed(["streaming"], query=True)
+    assert sent[2][2]["requests"][0]["content"]["parts"][0]["text"] == "task: search result | query: streaming"
+
+
+def test_gemini_embedder_raises_on_bad_response(monkeypatch):
+    class Resp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self, *a):
+            return b'{"embeddings": [{"values": [1.0, 0.0]}]}'
+
+    monkeypatch.setattr("urllib.request.urlopen", lambda req, timeout: Resp())
+    with pytest.raises(EmbeddingError):
+        GeminiEmbedder("g-test", dimensions=4).embed(["a"])
 
 
 # --- filters & in-memory store -----------------------------------------------------
@@ -323,7 +346,7 @@ def test_pgvector_matches_in_memory_results(pg_conn, pg_store):
 def test_pgvector_namespaces_and_models_are_isolated(pg_conn, pg_store):
     e = HashingEmbedder()
     index_resume(pg_store, e, "rv1", parse_resume_bullets(RESUME))
-    other = PgVectorStore(pg_conn, "text-embedding-3-large", 1536)
+    other = PgVectorStore(pg_conn, "gemini-embedding-2", 1536)
     other.upsert([VectorRecord("rv1#x", e.embed(["FIX router"])[0], {"doc_id": "rv1"})], "resume_bullets")
     pg_conn.commit()
     assert pg_store.count("resume_bullets") == 3 and other.count("resume_bullets") == 1

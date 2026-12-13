@@ -23,7 +23,7 @@
   - **AC**: End-to-end DAG run populates warehouse tables with all MetricFlow slice columns.
 
 - [~] **P1-5** | **Implement Chunking & Dense Vector Indexing** (`P0`, `3 pts`, Owner: `Claude Code`, Deps: `P1-4`)
-  - Chunk atomic `ResumeBullet`s and JD requirements; generate 1536-dim `text-embedding-3-large` vectors and upsert to `pgvector` (Pinecone-compatible interface).
+  - Chunk atomic `ResumeBullet`s and JD requirements; generate 1536-dim `gemini-embedding-2` vectors and upsert to `pgvector` (Pinecone-compatible interface).
   - **AC**: Top-K cosine similarity query returns `< 50ms` locally.
 
 - [ ] **P1-6** | **Build BM25 + Dense Vector + RRF + Reranker** (`P0`, `5 pts`, Owner: `Claude Code + Gemini`, Deps: `P1-5`)

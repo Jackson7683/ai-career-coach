@@ -13,8 +13,8 @@ Manual runs: `{"keys": ["postings/dt=.../....jsonl"]}` loads specific files;
 
 It also indexes each posting's requirement chunks in pgvector (P1-5,
 `pipelines.vectors`): chunks whose text didn't change are not re-embedded. The
-embedder comes from `EMBEDDING_PROVIDER` (`openai` needs `OPENAI_API_KEY`;
-`hashing` is an offline stand-in). Unset: OpenAI if a key is set, else hashing.
+embedder comes from `EMBEDDING_PROVIDER` (`gemini` needs `GEMINI_API_KEY`;
+`hashing` is an offline stand-in). Unset: Gemini if a key is set, else hashing.
 """
 
 from __future__ import annotations

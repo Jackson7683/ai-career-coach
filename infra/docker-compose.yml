@@ -96,9 +96,9 @@ services:
       ATS_SAMPLES_DIR: /opt/airflow/samples
       # true: ats_ingestion reads the committed sample responses instead of the live ATS APIs
       ATS_USE_SAMPLES: ${ATS_USE_SAMPLES:-false}
-      # P1-5 embeddings: openai | hashing (unset: openai when OPENAI_API_KEY is set, else hashing)
+      # P1-5 embeddings: gemini | hashing (unset: gemini when GEMINI_API_KEY is set, else hashing)
       EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-}
-    # OPENAI_API_KEY and other secrets come from the gitignored .env.local, if it exists.
+    # GEMINI_API_KEY and other secrets come from the gitignored .env.local, if it exists.
     env_file:
       - path: ../.env.local
         required: false
