@@ -8,3 +8,4 @@ packages first keeps the real ones in `sys.modules`, so single test files run to
 
 import job_fetcher  # noqa: F401
 import pipelines.transform  # noqa: F401
+import evals  # noqa: F401

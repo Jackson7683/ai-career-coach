@@ -1,0 +1,97 @@
+"""Precision benchmark for hybrid search on 10 sample JDs (P1-6 AC).
+
+Runs the 40 requirement clauses of `evals/retrieval_bench/sample_jds.json`
+against 60 sample resume bullets through BM25, dense, hybrid (RRF k=60) and,
+when a reranker is available, hybrid + bge-reranker-large (drop < 0.70).
+Exits non-zero when the final pipeline's mean precision@3 is under the gate.
+
+    uv run python scripts/bench_hybrid_search.py                  # offline: hashing embedder, no reranker
+    uv run python scripts/bench_hybrid_search.py --store pg       # same, on the Docker stack's pgvector
+
+Real models (Jie's Mac): put GEMINI_API_KEY in .env.local, then
+    uv sync --all-packages --all-extras
+    uv run python scripts/download_reranker.py                    # ~2.3 GB, once
+    set -a; source .env.local; set +a
+    uv run python scripts/bench_hybrid_search.py
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+import uuid
+
+from evals.retrieval_bench import offline_store, per_jd, run_benchmark, summarize
+from pipelines.search import reranker_from_env
+from pipelines.vectors import PgVectorStore, embedder_from_env
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--gate", type=float, default=0.80, help="minimum mean precision@3 of the final pipeline")
+    ap.add_argument("--store", choices=("memory", "pg"), default="memory")
+    ap.add_argument("--no-rerank", action="store_true")
+    ap.add_argument("--by-type", action="store_true", help="also break metrics down by clause type")
+    ap.add_argument("--json", help="write the summary to this file")
+    ap.add_argument("--dsn", default=os.environ.get(
+        "WAREHOUSE_TEST_DSN", "postgresql://coach:coach_local_pw@localhost:5432/career_coach"))
+    args = ap.parse_args()
+
+    embedder = embedder_from_env()
+    reranker = None if args.no_rerank else reranker_from_env()
+    print(f"embedder: {embedder.model} ({embedder.dimensions} dims); "
+          f"reranker: {reranker.name if reranker else 'none'}; store: {args.store}")
+
+    conn = admin = dbname = None
+    if args.store == "pg":
+        import psycopg
+        admin = psycopg.connect(args.dsn, autocommit=True)
+        dbname = f"bench_hybrid_{uuid.uuid4().hex[:8]}"
+        admin.execute(f"CREATE DATABASE {dbname}")
+        conn = psycopg.connect(psycopg.conninfo.make_conninfo(args.dsn, dbname=dbname))
+        store = PgVectorStore(conn, embedder.model, embedder.dimensions)
+        store.ensure_schema()
+    else:
+        store = offline_store(embedder)
+    try:
+        t0 = time.perf_counter()
+        results = run_benchmark(store, embedder, reranker)
+        elapsed = time.perf_counter() - t0
+    finally:
+        if conn is not None:
+            conn.close()
+            admin.execute(f"DROP DATABASE {dbname} WITH (FORCE)")
+            admin.close()
+
+    summary = summarize(results, by_type=args.by_type)
+    cols = ("precision@3", "mrr", "recall@5", "precision", "empty")
+    print(f"\n{'pipeline':<28}" + "".join(f"{c:>13}" for c in cols))
+    for name, row in summary.items():
+        print(f"{name:<28}" + "".join(f"{row[c]:>13.3f}" if c in row else f"{'':>13}" for c in cols))
+
+    final = "hybrid+rerank" if reranker else "hybrid"
+    print(f"\nprecision@3 per JD ({final}):")
+    for jd, p in per_jd(results, final).items():
+        print(f"  {jd}  {p:.3f}")
+    misses = [r for r in results if not set(r.ranked[final][:3]) & set(r.relevant)]
+    if misses:
+        print(f"\nclauses with no relevant bullet in the {final} top 3:")
+        for r in misses:
+            print(f"  {r.jd_id} [{r.type}] {r.clause!r}: want {r.relevant}, got {r.ranked[final][:3]}")
+
+    score = summary[final]["precision@3"]
+    ok = score >= args.gate
+    print(f"\n{len(results)} queries in {elapsed:.1f}s. Gate: {final} precision@3 {score:.3f} "
+          f"{'>=' if ok else '<'} {args.gate:.2f} -> {'PASS' if ok else 'FAIL'}")
+    if args.json:
+        with open(args.json, "w", encoding="utf-8") as f:
+            json.dump({"embedder": embedder.model, "reranker": reranker.name if reranker else None,
+                       "gate": args.gate, "pass": ok, "summary": summary}, f, indent=2)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

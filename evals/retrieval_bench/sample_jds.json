@@ -1,0 +1,665 @@
+{
+  "description": "P1-6 precision benchmark: 10 sample JDs (tech and non-tech, fictional companies) whose requirement clauses are run as queries against a pool of 60 resume bullets from 6 sample candidates. 'relevant' lists the bullets that show the requirement. 'type' says how the clause matches: lexical (shares rare terms), semantic (says it in other words) or mixed.",
+  "candidates": [
+    {
+      "candidate_id": "c1",
+      "resume_version_id": "c1-v1",
+      "company": "Northwind Capital",
+      "title": "Senior Software Engineer",
+      "bullets": [
+        {
+          "bullet_id": "c1-b01",
+          "text": "Migrated a 2 TB Sybase ASE trade-booking database to PostgreSQL 15 with zero downtime, cutting licensing costs by $400K a year."
+        },
+        {
+          "bullet_id": "c1-b02",
+          "text": "Built FIX protocol 4.4 order-routing gateways in Java handling 30,000 messages per second for equities desks."
+        },
+        {
+          "bullet_id": "c1-b03",
+          "text": "Designed Kafka event streams that replaced nightly batch jobs, giving risk teams intraday positions within 2 seconds."
+        },
+        {
+          "bullet_id": "c1-b04",
+          "text": "Reduced p99 latency of the pricing API from 180 ms to 35 ms by adding Redis caching and query tuning."
+        },
+        {
+          "bullet_id": "c1-b05",
+          "text": "Wrote Python services on AWS Lambda and ECS to reconcile trades against clearing-house reports."
+        },
+        {
+          "bullet_id": "c1-b06",
+          "text": "Mentored four junior engineers through code reviews and weekly pairing sessions."
+        },
+        {
+          "bullet_id": "c1-b07",
+          "text": "Introduced contract tests and CI pipelines in GitHub Actions, cutting failed deployments by 60%."
+        },
+        {
+          "bullet_id": "c1-b08",
+          "text": "Modeled market-data schemas and wrote complex SQL window functions for P&L attribution reports."
+        },
+        {
+          "bullet_id": "c1-b09",
+          "text": "Led the on-call rotation for trading systems during market hours and wrote incident runbooks."
+        },
+        {
+          "bullet_id": "c1-b10",
+          "text": "Implemented OAuth2 and mutual TLS between internal microservices to pass a SOC 2 audit."
+        }
+      ]
+    },
+    {
+      "candidate_id": "c2",
+      "resume_version_id": "c2-v1",
+      "company": "Lumen Labs",
+      "title": "Machine Learning Engineer",
+      "bullets": [
+        {
+          "bullet_id": "c2-b01",
+          "text": "Wrote custom CUDA kernels for attention layers, speeding up transformer training by 1.8x on A100 GPUs."
+        },
+        {
+          "bullet_id": "c2-b02",
+          "text": "Trained and fine-tuned PyTorch recommendation models on 2 billion user interactions."
+        },
+        {
+          "bullet_id": "c2-b03",
+          "text": "Deployed models behind a low-latency gRPC serving layer with Triton, holding p95 under 20 ms."
+        },
+        {
+          "bullet_id": "c2-b04",
+          "text": "Designed online A/B experiments and analyzed lift with sequential testing to decide model launches."
+        },
+        {
+          "bullet_id": "c2-b05",
+          "text": "Built a feature store on Spark and Delta Lake shared by six data science teams."
+        },
+        {
+          "bullet_id": "c2-b06",
+          "text": "Set up model monitoring for data drift and automatic retraining triggers in Airflow."
+        },
+        {
+          "bullet_id": "c2-b07",
+          "text": "Cleaned and labeled 500K support tickets to train an intent classifier with 92% accuracy."
+        },
+        {
+          "bullet_id": "c2-b08",
+          "text": "Distilled a large language model into a smaller model for on-device inference, cutting memory 4x."
+        },
+        {
+          "bullet_id": "c2-b09",
+          "text": "Presented research findings to executives and gave internal tech talks on retrieval systems."
+        },
+        {
+          "bullet_id": "c2-b10",
+          "text": "Built streaming ingestion of clickstream events from Kinesis into the training data lake."
+        }
+      ]
+    },
+    {
+      "candidate_id": "c3",
+      "resume_version_id": "c3-v1",
+      "company": "Atlas Hosting",
+      "title": "Site Reliability Engineer",
+      "bullets": [
+        {
+          "bullet_id": "c3-b01",
+          "text": "Wrote eBPF programs to trace kernel-level network latency across 3,000 Linux hosts."
+        },
+        {
+          "bullet_id": "c3-b02",
+          "text": "Ran 40 Kubernetes clusters with Helm and Argo CD, upgrading them with zero customer impact."
+        },
+        {
+          "bullet_id": "c3-b03",
+          "text": "Codified AWS and GCP infrastructure in Terraform modules reused by 25 teams."
+        },
+        {
+          "bullet_id": "c3-b04",
+          "text": "Served as incident commander for SEV-1 outages and ran blameless postmortems."
+        },
+        {
+          "bullet_id": "c3-b05",
+          "text": "Built Prometheus and Grafana dashboards with SLO burn-rate alerts that cut pager noise by 70%."
+        },
+        {
+          "bullet_id": "c3-b06",
+          "text": "Automated capacity planning with Python scripts that forecast compute spend each quarter."
+        },
+        {
+          "bullet_id": "c3-b07",
+          "text": "Hardened container images and patched CVEs within 48 hours across the fleet."
+        },
+        {
+          "bullet_id": "c3-b08",
+          "text": "Cut cloud spend by 28% by rightsizing instances and moving batch jobs to spot capacity."
+        },
+        {
+          "bullet_id": "c3-b09",
+          "text": "Coordinated a data-center exit with networking, security and app teams across three time zones."
+        },
+        {
+          "bullet_id": "c3-b10",
+          "text": "Wrote chaos-engineering experiments that verified failover between availability zones."
+        }
+      ]
+    },
+    {
+      "candidate_id": "c4",
+      "resume_version_id": "c4-v1",
+      "company": "Riverside General Hospital",
+      "title": "Registered Nurse, Medical ICU",
+      "bullets": [
+        {
+          "bullet_id": "c4-b01",
+          "text": "Provided direct care for up to three critically ill patients per shift in a 24-bed medical ICU."
+        },
+        {
+          "bullet_id": "c4-b02",
+          "text": "Managed ventilated patients and titrated vasoactive drips under physician protocols."
+        },
+        {
+          "bullet_id": "c4-b03",
+          "text": "Documented assessments, medication administration and care plans in Epic EHR."
+        },
+        {
+          "bullet_id": "c4-b04",
+          "text": "Precepted and oriented 12 newly graduated nurses to critical care practice."
+        },
+        {
+          "bullet_id": "c4-b05",
+          "text": "Led the unit's central-line infection prevention bundle, reducing CLABSI rates to zero for 14 months."
+        },
+        {
+          "bullet_id": "c4-b06",
+          "text": "Responded to rapid response and code blue events as a member of the hospital resuscitation team."
+        },
+        {
+          "bullet_id": "c4-b07",
+          "text": "Educated patients and families on discharge medications and follow-up care."
+        },
+        {
+          "bullet_id": "c4-b08",
+          "text": "Holds an active RN license, BLS and ACLS certifications and the CCRN credential."
+        },
+        {
+          "bullet_id": "c4-b09",
+          "text": "Served as charge nurse, assigning staff and managing bed flow during night shifts."
+        },
+        {
+          "bullet_id": "c4-b10",
+          "text": "Developed a sepsis screening checklist adopted by three inpatient units."
+        }
+      ]
+    },
+    {
+      "candidate_id": "c5",
+      "resume_version_id": "c5-v1",
+      "company": "Bluestem Retail Group",
+      "title": "Senior Accountant",
+      "bullets": [
+        {
+          "bullet_id": "c5-b01",
+          "text": "Owned the month-end close for three legal entities, closing the books in 5 business days instead of 9."
+        },
+        {
+          "bullet_id": "c5-b02",
+          "text": "Prepared balance sheet reconciliations and journal entries under US GAAP."
+        },
+        {
+          "bullet_id": "c5-b03",
+          "text": "Supported external auditors during the annual audit and resolved all findings before sign-off."
+        },
+        {
+          "bullet_id": "c5-b04",
+          "text": "Documented and tested SOX 404 internal controls over revenue and procurement."
+        },
+        {
+          "bullet_id": "c5-b05",
+          "text": "Implemented NetSuite as the general ledger, migrating five years of historical data."
+        },
+        {
+          "bullet_id": "c5-b06",
+          "text": "Built the annual operating budget and monthly variance reports for department heads."
+        },
+        {
+          "bullet_id": "c5-b07",
+          "text": "Calculated ASC 606 revenue recognition schedules for multi-year SaaS contracts."
+        },
+        {
+          "bullet_id": "c5-b08",
+          "text": "Managed accounts payable for 600 vendors and cut late payments by 80%."
+        },
+        {
+          "bullet_id": "c5-b09",
+          "text": "Built Excel and Power BI models forecasting cash flow 13 weeks ahead."
+        },
+        {
+          "bullet_id": "c5-b10",
+          "text": "Holds an active CPA license."
+        }
+      ]
+    },
+    {
+      "candidate_id": "c6",
+      "resume_version_id": "c6-v1",
+      "company": "Corvid Software",
+      "title": "Technical Program Manager",
+      "bullets": [
+        {
+          "bullet_id": "c6-b01",
+          "text": "Ran a cross-functional program of 5 engineering teams to launch a payments product in 4 countries on schedule."
+        },
+        {
+          "bullet_id": "c6-b02",
+          "text": "Owned the quarterly roadmap and prioritized the backlog with engineering and design leads."
+        },
+        {
+          "bullet_id": "c6-b03",
+          "text": "Interviewed 40 customers and turned the findings into product requirements documents."
+        },
+        {
+          "bullet_id": "c6-b04",
+          "text": "Managed risks, dependencies and status reporting to the VP of Engineering in weekly reviews."
+        },
+        {
+          "bullet_id": "c6-b05",
+          "text": "Introduced Jira workflows and sprint rituals that improved delivery predictability by 30%."
+        },
+        {
+          "bullet_id": "c6-b06",
+          "text": "Negotiated scope and timelines with vendors and legal for a data-processing agreement."
+        },
+        {
+          "bullet_id": "c6-b07",
+          "text": "Holds a PMP certification and a Certified Scrum Master credential."
+        },
+        {
+          "bullet_id": "c6-b08",
+          "text": "Defined product success metrics and built dashboards tracking activation and retention."
+        },
+        {
+          "bullet_id": "c6-b09",
+          "text": "Led a migration program moving 200 internal services to Kubernetes across 12 teams."
+        },
+        {
+          "bullet_id": "c6-b10",
+          "text": "Facilitated quarterly planning and OKR setting for a 60-person engineering org."
+        }
+      ]
+    }
+  ],
+  "jds": [
+    {
+      "jd_id": "jd01",
+      "title": "Senior Backend Engineer, Trading Platform",
+      "company": "Harbor Markets",
+      "industry_sector": "finance",
+      "requirements": [
+        {
+          "clause": "Hands-on experience with the FIX protocol and electronic order routing",
+          "relevant": [
+            "c1-b02"
+          ],
+          "type": "lexical"
+        },
+        {
+          "clause": "Experience migrating legacy Sybase databases to PostgreSQL",
+          "relevant": [
+            "c1-b01"
+          ],
+          "type": "lexical"
+        },
+        {
+          "clause": "Track record of making high-throughput services faster",
+          "relevant": [
+            "c1-b04"
+          ],
+          "type": "semantic"
+        },
+        {
+          "clause": "Strong SQL skills for financial reporting",
+          "relevant": [
+            "c1-b08"
+          ],
+          "type": "mixed"
+        }
+      ]
+    },
+    {
+      "jd_id": "jd02",
+      "title": "Data Engineer, Streaming",
+      "company": "Riverbend Analytics",
+      "industry_sector": "technology",
+      "requirements": [
+        {
+          "clause": "Build real-time event pipelines with Kafka or Kinesis",
+          "relevant": [
+            "c1-b03",
+            "c2-b10"
+          ],
+          "type": "lexical"
+        },
+        {
+          "clause": "Experience with distributed message brokers and event-driven architecture",
+          "relevant": [
+            "c1-b03",
+            "c2-b10"
+          ],
+          "type": "semantic"
+        },
+        {
+          "clause": "Orchestrate data workflows with Apache Airflow",
+          "relevant": [
+            "c2-b06"
+          ],
+          "type": "lexical"
+        },
+        {
+          "clause": "Design shared data platforms that many teams build on",
+          "relevant": [
+            "c2-b05"
+          ],
+          "type": "semantic"
+        }
+      ]
+    },
+    {
+      "jd_id": "jd03",
+      "title": "Machine Learning Engineer",
+      "company": "Quanta Vision",
+      "industry_sector": "technology",
+      "requirements": [
+        {
+          "clause": "GPU programming experience with CUDA",
+          "relevant": [
+            "c2-b01"
+          ],
+          "type": "lexical"
+        },
+        {
+          "clause": "Train and fine-tune deep learning models in PyTorch",
+          "relevant": [
+            "c2-b02",
+            "c2-b08"
+          ],
+          "type": "mixed"
+        },
+        {
+          "clause": "Serve models in production under tight latency budgets",
+          "relevant": [
+            "c2-b03"
+          ],
+          "type": "mixed"
+        },
+        {
+          "clause": "Run controlled experiments to measure the impact of model changes",
+          "relevant": [
+            "c2-b04"
+          ],
+          "type": "semantic"
+        }
+      ]
+    },
+    {
+      "jd_id": "jd04",
+      "title": "Site Reliability Engineer",
+      "company": "Cobalt Cloud",
+      "industry_sector": "technology",
+      "requirements": [
+        {
+          "clause": "Deep Linux knowledge; eBPF tracing is a strong plus",
+          "relevant": [
+            "c3-b01"
+          ],
+          "type": "lexical"
+        },
+        {
+          "clause": "Lead incident response and write blameless postmortems",
+          "relevant": [
+            "c3-b04",
+            "c1-b09"
+          ],
+          "type": "mixed"
+        },
+        {
+          "clause": "Define SLOs and build alerting with Prometheus",
+          "relevant": [
+            "c3-b05"
+          ],
+          "type": "lexical"
+        },
+        {
+          "clause": "Keep production resilient by deliberately injecting failures",
+          "relevant": [
+            "c3-b10"
+          ],
+          "type": "semantic"
+        }
+      ]
+    },
+    {
+      "jd_id": "jd05",
+      "title": "Platform Engineer",
+      "company": "Kettle Systems",
+      "industry_sector": "technology",
+      "requirements": [
+        {
+          "clause": "Operate Kubernetes clusters at scale",
+          "relevant": [
+            "c3-b02"
+          ],
+          "type": "lexical"
+        },
+        {
+          "clause": "Infrastructure as code with Terraform",
+          "relevant": [
+            "c3-b03"
+          ],
+          "type": "lexical"
+        },
+        {
+          "clause": "Lower our monthly cloud bill",
+          "relevant": [
+            "c3-b08"
+          ],
+          "type": "semantic"
+        },
+        {
+          "clause": "Build continuous integration pipelines that make releases safer",
+          "relevant": [
+            "c1-b07"
+          ],
+          "type": "mixed"
+        }
+      ]
+    },
+    {
+      "jd_id": "jd06",
+      "title": "Registered Nurse, Intensive Care Unit",
+      "company": "St. Brigid Medical Center",
+      "industry_sector": "healthcare",
+      "requirements": [
+        {
+          "clause": "Current RN license with ACLS and BLS certification",
+          "relevant": [
+            "c4-b08"
+          ],
+          "type": "lexical"
+        },
+        {
+          "clause": "Experience caring for critically ill adults in an intensive care setting",
+          "relevant": [
+            "c4-b01",
+            "c4-b02"
+          ],
+          "type": "mixed"
+        },
+        {
+          "clause": "Proficiency with electronic health records such as Epic",
+          "relevant": [
+            "c4-b03"
+          ],
+          "type": "lexical"
+        },
+        {
+          "clause": "Manage mechanical ventilation and titrate intravenous medications",
+          "relevant": [
+            "c4-b02"
+          ],
+          "type": "semantic"
+        }
+      ]
+    },
+    {
+      "jd_id": "jd07",
+      "title": "Clinical Nurse Educator",
+      "company": "Maple Valley Health",
+      "industry_sector": "healthcare",
+      "requirements": [
+        {
+          "clause": "Orient and mentor new graduate nurses",
+          "relevant": [
+            "c4-b04"
+          ],
+          "type": "mixed"
+        },
+        {
+          "clause": "Lead quality improvement and infection prevention initiatives",
+          "relevant": [
+            "c4-b05",
+            "c4-b10"
+          ],
+          "type": "mixed"
+        },
+        {
+          "clause": "Teach patients and families how to manage their care at home",
+          "relevant": [
+            "c4-b07"
+          ],
+          "type": "semantic"
+        },
+        {
+          "clause": "Charge nurse or unit leadership experience",
+          "relevant": [
+            "c4-b09"
+          ],
+          "type": "lexical"
+        }
+      ]
+    },
+    {
+      "jd_id": "jd08",
+      "title": "Senior Accountant",
+      "company": "Granite Outdoor Co.",
+      "industry_sector": "retail",
+      "requirements": [
+        {
+          "clause": "Own the monthly close and prepare account reconciliations",
+          "relevant": [
+            "c5-b01",
+            "c5-b02"
+          ],
+          "type": "mixed"
+        },
+        {
+          "clause": "Working knowledge of US GAAP and ASC 606 revenue recognition",
+          "relevant": [
+            "c5-b07",
+            "c5-b02"
+          ],
+          "type": "lexical"
+        },
+        {
+          "clause": "Experience with SOX compliance and internal controls testing",
+          "relevant": [
+            "c5-b04"
+          ],
+          "type": "lexical"
+        },
+        {
+          "clause": "CPA preferred",
+          "relevant": [
+            "c5-b10"
+          ],
+          "type": "lexical"
+        }
+      ]
+    },
+    {
+      "jd_id": "jd09",
+      "title": "FP&A Analyst",
+      "company": "Orchard Health Plans",
+      "industry_sector": "finance",
+      "requirements": [
+        {
+          "clause": "Build budgets, forecasts and variance analysis for business leaders",
+          "relevant": [
+            "c5-b06",
+            "c5-b09"
+          ],
+          "type": "mixed"
+        },
+        {
+          "clause": "Advanced spreadsheet and BI modeling skills",
+          "relevant": [
+            "c5-b09"
+          ],
+          "type": "semantic"
+        },
+        {
+          "clause": "Partner with auditors to support the year-end audit",
+          "relevant": [
+            "c5-b03"
+          ],
+          "type": "lexical"
+        },
+        {
+          "clause": "Experience implementing an ERP or general ledger system such as NetSuite",
+          "relevant": [
+            "c5-b05"
+          ],
+          "type": "lexical"
+        }
+      ]
+    },
+    {
+      "jd_id": "jd10",
+      "title": "Technical Program Manager",
+      "company": "Signal Peak Software",
+      "industry_sector": "technology",
+      "requirements": [
+        {
+          "clause": "Drive cross-functional programs spanning multiple engineering teams",
+          "relevant": [
+            "c6-b01",
+            "c6-b09"
+          ],
+          "type": "mixed"
+        },
+        {
+          "clause": "Track risks and dependencies and report status to leadership",
+          "relevant": [
+            "c6-b04"
+          ],
+          "type": "mixed"
+        },
+        {
+          "clause": "PMP or Scrum certification",
+          "relevant": [
+            "c6-b07"
+          ],
+          "type": "lexical"
+        },
+        {
+          "clause": "Run planning cycles and set OKRs",
+          "relevant": [
+            "c6-b10"
+          ],
+          "type": "lexical"
+        }
+      ]
+    }
+  ]
+}

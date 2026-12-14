@@ -26,7 +26,7 @@
   - Chunk atomic `ResumeBullet`s and JD requirements; generate 1536-dim `gemini-embedding-2` vectors and upsert to `pgvector` (Pinecone-compatible interface).
   - **AC**: Top-K cosine similarity query returns `< 50ms` locally.
 
-- [ ] **P1-6** | **Build BM25 + Dense Vector + RRF + Reranker** (`P0`, `5 pts`, Owner: `Claude Code + Gemini`, Deps: `P1-5`)
+- [~] **P1-6** | **Build BM25 + Dense Vector + RRF + Reranker** (`P0`, `5 pts`, Owner: `Claude Code + Gemini`, Deps: `P1-5`)
   - Implement sparse BM25 index + dense search fused via Reciprocal Rank Fusion (`k=60`), followed by `bge-reranker-large` cross-encoder filtering (`< 0.70` dropped).
   - **AC**: Precision benchmark passes on 10 sample JDs.
 
