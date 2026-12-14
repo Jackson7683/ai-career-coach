@@ -11,7 +11,10 @@ data-quality checks that stand in for CHECK constraints.
 Manual runs: `{"keys": ["postings/dt=.../....jsonl"]}` loads specific files;
 `{"reload_all": true}` reloads every staged file in the bucket.
 
-Vector indexing of the same postings is P1-5.
+It also indexes each posting's requirement chunks in pgvector (P1-5,
+`pipelines.vectors`): chunks whose text didn't change are not re-embedded. The
+embedder comes from `EMBEDDING_PROVIDER` (`gemini` needs `GEMINI_API_KEY`;
+`hashing` is an offline stand-in). Unset: Gemini if a key is set, else hashing.
 """
 
 from __future__ import annotations
@@ -52,7 +55,7 @@ def _s3():
         "keys": Param([], type="array", description="Staged postings files to load (manual runs)."),
         "reload_all": Param(False, type="boolean", description="Reload every staged postings file."),
     },
-    tags=["warehouse", "p1-4"],
+    tags=["warehouse", "p1-4", "p1-5"],
     doc_md=__doc__,
 )
 def warehouse_sync():
@@ -110,7 +113,34 @@ def warehouse_sync():
             raise ValueError(f"Warehouse checks failed: {check}")
         return asdict(check)
 
-    load(resolve_keys()) >> validate()
+    @task
+    def index_vectors(keys: list[str]) -> dict:
+        from dataclasses import asdict
+
+        from pipelines import lake
+        from pipelines.vectors import IndexStats, PgVectorStore, embedder_from_env, index_postings
+
+        embedder = embedder_from_env()
+        s3 = _s3()
+        totals = IndexStats()
+        conn = _pg_conn()
+        try:
+            store = PgVectorStore(conn, embedder.model, embedder.dimensions)
+            store.ensure_schema()
+            for key in keys:
+                totals += index_postings(store, embedder, lake.read_staged(s3, BUCKET, key))
+                conn.commit()  # one file at a time, so a failure keeps finished files' embeddings
+        except BaseException:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+        return {"model": embedder.model, **asdict(totals)}
+
+    keys = resolve_keys()
+    loaded = load(keys)
+    loaded >> validate()
+    loaded >> index_vectors(keys)
 
 
 warehouse_sync()

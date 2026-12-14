@@ -104,7 +104,7 @@ The data pipeline ingests, structures, indexes, and warehouses job postings from
 | :---- | :---- | :---- | :---- |
 | **Raw Lakehouse** | Amazon S3 (Encrypted KMS) | Immutable raw JSON API responses, source PDF snapshots, versioned resume artifacts. | Batch reads for backfills; replay audits; source-of-truth cold storage. |
 | **Analytical Store** | Amazon Redshift Serverless (Postgres locally) | Star-schema dimensional model: `dim_skills`, `dim_companies`, `fact_job_postings`, `fact_match_runs`. | Aggregations via MetricFlow; Text-to-Query analytics; market demand trends. |
-| **Vector Index** | Pinecone Enterprise (pgvector locally) | 1536-dimension text-embedding-3-large vectors representing atomic resume bullets and JD requirements. | Approximate Nearest Neighbor (ANN) cosine similarity search for dense retrieval. |
+| **Vector Index** | Pinecone Enterprise (pgvector locally) | 1536-dimension `gemini-embedding-2` vectors representing atomic resume bullets and JD requirements. | Approximate Nearest Neighbor (ANN) cosine similarity search for dense retrieval. |
 
 # **4\. Ontology Layer & Knowledge Graph (Pillar 1\)**
 
@@ -218,7 +218,7 @@ Tailoring a resume requires both lexical precision (e.g., matching a requirement
 1. **Decomposition & Extraction**: Target JDs pass through an extraction pass that generates a structured JSON schema isolating required tools, domain constraints, and leadership competencies.  
 2. **Dual-Channel Search Execution**:  
    * *Sparse Retrieval (BM25)*: An exact-match index scores candidate bullets against rare domain tokens (`Sybase`, `eBPF`, `FIX Protocol`, `CUDA`).  
-   * *Dense Retrieval (Pinecone)*: Embeddings generated via `text-embedding-3-large` retrieve semantically aligned accomplishments that use different terminology.  
+   * *Dense Retrieval (Pinecone)*: Embeddings generated via `gemini-embedding-2` retrieve semantically aligned accomplishments that use different terminology.  
 3. **Reciprocal Rank Fusion (RRF)**:  
    \$\$RRF\_Score(d \\in D) \= \\sum\_{m \\in M} \\frac{1}{k \+ r\_m(d)}\$\$  
    Where \$k \= 60\$, \$M \= {BM25, Dense}\$, and \$r\_m(d)\$ is the document rank within search model \$m\$.  
