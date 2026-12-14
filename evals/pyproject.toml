@@ -3,10 +3,11 @@ name = "evals"
 version = "0.1.0"
 description = "Golden dataset and Ragas regression gate."
 requires-python = ">=3.13"
-dependencies = ["pipelines"]
+dependencies = ["pipelines", "api"]
 
 [tool.uv.sources]
 pipelines = { workspace = true }
+api = { workspace = true }
 
 [build-system]
 requires = ["hatchling"]

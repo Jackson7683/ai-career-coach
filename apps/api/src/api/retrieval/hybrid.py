@@ -20,9 +20,9 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
-from pipelines.search.bm25 import BM25Index, SparseMatch
-from pipelines.search.fusion import RRF_K, reciprocal_rank_fusion
-from pipelines.search.rerank import RERANK_THRESHOLD, Reranker
+from api.retrieval.bm25 import BM25Index, SparseMatch
+from api.retrieval.fusion import RRF_K, reciprocal_rank_fusion
+from api.retrieval.rerank import RERANK_THRESHOLD, Reranker
 from pipelines.vectors.chunking import ChunkKind
 from pipelines.vectors.embedding import Embedder
 from pipelines.vectors.index import NAMESPACES

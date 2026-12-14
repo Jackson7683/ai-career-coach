@@ -88,6 +88,26 @@ wheels = [
 name = "api"
 version = "0.1.0"
 source = { editable = "apps/api" }
+dependencies = [
+    { name = "pipelines" },
+]
+
+[package.optional-dependencies]
+rerank = [
+    { name = "numpy" },
+    { name = "onnxruntime", version = "1.23.2", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'darwin'" },
+    { name = "onnxruntime", version = "1.32.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'x86_64' or sys_platform != 'darwin'" },
+    { name = "tokenizers" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "numpy", marker = "extra == 'rerank'", specifier = ">=2.0" },
+    { name = "onnxruntime", marker = "extra == 'rerank'", specifier = ">=1.20" },
+    { name = "pipelines", editable = "pipelines" },
+    { name = "tokenizers", marker = "extra == 'rerank'", specifier = ">=0.20" },
+]
+provides-extras = ["rerank"]
 
 [[package]]
 name = "attrs"
@@ -553,11 +573,15 @@ name = "evals"
 version = "0.1.0"
 source = { editable = "evals" }
 dependencies = [
+    { name = "api" },
     { name = "pipelines" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "pipelines", editable = "pipelines" }]
+requires-dist = [
+    { name = "api", editable = "apps/api" },
+    { name = "pipelines", editable = "pipelines" },
+]
 
 [[package]]
 name = "filelock"
@@ -1250,24 +1274,15 @@ pii = [
     { name = "presidio-anonymizer", version = "2.2.364", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'darwin'" },
     { name = "presidio-anonymizer", version = "2.2.366", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'x86_64' or sys_platform != 'darwin'" },
 ]
-rerank = [
-    { name = "numpy" },
-    { name = "onnxruntime", version = "1.23.2", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine == 'x86_64' and sys_platform == 'darwin'" },
-    { name = "onnxruntime", version = "1.32.0", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'x86_64' or sys_platform != 'darwin'" },
-    { name = "tokenizers" },
-]
 
 [package.metadata]
 requires-dist = [
     { name = "en-core-web-sm", marker = "extra == 'pii'", url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" },
-    { name = "numpy", marker = "extra == 'rerank'", specifier = ">=2.0" },
-    { name = "onnxruntime", marker = "extra == 'rerank'", specifier = ">=1.20" },
     { name = "presidio-analyzer", marker = "extra == 'pii'", specifier = ">=2.2" },
     { name = "presidio-anonymizer", marker = "extra == 'pii'", specifier = ">=2.2" },
     { name = "pydantic", specifier = ">=2.11" },
-    { name = "tokenizers", marker = "extra == 'rerank'", specifier = ">=0.20" },
 ]
-provides-extras = ["pii", "rerank"]
+provides-extras = ["pii"]
 
 [[package]]
 name = "pluggy"

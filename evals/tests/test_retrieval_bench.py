@@ -7,7 +7,7 @@ key and the model.
 """
 
 from evals.retrieval_bench import load_dataset, offline_store, per_jd, precision_at, run_benchmark, summarize
-from pipelines.search import TermOverlapReranker
+from api.retrieval import TermOverlapReranker
 from pipelines.vectors import HashingEmbedder
 
 

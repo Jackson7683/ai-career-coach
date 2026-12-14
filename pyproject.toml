@@ -41,5 +41,5 @@ required-environments = [
 dev = ["pytest>=8.4", "psycopg[binary]>=3.2"]
 
 [tool.pytest.ini_options]
-testpaths = ["mcp_servers/job_fetcher/tests", "pipelines/tests", "evals/tests"]
+testpaths = ["mcp_servers/job_fetcher/tests", "pipelines/tests", "apps/api/tests", "evals/tests"]
 addopts = "--import-mode=importlib"

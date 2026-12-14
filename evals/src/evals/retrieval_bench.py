@@ -30,7 +30,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from pipelines.search import HybridConfig, HybridSearcher, Reranker
+from api.retrieval import HybridConfig, HybridSearcher, Reranker
 from pipelines.vectors import ChunkKind, Embedder, InMemoryVectorStore, ResumeBullet, VectorStore, index_resume
 
 DATASET = Path(__file__).resolve().parents[2] / "retrieval_bench" / "sample_jds.json"

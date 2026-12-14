@@ -25,7 +25,7 @@ import time
 import uuid
 
 from evals.retrieval_bench import offline_store, per_jd, run_benchmark, summarize
-from pipelines.search import reranker_from_env
+from api.retrieval import reranker_from_env
 from pipelines.vectors import PgVectorStore, embedder_from_env
 
 

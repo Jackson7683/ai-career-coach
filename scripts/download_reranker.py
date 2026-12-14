@@ -11,7 +11,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from pipelines.search.rerank import BGE_REVISION, default_model_dir, download_bge
+from api.retrieval.rerank import BGE_REVISION, default_model_dir, download_bge
 
 
 def main() -> None:

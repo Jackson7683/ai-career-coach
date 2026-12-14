@@ -1,13 +1,15 @@
 """Hybrid retrieval (P1-6): BM25 + dense vectors, Reciprocal Rank Fusion, cross-encoder reranking.
 
-`HybridSearcher` runs the whole pipeline over the chunks indexed by
-`pipelines.vectors`; `bm25`, `fusion` and `rerank` hold the parts.
+Request-time search for the API's agents (the gap analyzer matches each JD
+requirement against a candidate's resume bullets). `HybridSearcher` runs the
+whole pipeline over the chunks that the ingestion side (`pipelines.vectors`,
+run by `warehouse_sync`) indexed; `bm25`, `fusion` and `rerank` hold the parts.
 """
 
-from pipelines.search.bm25 import BM25Index, SparseMatch, tokenize
-from pipelines.search.fusion import RRF_K, reciprocal_rank_fusion
-from pipelines.search.hybrid import HybridConfig, HybridHit, HybridSearcher, SearchTrace
-from pipelines.search.rerank import (
+from api.retrieval.bm25 import BM25Index, SparseMatch, tokenize
+from api.retrieval.fusion import RRF_K, reciprocal_rank_fusion
+from api.retrieval.hybrid import HybridConfig, HybridHit, HybridSearcher, SearchTrace
+from api.retrieval.rerank import (
     RERANK_THRESHOLD, BgeReranker, Reranker, RerankerError, TermOverlapReranker, download_bge, reranker_from_env,
 )
 

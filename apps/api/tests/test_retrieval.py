@@ -4,11 +4,11 @@ import threading
 
 import pytest
 
-from pipelines.search import (
+from api.retrieval import (
     BgeReranker, BM25Index, HybridConfig, HybridSearcher, RerankerError, TermOverlapReranker,
     reciprocal_rank_fusion, reranker_from_env, tokenize,
 )
-from pipelines.search.rerank import BGE_FILES, BGE_REPO, download_bge
+from api.retrieval.rerank import BGE_FILES, BGE_REPO, download_bge
 from pipelines.vectors import (
     ChunkKind, HashingEmbedder, InMemoryVectorStore, PgVectorStore, ResumeBullet, index_resume,
 )

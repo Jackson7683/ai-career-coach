@@ -59,7 +59,7 @@ class VectorStore(Protocol):
     def scan(self, namespace: str, filter: Mapping[str, Any] | None = None) -> list[tuple[str, Metadata]]:
         """Every (id, metadata) in the namespace that matches `filter`, without vectors.
 
-        Feeds the sparse (BM25) index in `pipelines.search`, which needs the chunk
+        Feeds the sparse (BM25) index in `api.retrieval` (apps/api), which needs the chunk
         texts stored in metadata. A Pinecone adapter would page through `list` + `fetch`.
         """
         ...

@@ -8,7 +8,7 @@ scoring below 0.70 are dropped.
 - `BgeReranker`: `BAAI/bge-reranker-large` (XLM-RoBERTa, 560M params) through
   ONNX Runtime, using the ONNX export in BAAI's own model repo. The model
   outputs one logit per pair; the score is its sigmoid, in [0, 1], which is the
-  scale the 0.70 threshold applies to. Needs the `pipelines[rerank]` extra
+  scale the 0.70 threshold applies to. Needs the `api[rerank]` extra
   (onnxruntime, tokenizers, numpy) and the model files (~2.3 GB), fetched once
   with `uv run python scripts/download_reranker.py` into
   `~/.cache/ai-career-coach/models/bge-reranker-large` (override with
@@ -33,7 +33,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any, Protocol, runtime_checkable
 
-from pipelines.search.bm25 import BM25Index, tokenize
+from api.retrieval.bm25 import BM25Index, tokenize
 
 RERANK_THRESHOLD = 0.70
 BGE_REPO = "BAAI/bge-reranker-large"
