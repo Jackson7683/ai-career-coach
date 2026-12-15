@@ -9,7 +9,8 @@
 `scripts/apply_neo4j_schema.py` wraps this for the command line. Neo4j 5 Community
 runs schema commands one per transaction, so each statement gets its own auto-commit
 run. Only the constructs used in schema.cypher are parsed: named uniqueness
-constraints and named range / text / fulltext indexes on nodes or relationships.
+constraints, named range / text / fulltext indexes on nodes or relationships, and
+`DROP CONSTRAINT|INDEX name IF EXISTS` for retired objects.
 """
 
 from __future__ import annotations
@@ -36,6 +37,7 @@ _CONSTRAINT_RE = re.compile(
     r"FOR\s+\(\w+:(?P<label>\w+)\)\s+REQUIRE\s+(?P<props>.+?)\s+IS\s+UNIQUE$",
     re.IGNORECASE | re.DOTALL,
 )
+_DROP_RE = re.compile(r"^DROP\s+(?P<what>CONSTRAINT|INDEX)\s+(?P<name>\w+)\s+IF\s+EXISTS$", re.IGNORECASE)
 _INDEX_RE = re.compile(
     r"^CREATE\s+(?:(?P<kind>RANGE|TEXT|FULLTEXT)\s+)?INDEX\s+(?P<name>\w+)\s+IF\s+NOT\s+EXISTS\s+"
     r"FOR\s+(?:\(\w+:(?P<label>\w+)\)|\(\)-\[\w+:(?P<rel>\w+)\]-\(\))\s+"
@@ -49,7 +51,7 @@ class SchemaObject:
     """One constraint or index, in the shape SHOW CONSTRAINTS / SHOW INDEXES reports it."""
 
     name: str
-    category: str  # "constraint" | "index"
+    category: str  # "constraint" | "index" | "drop" (retired: must not exist)
     type: str  # UNIQUENESS | RANGE | TEXT | FULLTEXT
     entity_type: str  # NODE | RELATIONSHIP
     labels_or_types: tuple[str, ...]
@@ -60,13 +62,14 @@ class SchemaObject:
 class SchemaReport:
     expected: int
     missing: list[str] = field(default_factory=list)
+    retired_present: list[str] = field(default_factory=list)  # DROP'd in the file but still in the database
     mismatched: list[str] = field(default_factory=list)
     not_online: list[str] = field(default_factory=list)
     extra: list[str] = field(default_factory=list)  # in the database, not in the file: reported, not a failure
 
     @property
     def ok(self) -> bool:
-        return not (self.missing or self.mismatched or self.not_online)
+        return not (self.missing or self.mismatched or self.not_online or self.retired_present)
 
     @property
     def problems(self) -> list[str]:
@@ -74,6 +77,7 @@ class SchemaReport:
             [f"missing: {n}" for n in self.missing]
             + [f"different definition: {n}" for n in self.mismatched]
             + [f"not online: {n}" for n in self.not_online]
+            + [f"retired but still present: {n}" for n in self.retired_present]
         )
 
 
@@ -89,6 +93,8 @@ def load_statements(path: Path = SCHEMA_PATH) -> list[str]:
 
 
 def parse_statement(statement: str) -> SchemaObject:
+    if m := _DROP_RE.match(statement):
+        return SchemaObject(m["name"], "drop", m["what"].upper(), "", (), ())
     if m := _CONSTRAINT_RE.match(statement):
         return SchemaObject(
             name=m["name"],
@@ -111,7 +117,12 @@ def parse_statement(statement: str) -> SchemaObject:
 
 
 def expected_objects(path: Path = SCHEMA_PATH) -> list[SchemaObject]:
-    return [parse_statement(s) for s in load_statements(path)]
+    """Constraints and indexes the file creates (retired `DROP` entries left out)."""
+    return [o for o in map(parse_statement, load_statements(path)) if o.category != "drop"]
+
+
+def retired_names(path: Path = SCHEMA_PATH) -> list[str]:
+    return [o.name for o in map(parse_statement, load_statements(path)) if o.category == "drop"]
 
 
 def apply_schema(driver: Driver, path: Path = SCHEMA_PATH, *, database: str | None = None,
@@ -166,7 +177,9 @@ def verify_schema(driver: Driver, path: Path = SCHEMA_PATH, *, database: str | N
             backing = indexes.get(obj.name)  # a uniqueness constraint owns a range index of the same name
             if backing is not None and backing["state"] != "ONLINE":
                 report.not_online.append(obj.name)
-    names = {o.name for o in expected}
+    retired = retired_names(path)
+    report.retired_present = [n for n in retired if n in constraints or n in indexes]
+    names = {o.name for o in expected} | set(retired)
     report.extra = sorted(
         n for n, r in {**constraints, **indexes}.items()
         if n not in names and r.get("type") != "LOOKUP" and not r.get("owningConstraint")

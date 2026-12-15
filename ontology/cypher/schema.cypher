@@ -3,9 +3,10 @@
 // Apply:  uv run python scripts/apply_neo4j_schema.py      (needs the stack's Neo4j: npm run stack:up)
 //
 // Rules for this file
-// - Every statement is idempotent (IF NOT EXISTS) and named, so re-running it is safe and
+// - Every statement is idempotent (CREATE ... IF NOT EXISTS / DROP ... IF EXISTS) and named, so re-running it is safe and
 //   `api.graph.schema.verify_schema` can compare the database with this file by name.
 //   Changing an existing definition needs a DROP first: IF NOT EXISTS keeps the old one.
+//   Retired objects stay listed as `DROP ... IF EXISTS` so older databases catch up.
 // - Neo4j 5 Community only: uniqueness constraints and range / text / fulltext indexes.
 //   Property existence, property type and node key constraints are Enterprise-only, so
 //   required properties are checked by the loaders, not here.
@@ -119,9 +120,6 @@ FOR (c:Candidate) REQUIRE c.id IS UNIQUE;
 CREATE CONSTRAINT career_goal_id_unique IF NOT EXISTS
 FOR (g:CareerGoal) REQUIRE g.id IS UNIQUE;
 
-CREATE CONSTRAINT experience_id_unique IF NOT EXISTS
-FOR (e:Experience) REQUIRE e.id IS UNIQUE;
-
 CREATE CONSTRAINT resume_version_id_unique IF NOT EXISTS
 FOR (rv:ResumeVersion) REQUIRE rv.id IS UNIQUE;
 
@@ -133,6 +131,13 @@ FOR (g:CareerGoal) ON (g.candidate_id);
 
 CREATE INDEX career_goal_mode IF NOT EXISTS
 FOR (g:CareerGoal) ON (g.goal_mode);
+
+// :Experience has no unique constraint (BLUEPRINT section 4): the same job may appear once per
+// resume version. Drop the constraint an earlier version of this file created.
+DROP CONSTRAINT experience_id_unique IF EXISTS;
+
+CREATE INDEX experience_id IF NOT EXISTS
+FOR (e:Experience) ON (e.id);
 
 CREATE INDEX experience_candidate IF NOT EXISTS
 FOR (e:Experience) ON (e.candidate_id);

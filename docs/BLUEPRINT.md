@@ -137,16 +137,24 @@ The graph topology decouples into three specialized sub-graphs that cleanly sepa
 * **Sub-Graph 3: User Identity & Career State Graph (Candidate Private Workspace)**: Strictly scoped per `$candidate_id`. `:CareerGoal` supports nullable `target_title`, storing `raw_intent`, `goal_mode` (`"exploring"` | `"concrete_role"` | `"directional"` | `"outcome_driven"` | `"sustain_and_deepen"`), universal numeric weights (`weight_compensation`, `weight_stability_longevity`, `weight_leadership_scope`, `weight_work_life_balance`), `[:SEEKS_DRIVER {priority}]->(:CareerDriver)`, and optional resolved `[:MAPS_TO {confidence, fit_reason}]->(:RoleArchetype)`. Isolates private candidate history via `:Experience`, `:ResumeVersion`, `:ResumeBullet` (storing `embedding_id` while vectors live in Pinecone/`pgvector`), `[:DEMONSTRATES]`, `[:HOLDS_CREDENTIAL]`, hard `[:EXCLUDES]` boundaries, and `[:JOB_INTERACTION]`.
 
 ```
-// Core Constraints
+// Core Constraints (12 Unique Constraints; :Experience intentionally unconstrained for per-resume-version flexibility)
 CREATE CONSTRAINT FOR (c:Candidate) REQUIRE c.id IS UNIQUE;
 CREATE CONSTRAINT FOR (s:Skill) REQUIRE s.name IS UNIQUE;
+CREATE CONSTRAINT FOR (sc:SkillCategory) REQUIRE sc.name IS UNIQUE;
 CREATE CONSTRAINT FOR (cert:Certification) REQUIRE cert.name IS UNIQUE;
+CREATE CONSTRAINT FOR (ct:CareerTrack) REQUIRE ct.id IS UNIQUE;
 CREATE CONSTRAINT FOR (ra:RoleArchetype) REQUIRE ra.id IS UNIQUE;
 CREATE CONSTRAINT FOR (cd:CareerDriver) REQUIRE cd.name IS UNIQUE;
+CREATE CONSTRAINT FOR (co:Company) REQUIRE co.id IS UNIQUE;
 CREATE CONSTRAINT FOR (j:JobPosting) REQUIRE j.id IS UNIQUE;
 CREATE CONSTRAINT FOR (b:ResumeBullet) REQUIRE b.id IS UNIQUE;
 CREATE CONSTRAINT FOR (g:CareerGoal) REQUIRE g.id IS UNIQUE;
 CREATE CONSTRAINT FOR (rv:ResumeVersion) REQUIRE rv.id IS UNIQUE;
+
+// Multi-Sector Lookup Indexes
+CREATE INDEX FOR (s:Skill) ON (s.industry_sector);
+CREATE INDEX FOR (s:Skill) ON (s.canonical_name);
+CREATE INDEX FOR (j:JobPosting) ON (j.industry_sector);
 
 // Sub-Graph 1 & 2: Global Taxonomies, Certifications, Progression & Drivers
 (:Certification {name: "PMP", issuing_body: "PMI", is_mandatory_gate: true})
