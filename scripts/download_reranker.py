@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from pipelines.envfile import load_env_files
 from api.retrieval.rerank import BGE_REVISION, default_model_dir, download_bge
 
 
@@ -19,6 +20,7 @@ def main() -> None:
     ap.add_argument("--dir", type=Path, default=None)
     ap.add_argument("--revision", default=BGE_REVISION)
     args = ap.parse_args()
+    load_env_files()  # picks up RERANKER_MODEL_DIR from .env / .env.local
     path = download_bge(args.dir or default_model_dir(), revision=args.revision)
     print(f"bge-reranker-large ready in {path}")
 

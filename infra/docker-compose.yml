@@ -98,8 +98,11 @@ services:
       ATS_USE_SAMPLES: ${ATS_USE_SAMPLES:-false}
       # P1-5 embeddings: gemini | hashing (unset: gemini when GEMINI_API_KEY is set, else hashing)
       EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-}
-    # GEMINI_API_KEY and other secrets come from the gitignored .env.local, if it exists.
+    # GEMINI_API_KEY / GOOGLE_API_KEY and other secrets come from the gitignored .env and
+    # .env.local (later wins); the `environment:` values above take precedence over both.
     env_file:
+      - path: ../.env
+        required: false
       - path: ../.env.local
         required: false
     entrypoint: >

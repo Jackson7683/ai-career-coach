@@ -8,10 +8,10 @@ Exits non-zero when the final pipeline's mean precision@3 is under the gate.
     uv run python scripts/bench_hybrid_search.py                  # offline: hashing embedder, no reranker
     uv run python scripts/bench_hybrid_search.py --store pg       # same, on the Docker stack's pgvector
 
-Real models (Jie's Mac): put GEMINI_API_KEY in .env.local, then
+Real models (Jie's Mac): put GEMINI_API_KEY (or GOOGLE_API_KEY) in .env or
+.env.local; the script loads both. Then
     uv sync --all-packages --all-extras
     uv run python scripts/download_reranker.py                    # ~2.3 GB, once
-    set -a; source .env.local; set +a
     uv run python scripts/bench_hybrid_search.py
 """
 
@@ -28,6 +28,7 @@ from evals.retrieval_bench import (
     offline_store, per_jd, rerank_score_stats, run_benchmark, summarize, threshold_sweep,
 )
 from api.retrieval import RERANK_THRESHOLD, HybridConfig, reranker_from_env
+from pipelines.envfile import load_env_files
 from pipelines.vectors import HashingEmbedder, PgVectorStore, embedder_from_env
 from pipelines.vectors.embedding import gemini_api_key
 
@@ -44,6 +45,7 @@ def main() -> int:
         "WAREHOUSE_TEST_DSN", "postgresql://coach:coach_local_pw@localhost:5432/career_coach"))
     args = ap.parse_args()
 
+    load_env_files()  # .env then .env.local; shell variables win
     embedder = embedder_from_env()
     reranker = None if args.no_rerank else reranker_from_env()
     print(f"embedder: {embedder.model} ({embedder.dimensions} dims); "
@@ -52,7 +54,7 @@ def main() -> int:
         why = "EMBEDDING_PROVIDER=hashing is set" if gemini_api_key() else \
             "neither GEMINI_API_KEY nor GOOGLE_API_KEY is in the environment"
         print(f"WARNING: using the offline hashing embedder, not Gemini ({why}). "
-              "Load the key with: set -a; source .env.local; set +a")
+              "Put GEMINI_API_KEY or GOOGLE_API_KEY in .env or .env.local.")
 
     conn = admin = dbname = None
     if args.store == "pg":
