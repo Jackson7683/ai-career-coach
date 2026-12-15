@@ -106,7 +106,7 @@ The data pipeline ingests, structures, indexes, and warehouses job postings from
 | :--- | :--- | :--- | :--- |
 | **Raw Lakehouse** | Amazon S3 (Encrypted KMS) | Immutable raw JSON API responses, source PDF snapshots, versioned resume artifacts. | Batch reads for backfills; replay audits; source-of-truth cold storage. |
 | **Analytical Store** | Amazon Redshift Serverless (Postgres locally) | Star-schema dimensional model: `dim_skills`, `dim_companies`, `fact_job_postings`, `fact_match_runs`. | Aggregations via MetricFlow; Text-to-Query analytics; market demand trends. |
-| **Vector Index** | Pinecone Enterprise (`pgvector` locally) | 1536-dimension `text-embedding-3-large` vectors representing atomic resume bullets and JD requirements. | Approximate Nearest Neighbor (ANN) cosine similarity search for dense retrieval. |
+| **Vector Index** | Pinecone Enterprise (`pgvector` locally) | 1536-dimension `gemini-embedding-2` vectors representing atomic resume bullets and JD requirements. | Approximate Nearest Neighbor (ANN) cosine similarity search for dense retrieval. |
 
 ## 4. Ontology Layer & Knowledge Graph (Pillar 1)
 
