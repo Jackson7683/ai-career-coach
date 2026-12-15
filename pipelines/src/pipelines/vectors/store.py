@@ -56,6 +56,14 @@ class VectorStore(Protocol):
 
     def list(self, prefix: str, namespace: str) -> list[str]: ...
 
+    def scan(self, namespace: str, filter: Mapping[str, Any] | None = None) -> list[tuple[str, Metadata]]:
+        """Every (id, metadata) in the namespace that matches `filter`, without vectors.
+
+        Feeds the sparse (BM25) index in `api.retrieval` (apps/api), which needs the chunk
+        texts stored in metadata. A Pinecone adapter would page through `list` + `fetch`.
+        """
+        ...
+
 
 # --- filters ----------------------------------------------------------------------
 
@@ -172,6 +180,10 @@ class InMemoryVectorStore:
 
     def list(self, prefix: str, namespace: str) -> list[str]:
         return sorted(i for i in self._data.get(namespace, {}) if i.startswith(prefix))
+
+    def scan(self, namespace: str, filter: Mapping[str, Any] | None = None) -> list[tuple[str, Metadata]]:
+        return [(r.id, dict(r.metadata)) for r in sorted(self._data.get(namespace, {}).values(), key=lambda r: r.id)
+                if not filter or _matches(r.metadata, filter)]
 
 
 # --- pgvector ---------------------------------------------------------------------
@@ -315,6 +327,16 @@ class PgVectorStore:
                 (namespace, self.model, _like_escape(prefix) + "%"),
             )
             return [r[0] for r in cur.fetchall()]
+
+    def scan(self, namespace: str, filter: Mapping[str, Any] | None = None) -> list[tuple[str, Metadata]]:
+        where, params = filter_sql(filter)
+        with self.conn.cursor() as cur:
+            cur.execute(
+                f"SELECT id, metadata FROM {self.table} WHERE namespace = %s AND model = %s AND {where} ORDER BY id",
+                [namespace, self.model, *params],
+            )
+            rows = cur.fetchall()
+        return [(i, json.loads(m) if isinstance(m, str) else m) for i, m in rows]
 
     def count(self, namespace: str | None = None) -> int:
         with self.conn.cursor() as cur:

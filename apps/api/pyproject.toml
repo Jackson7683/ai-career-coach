@@ -3,7 +3,21 @@ name = "api"
 version = "0.1.0"
 description = "FastAPI core service: LangGraph agents, guardrails, Redis cache."
 requires-python = ">=3.13"
-dependencies = []
+# pipelines provides the shared vector store, embedder and chunking (P1-5)
+dependencies = ["pipelines"]
+
+[project.optional-dependencies]
+# bge-reranker-large cross-encoder on ONNX Runtime (P1-6). No PyTorch: it has no
+# Intel-Mac wheels for Python 3.13. onnxruntime 1.23.x is the last release with
+# macOS x86_64 wheels, so the Intel-Mac lock stays on it.
+rerank = [
+    "onnxruntime>=1.20",
+    "tokenizers>=0.20",
+    "numpy>=2.0",
+]
+
+[tool.uv.sources]
+pipelines = { workspace = true }
 
 [build-system]
 requires = ["hatchling"]

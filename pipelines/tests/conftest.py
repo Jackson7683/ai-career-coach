@@ -36,33 +36,4 @@ class FakeS3:
 def fake_s3() -> FakeS3:
     return FakeS3()
 
-
-# --- Postgres -------------------------------------------------------------------
-# Warehouse tests need a Postgres 15+ server (MERGE). They use the Docker stack's
-# Postgres by default and skip when it isn't running:
-#   npm run stack:up        # or: docker compose -f infra/docker-compose.yml up -d postgres
-# Override with WAREHOUSE_TEST_DSN. Each test gets a throwaway database.
-
-import os
-import uuid
-
-DEFAULT_TEST_DSN = "postgresql://coach:coach_local_pw@localhost:5432/career_coach"
-
-
-@pytest.fixture
-def pg_conn():
-    psycopg = pytest.importorskip("psycopg")
-    dsn = os.environ.get("WAREHOUSE_TEST_DSN", DEFAULT_TEST_DSN)
-    try:
-        admin = psycopg.connect(dsn, autocommit=True, connect_timeout=3)
-    except psycopg.OperationalError as exc:
-        pytest.skip(f"Postgres not reachable at {dsn}: {exc}")
-    name = f"pipelines_test_{uuid.uuid4().hex[:12]}"
-    admin.execute(f"CREATE DATABASE {name}")
-    conn = psycopg.connect(psycopg.conninfo.make_conninfo(dsn, dbname=name))
-    try:
-        yield conn
-    finally:
-        conn.close()
-        admin.execute(f"DROP DATABASE {name} WITH (FORCE)")
-        admin.close()
+# The `pg_conn` fixture (throwaway Postgres database) lives in the root conftest.py.
