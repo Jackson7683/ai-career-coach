@@ -55,12 +55,13 @@ FOR ()-[t:TRANSFERS_TO]-() ON (t.weight);
 // ---------------------------------------------------------------------------------------------
 // Sub-graph 2: Market & Career Path (shared global market state)
 //   (:Company {id, name, industry_sector})
-//   (:JobPosting {id, title, industry_sector, work_mode, seniority_level, ...})
+//   (:JobPosting {id, role, industry_sector, ...})
 //   (:CareerTrack {id, name})
 //   (:RoleArchetype {id, title, industry_sector})
 //   (:CareerDriver {name})
 //   Edges: [:PROGRESSES_TO {typical_years, key_delta_skills}], [:REQUIRES_CREDENTIAL],
-//          [:OFFERS_DRIVER], plus posting/company/track links (POSTED_BY, REQUIRES_SKILL, ...)
+//          [:OFFERS_DRIVER], (:JobPosting)-[:REQUIRES {level, min_years}]->(:Skill).
+//   The blueprint names no edges for JobPosting -> Company or RoleArchetype -> CareerTrack yet.
 // ---------------------------------------------------------------------------------------------
 
 CREATE CONSTRAINT company_id_unique IF NOT EXISTS
@@ -81,8 +82,8 @@ FOR (cd:CareerDriver) REQUIRE cd.name IS UNIQUE;
 CREATE INDEX company_name IF NOT EXISTS
 FOR (co:Company) ON (co.name);
 
-CREATE INDEX job_posting_sector_work_mode IF NOT EXISTS
-FOR (j:JobPosting) ON (j.industry_sector, j.work_mode);
+CREATE INDEX job_posting_sector IF NOT EXISTS
+FOR (j:JobPosting) ON (j.industry_sector);
 
 CREATE INDEX role_archetype_sector IF NOT EXISTS
 FOR (ra:RoleArchetype) ON (ra.industry_sector);
@@ -101,7 +102,8 @@ FOR (ra:RoleArchetype) ON (ra.title);
 //   (:ResumeBullet {id, candidate_id, embedding_id, text})
 //   Edges: [:PURSUES], [:SEEKS_DRIVER {priority}], [:MAPS_TO {confidence, fit_reason}],
 //          [:HELD], [:OWNS_VERSION], [:CONTAINS], [:DEMONSTRATES {proficiency, years_applied}],
-//          [:HOLDS_CREDENTIAL {issued_date}], [:EXCLUDES], [:JOB_INTERACTION {type, created_at}]
+//          [:HOLDS_CREDENTIAL {issued_date}], [:EXCLUDES {reason, verified_date}],
+//          [:JOB_INTERACTION {type, timestamp, fit_notes, resume_version_id}]
 //
 // Tenant scoping: every private node except :Candidate carries `candidate_id`, indexed below,
 // so API queries can filter on it directly (the id comes from the session, never the request
@@ -144,5 +146,5 @@ CREATE INDEX resume_bullet_embedding_id IF NOT EXISTS
 FOR (b:ResumeBullet) ON (b.embedding_id);
 
 // Recent-interaction windows for the behavioral signal buffer.
-CREATE INDEX job_interaction_created_at IF NOT EXISTS
-FOR ()-[ji:JOB_INTERACTION]-() ON (ji.created_at);
+CREATE INDEX job_interaction_timestamp IF NOT EXISTS
+FOR ()-[ji:JOB_INTERACTION]-() ON (ji.timestamp);

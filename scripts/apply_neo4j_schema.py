@@ -14,6 +14,8 @@ from __future__ import annotations
 import argparse
 import sys
 
+from neo4j.exceptions import ServiceUnavailable
+
 from api.graph import apply_schema, driver_from_env, expected_objects, verify_schema
 
 
@@ -26,7 +28,11 @@ def main() -> int:
     objects = expected_objects()
     n_constraints = sum(o.category == "constraint" for o in objects)
     with driver_from_env() as driver:
-        driver.verify_connectivity()
+        try:
+            driver.verify_connectivity()
+        except ServiceUnavailable as exc:
+            print(f"Neo4j not reachable ({exc}). Start it with `npm run stack:up`.", file=sys.stderr)
+            return 2
         if not args.verify_only:
             apply_schema(driver, database=args.database)
             print(f"applied {len(objects)} statements ({n_constraints} constraints, "
