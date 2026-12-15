@@ -79,6 +79,10 @@ def test_sources_parse_sample_formats():
     sp = sample_candidates("sp500")
     assert [(c.company_name, c.industry_sector) for c in sp] == [
         ("Ledgerly", "finance"), ("Workday-Only Retail Corp.", "retail")]
+    gov = sample_candidates("usajobs")
+    assert [(c.company_name, c.boards[0].label(), c.industry_sector) for c in gov] == [
+        ("Veterans Health Administration", "usajobs/vata", "government"),
+        ("Sample Office With No Openings", "usajobs/vaxx", "government")]  # parent VA and disabled codes dropped
     assert yc_candidates([{"name": "X", "status": "Active", "isHiring": True, "industry": "Nope"}])[0].industry_sector is None
     assert sp500_candidates("Symbol,Security\n,\n") == []
 
@@ -104,7 +108,9 @@ def test_discover_board_verifies_seeds_and_guesses_others():
     assert discover_board(outage, seed) == (None, True)
 
 
-def test_http_prober_maps_status_codes():
+def test_http_prober_maps_status_codes(monkeypatch):
+    monkeypatch.setenv("USAJOBS_API_KEY", "k")
+    monkeypatch.setenv("USAJOBS_EMAIL", "dev@example.com")
     def handler(request: httpx.Request) -> httpx.Response:
         path = request.url.path
         if path == "/v1/boards/stripe/jobs":
@@ -113,6 +119,8 @@ def test_http_prober_maps_status_codes():
             return httpx.Response(200, json=[{"id": "a"}])
         if path == "/posting-api/job-board/linear":
             return httpx.Response(200, json={"jobs": [{"id": "x"}, {"id": "y", "isListed": False}]})
+        if path == "/api/search":
+            return httpx.Response(200, json={"SearchResult": {"SearchResultCountAll": 7}})
         if path == "/posting-api/job-board/flaky":
             return httpx.Response(503)
         return httpx.Response(404, json={"status": 404, "error": "Job board not found"})
@@ -125,6 +133,9 @@ def test_http_prober_maps_status_codes():
     assert prober.probe(BoardRef("ashby", "flaky")).status is ProbeStatus.ERROR
     assert prober.probe(BoardRef("greenhouse", "gone")).status is ProbeStatus.NOT_FOUND
     assert prober.probe(BoardRef("greenhouse", "../etc")).status is ProbeStatus.NOT_FOUND
+    assert prober.probe(BoardRef("usajobs", "vata")).job_count == 7
+    monkeypatch.delenv("USAJOBS_API_KEY")
+    assert prober.probe(BoardRef("usajobs", "vata")).status is ProbeStatus.ERROR  # no key: never a 404
 
 
 def test_fetch_status_codes_become_probe_results(fake_s3):
@@ -144,7 +155,7 @@ def test_fetch_status_codes_become_probe_results(fake_s3):
 
 def _discover_all(conn, at=T0):
     prober = SampleProber()
-    summaries = {s: run_discovery(conn, prober, sample_candidates(s), at, workers=2) for s in ("seed", "yc", "sp500")}
+    summaries = {s: run_discovery(conn, prober, sample_candidates(s), at, workers=2) for s in ("seed", "yc", "sp500", "usajobs")}
     store.sync_dim_companies(conn, at)
     conn.commit()
     return summaries
@@ -156,11 +167,12 @@ def test_discovery_seeds_tech_and_non_tech_boards(pg_conn):
     assert s["seed"].found == 14 and s["seed"].not_found == 1  # relativity has no open jobs
     assert (s["yc"].found, s["yc"].not_found) == (2, 1)
     assert (s["sp500"].found, s["sp500"].not_found) == (1, 1)
+    assert (s["usajobs"].found, s["usajobs"].not_found) == (1, 1)
 
     coverage = store.sector_coverage(pg_conn)
-    assert coverage["healthcare"] >= 3 and coverage["finance"] >= 4 and coverage["technology"] >= 2
+    assert coverage["government"] >= 2 and coverage["healthcare"] >= 3 and coverage["finance"] >= 4 and coverage["technology"] >= 2
     assert {b.label() for b in store.active_boards(pg_conn)} >= {
-        "greenhouse/stripe", "lever/palantir", "ashby/linear", "greenhouse/acmeclinics", "ashby/ledgerly"}
+        "greenhouse/stripe", "lever/palantir", "ashby/linear", "greenhouse/acmeclinics", "ashby/ledgerly", "usajobs/vata"}
 
     row = pg_conn.execute(
         "SELECT company_name, industry_sector, industry_sector_source, ats_provider, board_token, is_active "
@@ -232,13 +244,14 @@ def test_loader_files_postings_under_registry_company(pg_conn, fake_s3):
     apply_schema(pg_conn)
     _discover_all(pg_conn)
     fetches = [fetch_and_land(fake_s3, BUCKET, p, b, T0, samples_dir=SAMPLES)
-               for p, b in [("lever", "palantir"), ("greenhouse", "stripe")]]
+               for p, b in [("lever", "palantir"), ("greenhouse", "stripe"), ("usajobs", "vata")]]
     summary = stage_new_postings(pg_conn, fake_s3, BUCKET, fetches, T0)
     load_postings(pg_conn, lake.read_staged(fake_s3, BUCKET, summary.postings_key), summary.postings_key)
     pg_conn.commit()
     rows = dict(pg_conn.execute(
         "SELECT f.source, c.company_name || '|' || f.industry_sector FROM warehouse.fact_job_postings f "
         "JOIN warehouse.dim_companies c ON c.company_key = f.company_key").fetchall())
-    assert rows == {"lever": "Palantir Technologies|technology", "greenhouse": "Stripe|finance"}
+    assert rows == {"lever": "Palantir Technologies|technology", "greenhouse": "Stripe|finance",
+                    "usajobs": "Veterans Health Administration|government"}
     assert pg_conn.execute("SELECT COUNT(*) FROM warehouse.dim_companies WHERE normalized_name = 'palantir'"
                            ).fetchone()[0] == 0

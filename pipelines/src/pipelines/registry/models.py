@@ -9,6 +9,8 @@ from typing import Any
 from pipelines.warehouse.db import sha_key
 
 ATS_PROVIDERS: tuple[str, ...] = ("greenhouse", "lever", "ashby")
+# Everything `ats_ingestion` can poll: the ATS boards plus USAJobs agencies (board = agency code).
+BOARD_PROVIDERS: tuple[str, ...] = (*ATS_PROVIDERS, "usajobs")
 
 
 class ProbeStatus(StrEnum):

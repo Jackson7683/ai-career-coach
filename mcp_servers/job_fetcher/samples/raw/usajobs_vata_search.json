@@ -1,0 +1,62 @@
+{
+  "_sample_note": "Synthetic USAJobs Search API response in the documented shape (developer.usajobs.gov/api-reference/get-api-search), for offline tests and use_samples runs. Not live data: check the live API with scripts/check_usajobs.py.",
+  "LanguageCode": "EN",
+  "SearchParameters": {},
+  "SearchResult": {
+    "SearchResultCount": 2,
+    "SearchResultCountAll": 2,
+    "SearchResultItems": [
+      {
+        "MatchedObjectId": "800000001",
+        "MatchedObjectDescriptor": {
+          "PositionID": "VHA-26-0001",
+          "PositionTitle": "Registered Nurse - Intensive Care Unit",
+          "PositionURI": "https://www.usajobs.gov/job/800000001",
+          "ApplyURI": ["https://www.usajobs.gov/job/800000001"],
+          "PositionLocationDisplay": "Denver, Colorado",
+          "PositionLocation": [{"LocationName": "Denver, Colorado", "CountryCode": "United States", "CountrySubDivisionCode": "Colorado", "CityName": "Denver, Colorado"}],
+          "OrganizationName": "Veterans Health Administration",
+          "DepartmentName": "Department of Veterans Affairs",
+          "JobCategory": [{"Name": "Nurse", "Code": "0610"}],
+          "JobGrade": [{"Code": "VN"}],
+          "PositionSchedule": [{"Name": "Full-time", "Code": "1"}],
+          "PositionOfferingType": [{"Name": "Permanent", "Code": "15317"}],
+          "QualificationSummary": "Current, full and unrestricted RN license. BLS and ACLS certification required. One year of ICU nursing experience preferred.",
+          "PositionRemuneration": [{"MinimumRange": "85000.0", "MaximumRange": "130000.0", "RateIntervalCode": "PA", "Description": "Per Year"}],
+          "PublicationStartDate": "2026-12-01T00:00:00.0000",
+          "ApplicationCloseDate": "2027-01-15T23:59:59.9970",
+          "UserArea": {
+            "Details": {
+              "JobSummary": "Provide direct patient care to critically ill veterans in a 20-bed ICU.",
+              "MajorDuties": ["Assess, plan and deliver nursing care for ICU patients.", "Administer medications and monitor patient response.", "Coordinate with physicians on patient triage."],
+              "KeyRequirements": ["U.S. citizenship", "Pre-employment physical"],
+              "Requirements": "Selectee may be required to work nights and weekends.",
+              "Education": "Graduate of an accredited school of nursing (BSN preferred).",
+              "SubAgencyName": "Veterans Health Administration",
+              "WhoMayApply": {"Name": "United States Citizens", "Code": "15514"}
+            }
+          }
+        }
+      },
+      {
+        "MatchedObjectId": "800000002",
+        "MatchedObjectDescriptor": {
+          "PositionID": "VHA-26-0002",
+          "PositionTitle": "IT Specialist (Data Management)",
+          "PositionURI": "https://www.usajobs.gov/job/800000002",
+          "ApplyURI": ["https://www.usajobs.gov/job/800000002"],
+          "PositionLocationDisplay": "Anywhere in the U.S. (remote job)",
+          "PositionLocation": [{"LocationName": "Anywhere in the U.S. (remote job)", "CountryCode": "United States"}],
+          "OrganizationName": "Veterans Health Administration",
+          "DepartmentName": "Department of Veterans Affairs",
+          "PositionSchedule": [{"Name": "Full-time", "Code": "1"}],
+          "QualificationSummary": "One year of specialized experience with SQL databases, ETL pipelines and Python.",
+          "PositionRemuneration": [{"MinimumRange": "99000", "MaximumRange": "129000", "RateIntervalCode": "PA", "Description": "Per Year"}],
+          "PublicationStartDate": "2026-12-05T00:00:00.0000",
+          "UserArea": {"Details": {"JobSummary": "Maintain clinical data warehouses.", "MajorDuties": ["Design ETL pipelines in Python and SQL."]}}
+        }
+      }
+    ],
+    "UserArea": {"NumberOfPages": "1", "IsRadialSearch": false}
+  }
+}

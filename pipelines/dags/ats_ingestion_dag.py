@@ -18,7 +18,8 @@ Trigger with `{"use_samples": true}` to read the committed sample responses
 instead of the live APIs (no network needed).
 
 Legal ingestion only (CLAUDE.md rule 2): public Greenhouse / Lever / Ashby
-posting APIs. No LinkedIn, no scraping.
+posting APIs and the official USAJobs API (agency boards from the registry;
+needs `USAJOBS_API_KEY` + `USAJOBS_EMAIL`). No LinkedIn, no scraping.
 """
 
 from __future__ import annotations

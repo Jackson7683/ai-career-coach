@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any
 
-from pipelines.registry.models import ATS_PROVIDERS, BoardRef, CompanyCandidate, ProbeResult, ProbeStatus
+from pipelines.registry.models import BOARD_PROVIDERS, BoardRef, CompanyCandidate, ProbeResult, ProbeStatus
 from pipelines.registry.urls import parse_board_url
 from pipelines.warehouse.db import (
     company_key, create_staging, insert_rows, merge_sql, normalize_company, sha_key, utc_naive,
@@ -124,8 +124,8 @@ def active_boards(conn: Any) -> list[BoardRef]:
     with conn.cursor() as cur:
         cur.execute(
             "SELECT ats_provider, board_token FROM ops.company_boards WHERE is_active "
-            f"AND ats_provider IN ({', '.join(['%s'] * len(ATS_PROVIDERS))}) ORDER BY ats_provider, board_token",
-            list(ATS_PROVIDERS),
+            f"AND ats_provider IN ({', '.join(['%s'] * len(BOARD_PROVIDERS))}) ORDER BY ats_provider, board_token",
+            list(BOARD_PROVIDERS),
         )
         return [BoardRef(p, t) for p, t in cur.fetchall()]
 

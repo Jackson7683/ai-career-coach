@@ -125,3 +125,54 @@ def test_connector_errors_carry_http_status():
     with pytest.raises(ConnectorError) as down:
         ashby.fetch_jobs("linear", client=flaky)
     assert down.value.status_code == 503
+
+
+# --- USAJobs ------------------------------------------------------------------------
+
+from job_fetcher.connectors import usajobs  # noqa: E402
+
+
+def test_usajobs_normalizes_sample():
+    items = usajobs.items_from_raw(load("usajobs_vata_search.json"))
+    nurse, it = (usajobs.normalize(i, "VATA") for i in items)
+    assert nurse.source is JobSource.USAJOBS and nurse.board == "vata"
+    assert nurse.company == "Veterans Health Administration"
+    assert nurse.department == "Department of Veterans Affairs"
+    assert nurse.title == "Registered Nurse - Intensive Care Unit"
+    assert nurse.compensation.min_amount == 85000 and nurse.compensation.interval == "per year"
+    assert nurse.description_text.startswith("Summary\nProvide direct patient care")
+    assert "- Administer medications" in nurse.description_text and "RN license" in nurse.description_text
+    assert nurse.employment_type == "Full-time"
+    assert it.workplace_type is WorkplaceType.REMOTE
+
+
+def test_usajobs_sends_credentials_and_pages(monkeypatch):
+    monkeypatch.setenv("USAJOBS_API_KEY", "test-key")
+    monkeypatch.setenv("USAJOBS_EMAIL", "dev@example.com")
+    seen = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        page = int(request.url.params.get("Page", 1))
+        n = int(request.url.params["ResultsPerPage"])
+        item = {"MatchedObjectId": str(page), "MatchedObjectDescriptor": {"PositionTitle": f"Job {page}"}}
+        return httpx.Response(200, json={"SearchResult": {
+            "SearchResultCountAll": 2, "SearchResultItems": [item][:n], "UserArea": {"NumberOfPages": "2"}}})
+
+    client = make_client(httpx.MockTransport(handler))
+    assert usajobs.search_count("vata", client) == 2
+    jobs = usajobs.fetch_jobs("vata", client=client)
+    assert [j.title for j in jobs] == ["Job 1", "Job 2"]
+    req = seen[-1]
+    assert req.headers["Authorization-Key"] == "test-key" and req.headers["User-Agent"] == "dev@example.com"
+    assert req.url.params["Organization"] == "VATA"
+    assert "Authorization-Key" not in client.headers  # shared clients stay clean
+
+
+def test_usajobs_without_credentials_is_not_a_404(monkeypatch):
+    monkeypatch.delenv("USAJOBS_API_KEY", raising=False)
+    monkeypatch.delenv("USAJOBS_EMAIL", raising=False)
+    assert not usajobs.has_credentials()
+    with pytest.raises(ConnectorError) as exc:
+        usajobs.fetch_raw("VATA")
+    assert exc.value.status_code is None

@@ -8,7 +8,10 @@ Weekly:
      (tech and non-tech: healthcare, finance, education, logistics, media, ...);
    - `yc`: active, hiring Y Combinator companies from yc-oss/api (boards guessed
      from the company's slug, domain and name);
-   - `sp500`: the S&P 500 list (Wikipedia-derived data package, CC BY-SA 4.0).
+   - `sp500`: the S&P 500 list (Wikipedia-derived data package, CC BY-SA 4.0);
+   - `usajobs`: federal agencies from the USAJobs code list; each agency code
+     is a board polled through the USAJobs Search API. Skipped (not failed)
+     when `USAJOBS_API_KEY` / `USAJOBS_EMAIL` are missing.
    Boards with open jobs land in `ops.company_boards`; every outcome goes to
    `ops.discovery_candidates`, so misses are only retried after 4 weeks.
 2. `process_submissions` checks user-pasted job URLs (`ops.board_submissions`,
@@ -34,7 +37,7 @@ from airflow.sdk import Param, dag, get_current_context, task
 
 PG_CONN_ID = "warehouse_postgres"
 USE_SAMPLES_DEFAULT = os.environ.get("ATS_USE_SAMPLES", "false").lower() in {"1", "true", "yes"}
-SOURCES = ["seed", "yc", "sp500"]
+SOURCES = ["seed", "yc", "sp500", "usajobs"]
 
 
 def _pg_conn():
@@ -59,7 +62,7 @@ def _prober(use_samples: bool):
     params={
         "use_samples": Param(USE_SAMPLES_DEFAULT, type="boolean",
                              description="Use the sample directories and canned API answers (no network)."),
-        "sources": Param(SOURCES, type="array", description="Candidate sources: seed, yc, sp500."),
+        "sources": Param(SOURCES, type="array", description="Candidate sources: seed, yc, sp500, usajobs."),
         "max_candidates": Param(2000, type="integer", minimum=1,
                                 description="Cap on companies probed per source per run (seed rows always run)."),
         "workers": Param(4, type="integer", minimum=1, maximum=8,
@@ -92,6 +95,11 @@ def company_discovery():
         context["source"] = source
         params = context["params"]
         use_samples = params["use_samples"]
+        if source == "usajobs" and not use_samples:
+            from job_fetcher.connectors.usajobs import has_credentials
+
+            if not has_credentials():
+                return {"source": source, "skipped": "USAJOBS_API_KEY / USAJOBS_EMAIL not set"}
         candidates = sample_candidates(source) if use_samples else fetch_candidates(source)
         conn = _pg_conn()
         try:

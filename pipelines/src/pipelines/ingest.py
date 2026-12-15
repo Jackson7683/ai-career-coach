@@ -43,6 +43,7 @@ SAMPLE_FILES = {
     ("greenhouse", "stripe"): "greenhouse_stripe_jobs_list.json",
     ("lever", "palantir"): "lever_palantir_postings_limit1.json",
     ("ashby", "linear"): "ashby_linear_job_board.json",
+    ("usajobs", "vata"): "usajobs_vata_search.json",  # synthetic, see its _sample_note
 }
 
 
@@ -81,7 +82,7 @@ def _connectors() -> dict[str, Any]:
 
 def fetch_raw_board(provider: str, board: str, *, samples_dir: str | Path | None = None,
                     limit: int | None = None, client: Any = None) -> Any:
-    """The board's API response as JSON (dict for Greenhouse/Ashby, list for Lever)."""
+    """The board's API response as JSON (dict for Greenhouse/Ashby/USAJobs, list for Lever)."""
     connectors = _connectors()
     if provider not in connectors:
         raise ValueError(f"Unknown ATS provider {provider!r}; expected one of {sorted(connectors)}")
@@ -90,15 +91,17 @@ def fetch_raw_board(provider: str, board: str, *, samples_dir: str | Path | None
         if name is None:
             raise ValueError(f"No committed sample for {provider}/{board}; samples: {sorted(SAMPLE_FILES)}")
         return json.loads((Path(samples_dir) / "raw" / name).read_text("utf-8"))
-    if provider == "lever":
-        return connectors["lever"].fetch_raw(board, client, limit=limit)
+    if provider in {"lever", "usajobs"}:
+        return connectors[provider].fetch_raw(board, client, limit=limit)
     return connectors[provider].fetch_raw(board, client)
 
 
 def postings_from_raw(provider: str, board: str, raw: Any, *, limit: int | None = None) -> list[JobPosting]:
     """Normalize a landed response with the same rules as the connectors' `fetch_jobs`."""
     connector = _connectors()[provider]
-    if provider == "lever":
+    if provider == "usajobs":
+        jobs = connector.items_from_raw(raw)
+    elif provider == "lever":
         jobs = raw if isinstance(raw, list) else []
     else:
         jobs = (raw or {}).get("jobs") or []

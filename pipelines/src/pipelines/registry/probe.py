@@ -73,6 +73,11 @@ class HttpProber:
                 if not isinstance(jobs, list):
                     return ProbeResult(board, ProbeStatus.ERROR, error=f"unexpected Lever payload {type(jobs)}")
                 return ProbeResult(board, ProbeStatus.OK, len(jobs))
+            if board.provider == "usajobs":
+                from job_fetcher.connectors import usajobs
+
+                self._throttle.wait("data.usajobs.gov")
+                return ProbeResult(board, ProbeStatus.OK, usajobs.search_count(token, self._client))
             if board.provider == "ashby":
                 jobs = (self._get(ASHBY_BOARD.format(token=token)) or {}).get("jobs") or []
                 return ProbeResult(board, ProbeStatus.OK, sum(1 for j in jobs if j.get("isListed", True)))

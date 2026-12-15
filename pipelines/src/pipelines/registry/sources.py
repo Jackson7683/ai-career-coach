@@ -11,6 +11,10 @@
   S&P 500 companies"). Most of these hire through Workday / iCIMS, so few have
   Greenhouse / Lever / Ashby boards until those connectors exist (MVP2).
 
+- `usajobs_candidates`: federal agencies from the USAJobs code list (public, no
+  key); each agency code is a "board" whose postings come from the USAJobs
+  Search API (needs `USAJOBS_API_KEY` + `USAJOBS_EMAIL`).
+
 User-pasted URLs come in through `pipelines.registry.store.submit_board_url`.
 Adzuna is not a source: its API terms don't allow it without a licence.
 Downloads use the standard library so the stock Airflow image needs nothing extra.
@@ -30,8 +34,9 @@ from pipelines.registry.sectors import check_sector, gics_sector, yc_sector
 
 YC_URL = "https://raw.githubusercontent.com/yc-oss/api/main/companies/all.json"
 SP500_URL = "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv"
+USAJOBS_CODES_URL = "https://data.usajobs.gov/api/codelist/agencysubelements"
 USER_AGENT = "ai-career-coach-registry/0.1 (+public company directories)"
-SOURCES = ("seed", "yc", "sp500")
+SOURCES = ("seed", "yc", "sp500", "usajobs")
 
 
 def download(url: str, timeout: float = 60.0) -> bytes:
@@ -86,6 +91,26 @@ def sp500_candidates(csv_text: str) -> list[CompanyCandidate]:
     return out
 
 
+def usajobs_candidates(codelist: dict[str, Any]) -> list[CompanyCandidate]:
+    """Enabled agency subelements that no other entry names as its parent (the leaves).
+
+    Parents ("VA", "AF") would repeat their children's postings.
+    """
+    values = [v for v in ((codelist.get("CodeList") or [{}])[0]).get("ValidValue") or []
+              if v.get("Code") and v.get("IsDisabled") != "Yes"]
+    parents = {v.get("ParentCode") for v in values if v.get("ParentCode")}
+    return [
+        CompanyCandidate(
+            source="usajobs",
+            company_name=v["Value"].strip(),
+            website="https://www.usajobs.gov",
+            industry_sector="government",
+            boards=[BoardRef("usajobs", v["Code"].strip().lower())],
+        )
+        for v in values if v["Code"] not in parents and (v.get("Value") or "").strip()
+    ]
+
+
 def fetch_candidates(source: str) -> list[CompanyCandidate]:
     if source == "seed":
         return seed_candidates()
@@ -93,6 +118,8 @@ def fetch_candidates(source: str) -> list[CompanyCandidate]:
         return yc_candidates(json.loads(download(YC_URL)))
     if source == "sp500":
         return sp500_candidates(download(SP500_URL).decode("utf-8"))
+    if source == "usajobs":
+        return usajobs_candidates(json.loads(download(USAJOBS_CODES_URL)))
     raise ValueError(f"Unknown source {source!r}; expected one of {SOURCES}")
 
 
@@ -105,4 +132,6 @@ def sample_candidates(source: str) -> list[CompanyCandidate]:
         return yc_candidates(json.loads(data.joinpath("sample_yc.json").read_text("utf-8")))
     if source == "sp500":
         return sp500_candidates(data.joinpath("sample_sp500.csv").read_text("utf-8"))
+    if source == "usajobs":
+        return usajobs_candidates(json.loads(data.joinpath("sample_usajobs_codes.json").read_text("utf-8")))
     raise ValueError(f"Unknown source {source!r}; expected one of {SOURCES}")

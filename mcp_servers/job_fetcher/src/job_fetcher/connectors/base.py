@@ -35,11 +35,12 @@ def check_slug(value: str, what: str = "board") -> str:
     return value
 
 
-def get_json(url: str, client: httpx.Client | None = None, params: dict[str, Any] | None = None) -> Any:
+def get_json(url: str, client: httpx.Client | None = None, params: dict[str, Any] | None = None,
+             headers: dict[str, str] | None = None) -> Any:
     own = client is None
     client = client or make_client()
     try:
-        resp = client.get(url, params=params)
+        resp = client.get(url, params=params, headers=headers)
     except httpx.HTTPError as exc:
         raise ConnectorError(f"GET {url} failed: {exc}") from exc
     finally:

@@ -26,7 +26,7 @@ from pipelines.warehouse.db import (
 )
 
 TAXONOMY_SOURCE = "seed_v1"
-ATS_PROVIDERS = {"greenhouse", "lever", "ashby"}
+ATS_PROVIDERS = {"greenhouse", "lever", "ashby", "usajobs"}  # board-based sources (USAJobs: agency code)
 
 COMPANY_COLS = ("company_key", "company_name", "normalized_name", "industry_sector", "industry_sector_source",
                 "ats_provider", "board_token", "is_active", "consecutive_failures", "first_seen_at",

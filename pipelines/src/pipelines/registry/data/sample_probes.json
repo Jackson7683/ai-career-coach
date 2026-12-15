@@ -18,6 +18,7 @@
     "greenhouse/spacex": {"job_count": 200, "company_name": "SpaceX"},
     "greenhouse/acmeclinics": {"job_count": 5, "company_name": "Acme Clinics"},
     "lever/brightpath": {"job_count": 4},
-    "ashby/ledgerly": {"job_count": 6}
+    "ashby/ledgerly": {"job_count": 6},
+    "usajobs/vata": {"job_count": 2}
   }
 }

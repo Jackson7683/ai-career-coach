@@ -109,11 +109,11 @@ CREATE TABLE IF NOT EXISTS ops.company_boards (
     board_id               VARCHAR(64)   NOT NULL,  -- sha256(provider, lower(board_token))
     company_key            VARCHAR(64)   NOT NULL,  -- same key as warehouse.dim_companies
     company_name           VARCHAR(256)  NOT NULL,
-    ats_provider           VARCHAR(32)   NOT NULL,  -- greenhouse | lever | ashby
-    board_token            VARCHAR(128)  NOT NULL,
+    ats_provider           VARCHAR(32)   NOT NULL,  -- greenhouse | lever | ashby | usajobs
+    board_token            VARCHAR(128)  NOT NULL,  -- USAJobs: lower-case agency subelement code
     industry_sector        VARCHAR(64),             -- from the source directory; NULL = infer from postings
     website                VARCHAR(512),
-    discovery_source       VARCHAR(32)   NOT NULL,  -- seed | yc | sp500 | user_url
+    discovery_source       VARCHAR(32)   NOT NULL,  -- seed | yc | sp500 | usajobs | user_url
     is_active              BOOLEAN       NOT NULL,
     consecutive_failures   INTEGER       NOT NULL,  -- consecutive 404s
     last_status            VARCHAR(16),             -- ok | not_found | error
