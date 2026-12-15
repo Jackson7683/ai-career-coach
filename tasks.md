@@ -36,7 +36,7 @@
 
 ## Phase 2 (Weeks 3–4): Neo4j Skill-Graph Ontology & Semantic Layer
 
-- [ ] **P2-1** | **Deploy Neo4j Schema & Unique Constraints** (`P0`, `3 pts`, Owner: `Gemini + Claude Code`, Deps: `P1-1`)
+- [~] **P2-1** | **Deploy Neo4j Schema & Unique Constraints** (`P0`, `3 pts`, Owner: `Gemini + Claude Code`, Deps: `P1-1`)
   - Write `ontology/cypher/schema.cypher` for 3 decoupled sub-graphs (**Skill & Capability**, **Market & Career Path**, **User Identity**), including `:Candidate`, `:Skill`, `:Certification`, `:CareerDriver`, `:JobPosting`, `:Company`, `:ResumeBullet` (`embedding_id` only—no vectors in Neo4j), `:ResumeVersion`, `:Experience`, `:CareerGoal` (nullable `target_title`, `raw_intent`, `goal_mode`, `[:SEEKS_DRIVER]`, `[:MAPS_TO]`), `:RoleArchetype`, and `:CareerTrack`.
   - **AC**: Constraints and indexes apply cleanly on fresh Neo4j instance.
 
