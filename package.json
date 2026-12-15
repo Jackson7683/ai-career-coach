@@ -11,7 +11,8 @@
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "stack:up": "docker compose -f infra/docker-compose.yml --env-file .env up -d --wait",
-    "stack:down": "docker compose -f infra/docker-compose.yml --env-file .env down"
+    "stack:down": "docker compose -f infra/docker-compose.yml --env-file .env down",
+    "graph:schema": "uv run python scripts/apply_neo4j_schema.py"
   },
   "devDependencies": {
     "turbo": "^2"

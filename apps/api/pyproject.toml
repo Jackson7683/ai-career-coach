@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "FastAPI core service: LangGraph agents, guardrails, Redis cache."
 requires-python = ">=3.13"
 # pipelines provides the shared vector store, embedder and chunking (P1-5)
-dependencies = ["pipelines"]
+dependencies = [
+    "neo4j>=6.4.1",
+    "pipelines",
+]
 
 [project.optional-dependencies]
 # bge-reranker-large cross-encoder on ONNX Runtime (P1-6). No PyTorch: it has no
