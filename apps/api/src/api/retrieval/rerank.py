@@ -95,8 +95,14 @@ class BgeReranker:
     name = "bge-reranker-large"
 
     def __init__(self, model_dir: Path | str | None = None, *, max_length: int = 512, batch_size: int = 16,
-                 threads: int | None = None, session: Any = None, tokenizer: Any = None) -> None:
+                 threads: int | None = None, query_template: str = "{query}", session: Any = None,
+                 tokenizer: Any = None) -> None:
+        if "{query}" not in query_template:
+            raise ValueError("query_template must contain {query}")
         self.model_dir = Path(model_dir).expanduser() if model_dir else default_model_dir()
+        # bge rerankers were trained on question -> passage pairs; a template such as
+        # "Does this resume bullet show: {query}?" can phrase a JD requirement that way.
+        self.query_template = query_template
         self.max_length = max_length
         self.batch_size = batch_size
         self.threads = threads
@@ -125,11 +131,17 @@ class BgeReranker:
         self._tokenizer = tok
 
     def score(self, query: str, texts: Sequence[str]) -> list[float]:
+        """Sigmoid of the model's logit, as FlagReranker's `normalize=True`."""
+        return [_sigmoid(v) for v in self.logits(query, texts)]
+
+    def logits(self, query: str, texts: Sequence[str]) -> list[float]:
+        """Raw relevance logits (unbounded; higher is more relevant)."""
         if not texts:
             return []
         self._load()
         import numpy as np
 
+        query = self.query_template.format(query=query)
         wanted = {i.name for i in self._session.get_inputs()}
         out: list[float] = []
         for start in range(0, len(texts), self.batch_size):
@@ -141,7 +153,11 @@ class BgeReranker:
                 "token_type_ids": np.array([e.type_ids for e in enc], dtype=np.int64),
             }
             (logits, *_) = self._session.run(None, {k: v for k, v in feeds.items() if k in wanted})
-            out += [_sigmoid(float(v)) for v in np.asarray(logits).reshape(len(batch), -1)[:, 0]]
+            logits = np.asarray(logits)
+            if logits.size != len(batch):  # a sequence-classification head gives one logit per pair
+                raise RerankerError(f"Expected one logit per pair, got output shape {logits.shape}; "
+                                    "is onnx/model.onnx the sequence-classification export?")
+            out += [float(v) for v in logits.reshape(-1)]
         return out
 
 
@@ -171,7 +187,7 @@ def reranker_from_env(env: dict[str, str] | None = None) -> Reranker | None:
     model_dir = default_model_dir(env)
     provider = (env.get("RERANKER_PROVIDER") or ("bge" if bge_model_present(model_dir) else "none")).lower()
     if provider == "bge":
-        return BgeReranker(model_dir)
+        return BgeReranker(model_dir, query_template=env.get("RERANKER_QUERY_TEMPLATE") or "{query}")
     if provider == "none":
         return None
     raise ValueError(f"Unknown RERANKER_PROVIDER {provider!r} (use 'bge' or 'none')")

@@ -38,6 +38,7 @@ def main() -> int:
     ap.add_argument("--gate", type=float, default=0.80, help="minimum mean precision@3 of the final pipeline")
     ap.add_argument("--store", choices=("memory", "pg"), default="memory")
     ap.add_argument("--no-rerank", action="store_true")
+    ap.add_argument("--query-template", help='reranker query template, e.g. "Does this resume bullet show: {query}?"')
     ap.add_argument("--threshold", type=float, default=RERANK_THRESHOLD, help="reranker cut-off (default 0.70)")
     ap.add_argument("--by-type", action="store_true", help="also break metrics down by clause type")
     ap.add_argument("--json", help="write the summary to this file")
@@ -48,8 +49,12 @@ def main() -> int:
     load_env_files()  # .env then .env.local; shell variables win
     embedder = embedder_from_env()
     reranker = None if args.no_rerank else reranker_from_env()
+    if reranker is not None and args.query_template:
+        reranker.query_template = args.query_template
     print(f"embedder: {embedder.model} ({embedder.dimensions} dims); "
           f"reranker: {reranker.name if reranker else 'none'}; store: {args.store}")
+    if getattr(reranker, "query_template", "{query}") != "{query}":
+        print(f"reranker query template: {reranker.query_template!r}")
     if isinstance(embedder, HashingEmbedder):
         why = "EMBEDDING_PROVIDER=hashing is set" if gemini_api_key() else \
             "neither GEMINI_API_KEY nor GOOGLE_API_KEY is in the environment"
@@ -90,8 +95,8 @@ def main() -> int:
                   f"p90={st['p90']:.3f} max={st['max']:.3f}")
         print("\nthreshold sweep (hybrid+rerank):")
         print(f"  {'threshold':>9}{'precision@3':>13}{'precision':>11}{'recall@5':>10}{'empty':>7}")
-        for t, row in threshold_sweep(results, (0.0, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7)).items():
-            print(f"  {t:>9.2f}{row['precision@3']:>13.3f}{row['precision']:>11.3f}{row['recall@5']:>10.3f}"
+        for t, row in threshold_sweep(results, (0.0, 0.001, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7)).items():
+            print(f"  {t:>9.3f}{row['precision@3']:>13.3f}{row['precision']:>11.3f}{row['recall@5']:>10.3f}"
                   f"{row['empty']:>7}")
 
     final = "hybrid+rerank" if reranker else "hybrid"

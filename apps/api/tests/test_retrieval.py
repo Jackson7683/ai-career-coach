@@ -227,6 +227,29 @@ def test_bge_reranker_feeds_model_inputs_and_applies_sigmoid():
     assert r.score("q", []) == []
 
 
+def test_bge_reranker_query_template_and_output_shape_guard():
+    pytest.importorskip("numpy")
+    seen = []
+
+    class Tok(_FakeTokenizer):
+        def encode_batch(self, pairs):
+            seen.extend(q for q, _ in pairs)
+            return super().encode_batch(pairs)
+
+    r = BgeReranker(session=_FakeSession([1.0]), tokenizer=Tok(), query_template="Does it show: {query}?")
+    assert r.logits("CPA", ["x"]) == [1.0] and seen == ["Does it show: CPA?"]
+    with pytest.raises(ValueError):
+        BgeReranker(query_template="no placeholder")
+
+    class Hidden(_FakeSession):
+        def run(self, outputs, feeds):
+            import numpy as np
+            return [np.zeros((feeds["input_ids"].shape[0], 4, 8), dtype=np.float32)]
+
+    with pytest.raises(RerankerError, match="one logit per pair"):
+        BgeReranker(session=Hidden([]), tokenizer=_FakeTokenizer()).score("q", ["a"])
+
+
 def test_bge_reranker_missing_files_and_env(tmp_path):
     with pytest.raises(RerankerError, match="download_reranker"):
         BgeReranker(tmp_path).score("q", ["t"])
@@ -235,8 +258,8 @@ def test_bge_reranker_missing_files_and_env(tmp_path):
     for f in BGE_FILES:
         (tmp_path / f).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / f).write_bytes(b"x")
-    r = reranker_from_env({"RERANKER_MODEL_DIR": str(tmp_path)})
-    assert isinstance(r, BgeReranker) and r.model_dir == tmp_path
+    r = reranker_from_env({"RERANKER_MODEL_DIR": str(tmp_path), "RERANKER_QUERY_TEMPLATE": "Q: {query}"})
+    assert isinstance(r, BgeReranker) and r.model_dir == tmp_path and r.query_template == "Q: {query}"
     with pytest.raises(ValueError):
         reranker_from_env({"RERANKER_PROVIDER": "openai"})
 
