@@ -1,7 +1,11 @@
 """Hybrid retrieval: BM25 + dense vectors, fused by RRF, then cross-encoder reranked.
 
     query ─┬─> BM25 top-N  (exact rare tokens)        ─┐
-           └─> dense top-N (cosine, gemini-embedding-2) ┴─> RRF (k=60) ─> top 25 ─> reranker ─> drop < 0.70 ─> top-K
+           └─> dense top-N (cosine, gemini-embedding-2) ┴─> RRF (k=60) ─> top-K
+                                         optional: top 25 ─> reranker ─> drop < threshold (if set) ─> top-K
+
+The reranker is off by default: on our benchmark bge-reranker-large did not
+improve on RRF and its scores don't support a fixed cut-off (see `rerank`).
 
 Both channels search the same chunks: the BM25 index is built from the vector
 store's own records (`BM25Index.from_store`), so ids line up. The typical
@@ -22,7 +26,7 @@ from typing import Any
 
 from api.retrieval.bm25 import BM25Index, SparseMatch
 from api.retrieval.fusion import RRF_K, reciprocal_rank_fusion
-from api.retrieval.rerank import RERANK_THRESHOLD, Reranker
+from api.retrieval.rerank import Reranker
 from pipelines.vectors.chunking import ChunkKind
 from pipelines.vectors.embedding import Embedder
 from pipelines.vectors.index import NAMESPACES
@@ -34,7 +38,7 @@ class HybridConfig:
     candidates: int = 50          # top-N taken from each channel before fusion
     rerank_top_n: int = 25        # fused candidates the cross-encoder reads
     rrf_k: int = RRF_K
-    threshold: float = RERANK_THRESHOLD
+    threshold: float | None = None  # drop reranked candidates scoring below this; None keeps all
 
 
 @dataclass(frozen=True)
@@ -114,7 +118,7 @@ class HybridSearcher:
         pool = fused[:cfg.rerank_top_n]
         scores = self.reranker.score(text, [h.text for h in pool])
         kept = [HybridHit(**{**h.__dict__, "score": sc, "rerank_score": sc})
-                for h, sc in zip(pool, scores, strict=True) if sc >= cfg.threshold]
+                for h, sc in zip(pool, scores, strict=True) if cfg.threshold is None or sc >= cfg.threshold]
         kept.sort(key=lambda h: (-h.score, -h.rrf_score, h.id))
         return SearchTrace(text, sparse, dense, fused, kept[:top_k], reranked=True)
 

@@ -51,6 +51,6 @@ def test_benchmark_rerank_pipeline_is_scored():
     assert all(len(r.rerank_scores) == len({b for b, _ in r.rerank_scores}) for r in results)
     sweep = threshold_sweep(results, (0.0, 0.7, 1.01))
     assert sweep[0.0]["empty"] == 0 and sweep[1.01]["empty"] == 40
-    assert sweep[0.7]["precision@3"] == row["precision@3"]
+    assert sweep[0.0]["precision@3"] == row["precision@3"]  # default: no cut-off
     stats = rerank_score_stats(results)
     assert stats["relevant"]["median"] > stats["other"]["median"]

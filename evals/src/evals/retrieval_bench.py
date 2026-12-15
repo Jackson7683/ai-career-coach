@@ -7,7 +7,7 @@ tech and non-tech). Four pipelines are scored on the same queries:
 - `bm25`: sparse channel alone
 - `dense`: dense channel alone (whatever embedder is configured)
 - `hybrid`: both, fused with RRF (k=60)
-- `hybrid+rerank`: hybrid, then the cross-encoder drops candidates under 0.70
+- `hybrid+rerank`: hybrid reordered by the cross-encoder (optionally dropping candidates under a threshold)
 
 Metrics per query, averaged over all 40 clauses:
 
@@ -16,7 +16,7 @@ Metrics per query, averaged over all 40 clauses:
 - `mrr`: 1 / rank of the first relevant bullet (0 if none in the top 10)
 - `recall@5`
 - for `hybrid+rerank` also `precision` (share of returned bullets that are
-  relevant, after the threshold) and `empty` (clauses where nothing passed it)
+  relevant, after any threshold) and `empty` (clauses where nothing passed it)
 
     uv run python scripts/bench_hybrid_search.py            # embedder/reranker from env
 """
@@ -117,8 +117,8 @@ def run_benchmark(store: VectorStore, embedder: Embedder, reranker: Reranker | N
     return results
 
 
-def rerank_at(r: QueryResult, threshold: float, top_k: int = 10) -> list[str]:
-    return [b for b, sc in r.rerank_scores if sc >= threshold][:top_k]
+def rerank_at(r: QueryResult, threshold: float | None, top_k: int = 10) -> list[str]:
+    return [b for b, sc in r.rerank_scores if threshold is None or sc >= threshold][:top_k]
 
 
 def threshold_sweep(results: Sequence[QueryResult], thresholds: Sequence[float]) -> dict[float, dict[str, float]]:

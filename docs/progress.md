@@ -60,3 +60,9 @@ Newest entry at the bottom. Append one entry each time you finish a piece of wor
 - **Next:** Jie runs the benchmark with real models on the Mac (`GEMINI_API_KEY` in `.env.local`, `uv sync --all-packages --all-extras`, `uv run python scripts/download_reranker.py`, then `scripts/bench_hybrid_search.py`) and reports the numbers; the 0.70 threshold may need tuning against them.
 - **Open decisions:** The real bge model and Gemini embeddings were not run here (no key; huggingface.co is blocked from cloud sessions). BM25 is in memory per process; fine for resume bullets and thousands of JD chunks, revisit (Postgres-side BM25 or Pinecone sparse vectors) when JD volume grows. Sheet sync not run from the cloud (no Google credentials).
 
+### 2026-12-15 — Claude (claude.ai project thread)
+- **Changed:** P1-6 follow-up on PR #13 after Jie ran the real models. Gemini (`gemini-embedding-2`) benchmark: dense precision@3 0.988, hybrid 0.950, BM25 0.887 (gate 0.80 passes). `bge-reranker-large` checked correct (`scripts/check_reranker.py`: BAAI's panda example gives -5.6 / +5.8) but scores requirement-vs-bullet pairs low (right bullets median 0.13, wrong < 0.001); the blueprint's 0.70 cut-off left 33/40 clauses empty, question-style query templates made it worse, and pure reordering didn't beat RRF (0.938 vs 0.950) at ~3 s/query. So the reranker is now opt-in (`RERANKER_PROVIDER=bge`, `--rerank`) with no cut-off unless `RERANKER_THRESHOLD` is set. Also: scripts and Airflow load keys from `.env` and `.env.local` (`pipelines.envfile`), threshold sweep + score stats in the benchmark.
+- **Next:** revisit reranking with the P2-6 golden dataset (options: `bge-reranker-v2-m3`, Gemini as judge, or a fine-tuned cross-encoder).
+- **Decided (Jie, 2026-12-15):** hybrid (RRF) is the default; the reranker stays opt-in until P2-6.
+- **Open decisions:** The blueprint (section 5) still says "drop < 0.70"; Gemini's doc, left unchanged.
+

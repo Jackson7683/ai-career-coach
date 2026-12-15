@@ -2,7 +2,7 @@
 
 Runs the 40 requirement clauses of `evals/retrieval_bench/sample_jds.json`
 against 60 sample resume bullets through BM25, dense, hybrid (RRF k=60) and,
-when a reranker is available, hybrid + bge-reranker-large (drop < 0.70).
+with `--rerank`, hybrid reordered by bge-reranker-large (plus a threshold sweep).
 Exits non-zero when the final pipeline's mean precision@3 is under the gate.
 
     uv run python scripts/bench_hybrid_search.py                  # offline: hashing embedder, no reranker
@@ -10,9 +10,10 @@ Exits non-zero when the final pipeline's mean precision@3 is under the gate.
 
 Real models (Jie's Mac): put GEMINI_API_KEY (or GOOGLE_API_KEY) in .env or
 .env.local; the script loads both. Then
-    uv sync --all-packages --all-extras
+    uv run python scripts/bench_hybrid_search.py                  # gemini-embedding-2, no reranker
+    uv sync --all-packages --all-extras                           # for --rerank only
     uv run python scripts/download_reranker.py                    # ~2.3 GB, once
-    uv run python scripts/bench_hybrid_search.py
+    uv run python scripts/bench_hybrid_search.py --rerank         # + bge-reranker-large
 """
 
 from __future__ import annotations
@@ -27,7 +28,7 @@ import uuid
 from evals.retrieval_bench import (
     offline_store, per_jd, rerank_score_stats, run_benchmark, summarize, threshold_sweep,
 )
-from api.retrieval import RERANK_THRESHOLD, HybridConfig, reranker_from_env
+from api.retrieval import HybridConfig, reranker_from_env, threshold_from_env
 from pipelines.envfile import load_env_files
 from pipelines.vectors import HashingEmbedder, PgVectorStore, embedder_from_env
 from pipelines.vectors.embedding import gemini_api_key
@@ -39,7 +40,9 @@ def main() -> int:
     ap.add_argument("--store", choices=("memory", "pg"), default="memory")
     ap.add_argument("--no-rerank", action="store_true")
     ap.add_argument("--query-template", help='reranker query template, e.g. "Does this resume bullet show: {query}?"')
-    ap.add_argument("--threshold", type=float, default=RERANK_THRESHOLD, help="reranker cut-off (default 0.70)")
+    ap.add_argument("--rerank", action="store_true", help="also run the bge reranker (same as RERANKER_PROVIDER=bge)")
+    ap.add_argument("--threshold", type=float, default=None,
+                    help="reranker cut-off (default: RERANKER_THRESHOLD, else none)")
     ap.add_argument("--by-type", action="store_true", help="also break metrics down by clause type")
     ap.add_argument("--json", help="write the summary to this file")
     ap.add_argument("--dsn", default=os.environ.get(
@@ -48,7 +51,10 @@ def main() -> int:
 
     load_env_files()  # .env then .env.local; shell variables win
     embedder = embedder_from_env()
+    if args.rerank:
+        os.environ["RERANKER_PROVIDER"] = "bge"
     reranker = None if args.no_rerank else reranker_from_env()
+    threshold = args.threshold if args.threshold is not None else threshold_from_env()
     if reranker is not None and args.query_template:
         reranker.query_template = args.query_template
     print(f"embedder: {embedder.model} ({embedder.dimensions} dims); "
@@ -74,7 +80,7 @@ def main() -> int:
         store = offline_store(embedder)
     try:
         t0 = time.perf_counter()
-        results = run_benchmark(store, embedder, reranker, config=HybridConfig(threshold=args.threshold))
+        results = run_benchmark(store, embedder, reranker, config=HybridConfig(threshold=threshold))
         elapsed = time.perf_counter() - t0
     finally:
         if conn is not None:

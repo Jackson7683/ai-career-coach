@@ -2,13 +2,21 @@
 
 A cross-encoder reads the query and one candidate together and outputs a
 relevance score, which is slower than comparing embeddings but much sharper.
-It runs on the top 25 fused candidates only (blueprint section 5); candidates
-scoring below 0.70 are dropped.
+It runs on the top 25 fused candidates only (blueprint section 5).
+
+Measured on the 10-JD benchmark (2026-12-15, Jie's Mac): bge-reranker-large is
+set up correctly (BAAI's model-card example scores -5.6 / +5.8) but suits
+requirement-vs-bullet pairs poorly. Right bullets scored 0.005-0.92 (median
+0.13), wrong ones almost all < 0.001, so no fixed cut-off works, and the
+blueprint's 0.70 dropped 33 of 40 clauses. Reordering alone did not beat hybrid
+(precision@3 0.938 vs 0.950) and cost ~3 s per query on CPU. So reranking is
+opt-in (`RERANKER_PROVIDER=bge`) and has no cut-off unless one is configured
+(`RERANKER_THRESHOLD`, or `HybridConfig.threshold`).
 
 - `BgeReranker`: `BAAI/bge-reranker-large` (XLM-RoBERTa, 560M params) through
   ONNX Runtime, using the ONNX export in BAAI's own model repo. The model
   outputs one logit per pair; the score is its sigmoid, in [0, 1], which is the
-  scale the 0.70 threshold applies to. Needs the `api[rerank]` extra
+  scale a threshold applies to. Needs the `api[rerank]` extra
   (onnxruntime, tokenizers, numpy) and the model files (~2.3 GB), fetched once
   with `uv run python scripts/download_reranker.py` into
   `~/.cache/ai-career-coach/models/bge-reranker-large` (override with
@@ -17,10 +25,11 @@ scoring below 0.70 are dropped.
 - `TermOverlapReranker`: deterministic offline stand-in for tests and CI. It
   scores the share of query terms that the candidate covers (BM25 tokens, IDF
   weighted when an index is given). Not a model, and its scores are not
-  calibrated like bge's, so the 0.70 threshold means little for it.
+  calibrated like bge's.
 
-`reranker_from_env()` picks one from `RERANKER_PROVIDER` (`bge` | `none`).
-Unset: `bge` when its model files are present, else none.
+`reranker_from_env()` picks one from `RERANKER_PROVIDER` (`bge` | `none`,
+default none) and `RERANKER_QUERY_TEMPLATE`; `threshold_from_env()` reads
+`RERANKER_THRESHOLD` (unset: no cut-off).
 """
 
 from __future__ import annotations
@@ -35,7 +44,7 @@ from typing import Any, Protocol, runtime_checkable
 
 from api.retrieval.bm25 import BM25Index, tokenize
 
-RERANK_THRESHOLD = 0.70
+BLUEPRINT_THRESHOLD = 0.70  # blueprint section 5; too strict for bge-reranker-large on our data (see above)
 BGE_REPO = "BAAI/bge-reranker-large"
 # Pinned commit of the Hugging Face repo, so a re-download gets the same weights.
 BGE_REVISION = "55611d7bca2a7133960a6d3b71e083071bbfc312"
@@ -185,9 +194,16 @@ class TermOverlapReranker:
 def reranker_from_env(env: dict[str, str] | None = None) -> Reranker | None:
     env = dict(os.environ) if env is None else env
     model_dir = default_model_dir(env)
-    provider = (env.get("RERANKER_PROVIDER") or ("bge" if bge_model_present(model_dir) else "none")).lower()
+    provider = (env.get("RERANKER_PROVIDER") or "none").lower()
     if provider == "bge":
         return BgeReranker(model_dir, query_template=env.get("RERANKER_QUERY_TEMPLATE") or "{query}")
     if provider == "none":
         return None
     raise ValueError(f"Unknown RERANKER_PROVIDER {provider!r} (use 'bge' or 'none')")
+
+
+def threshold_from_env(env: dict[str, str] | None = None) -> float | None:
+    """`RERANKER_THRESHOLD` as a float, or None (keep every reranked candidate)."""
+    env = dict(os.environ) if env is None else env
+    raw = (env.get("RERANKER_THRESHOLD") or "").strip()
+    return float(raw) if raw else None
