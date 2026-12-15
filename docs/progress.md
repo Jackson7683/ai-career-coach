@@ -63,5 +63,6 @@ Newest entry at the bottom. Append one entry each time you finish a piece of wor
 ### 2026-12-15 — Claude (claude.ai project thread)
 - **Changed:** P1-6 follow-up on PR #13 after Jie ran the real models. Gemini (`gemini-embedding-2`) benchmark: dense precision@3 0.988, hybrid 0.950, BM25 0.887 (gate 0.80 passes). `bge-reranker-large` checked correct (`scripts/check_reranker.py`: BAAI's panda example gives -5.6 / +5.8) but scores requirement-vs-bullet pairs low (right bullets median 0.13, wrong < 0.001); the blueprint's 0.70 cut-off left 33/40 clauses empty, question-style query templates made it worse, and pure reordering didn't beat RRF (0.938 vs 0.950) at ~3 s/query. So the reranker is now opt-in (`RERANKER_PROVIDER=bge`, `--rerank`) with no cut-off unless `RERANKER_THRESHOLD` is set. Also: scripts and Airflow load keys from `.env` and `.env.local` (`pipelines.envfile`), threshold sweep + score stats in the benchmark.
 - **Next:** revisit reranking with the P2-6 golden dataset (options: `bge-reranker-v2-m3`, Gemini as judge, or a fine-tuned cross-encoder).
-- **Open decisions:** Jie to confirm the reranker default (card in the P1-6 thread). The blueprint (section 5) still says "drop < 0.70"; Gemini's doc, left unchanged.
+- **Decided (Jie, 2026-12-15):** hybrid (RRF) is the default; the reranker stays opt-in until P2-6.
+- **Open decisions:** The blueprint (section 5) still says "drop < 0.70"; Gemini's doc, left unchanged.
 
