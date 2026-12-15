@@ -26,7 +26,8 @@ from __future__ import annotations
 import json
 import statistics
 from collections.abc import Sequence
-from dataclasses import dataclass, field
+import math
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -55,6 +56,7 @@ class QueryResult:
     type: str
     relevant: list[str]
     ranked: dict[str, list[str]] = field(default_factory=dict)  # pipeline -> bullet ids, best first
+    rerank_scores: list[tuple[str, float]] = field(default_factory=list)  # every reranked candidate, best first
 
 
 def _bullet_ids(items: Sequence[Any]) -> list[str]:
@@ -89,7 +91,11 @@ def run_benchmark(store: VectorStore, embedder: Embedder, reranker: Reranker | N
     dataset = dataset or load_dataset()
     if index:
         index_candidates(store, embedder, dataset)
+    config = config or HybridConfig()
     searcher = HybridSearcher(store, embedder, reranker=reranker, config=config)
+    # Score the whole rerank pool once (no threshold), then apply thresholds here,
+    # so one run can also sweep them (`threshold_sweep`).
+    scorer = HybridSearcher(store, embedder, reranker=reranker, config=replace(config, threshold=-math.inf))
     results = []
     for jd in dataset["jds"]:
         for req in jd["requirements"]:
@@ -99,10 +105,50 @@ def run_benchmark(store: VectorStore, embedder: Embedder, reranker: Reranker | N
             qr.ranked["dense"] = _bullet_ids(trace.dense)
             qr.ranked["hybrid"] = _bullet_ids(trace.fused)
             if reranker is not None:
-                qr.ranked["hybrid+rerank"] = _bullet_ids(searcher.search(req["clause"], ChunkKind.RESUME_BULLET,
-                                                                         top_k=10))
+                pool = scorer.search(req["clause"], ChunkKind.RESUME_BULLET, top_k=config.rerank_top_n)
+                seen: set[str] = set()
+                for h in pool:
+                    bid = h.metadata.get("bullet_id", h.id)
+                    if bid not in seen:
+                        seen.add(bid)
+                        qr.rerank_scores.append((bid, h.score))
+                qr.ranked["hybrid+rerank"] = rerank_at(qr, config.threshold)
             results.append(qr)
     return results
+
+
+def rerank_at(r: QueryResult, threshold: float, top_k: int = 10) -> list[str]:
+    return [b for b, sc in r.rerank_scores if sc >= threshold][:top_k]
+
+
+def threshold_sweep(results: Sequence[QueryResult], thresholds: Sequence[float]) -> dict[float, dict[str, float]]:
+    """hybrid+rerank metrics if the cut-off were each of `thresholds`."""
+    out = {}
+    for t in thresholds:
+        ranked = [(rerank_at(r, t), r.relevant) for r in results]
+        out[t] = {
+            "precision@3": statistics.fmean(precision_at(k, rel, 3) for k, rel in ranked),
+            "precision": statistics.fmean(len(set(k) & set(rel)) / len(k) if k else 0.0 for k, rel in ranked),
+            "recall@5": statistics.fmean(recall_at(k, rel, 5) for k, rel in ranked),
+            "empty": sum(not k for k, _ in ranked),
+        }
+    return out
+
+
+def rerank_score_stats(results: Sequence[QueryResult]) -> dict[str, dict[str, float]]:
+    """Distribution of reranker scores for relevant vs other candidates in the pool."""
+    groups: dict[str, list[float]] = {"relevant": [], "other": []}
+    for r in results:
+        for bid, sc in r.rerank_scores:
+            groups["relevant" if bid in r.relevant else "other"].append(sc)
+    out = {}
+    for name, xs in groups.items():
+        if not xs:
+            continue
+        xs = sorted(xs)
+        q = lambda p: xs[min(len(xs) - 1, int(p * len(xs)))]  # noqa: E731
+        out[name] = {"n": len(xs), "p10": q(0.10), "median": q(0.50), "p90": q(0.90), "max": xs[-1]}
+    return out
 
 
 def summarize(results: Sequence[QueryResult], *, by_type: bool = False) -> dict[str, dict[str, float]]:

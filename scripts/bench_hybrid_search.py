@@ -24,9 +24,12 @@ import sys
 import time
 import uuid
 
-from evals.retrieval_bench import offline_store, per_jd, run_benchmark, summarize
-from api.retrieval import reranker_from_env
-from pipelines.vectors import PgVectorStore, embedder_from_env
+from evals.retrieval_bench import (
+    offline_store, per_jd, rerank_score_stats, run_benchmark, summarize, threshold_sweep,
+)
+from api.retrieval import RERANK_THRESHOLD, HybridConfig, reranker_from_env
+from pipelines.vectors import HashingEmbedder, PgVectorStore, embedder_from_env
+from pipelines.vectors.embedding import gemini_api_key
 
 
 def main() -> int:
@@ -34,6 +37,7 @@ def main() -> int:
     ap.add_argument("--gate", type=float, default=0.80, help="minimum mean precision@3 of the final pipeline")
     ap.add_argument("--store", choices=("memory", "pg"), default="memory")
     ap.add_argument("--no-rerank", action="store_true")
+    ap.add_argument("--threshold", type=float, default=RERANK_THRESHOLD, help="reranker cut-off (default 0.70)")
     ap.add_argument("--by-type", action="store_true", help="also break metrics down by clause type")
     ap.add_argument("--json", help="write the summary to this file")
     ap.add_argument("--dsn", default=os.environ.get(
@@ -44,6 +48,11 @@ def main() -> int:
     reranker = None if args.no_rerank else reranker_from_env()
     print(f"embedder: {embedder.model} ({embedder.dimensions} dims); "
           f"reranker: {reranker.name if reranker else 'none'}; store: {args.store}")
+    if isinstance(embedder, HashingEmbedder):
+        why = "EMBEDDING_PROVIDER=hashing is set" if gemini_api_key() else \
+            "neither GEMINI_API_KEY nor GOOGLE_API_KEY is in the environment"
+        print(f"WARNING: using the offline hashing embedder, not Gemini ({why}). "
+              "Load the key with: set -a; source .env.local; set +a")
 
     conn = admin = dbname = None
     if args.store == "pg":
@@ -58,7 +67,7 @@ def main() -> int:
         store = offline_store(embedder)
     try:
         t0 = time.perf_counter()
-        results = run_benchmark(store, embedder, reranker)
+        results = run_benchmark(store, embedder, reranker, config=HybridConfig(threshold=args.threshold))
         elapsed = time.perf_counter() - t0
     finally:
         if conn is not None:
@@ -71,6 +80,17 @@ def main() -> int:
     print(f"\n{'pipeline':<28}" + "".join(f"{c:>13}" for c in cols))
     for name, row in summary.items():
         print(f"{name:<28}" + "".join(f"{row[c]:>13.3f}" if c in row else f"{'':>13}" for c in cols))
+
+    if reranker:
+        print("\nreranker score distribution in the top-25 pool:")
+        for name, st in rerank_score_stats(results).items():
+            print(f"  {name:<9} n={st['n']:<4} p10={st['p10']:.3f} median={st['median']:.3f} "
+                  f"p90={st['p90']:.3f} max={st['max']:.3f}")
+        print("\nthreshold sweep (hybrid+rerank):")
+        print(f"  {'threshold':>9}{'precision@3':>13}{'precision':>11}{'recall@5':>10}{'empty':>7}")
+        for t, row in threshold_sweep(results, (0.0, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7)).items():
+            print(f"  {t:>9.2f}{row['precision@3']:>13.3f}{row['precision']:>11.3f}{row['recall@5']:>10.3f}"
+                  f"{row['empty']:>7}")
 
     final = "hybrid+rerank" if reranker else "hybrid"
     print(f"\nprecision@3 per JD ({final}):")
