@@ -1,0 +1,7 @@
+[
+  {"id": 1, "name": "Acme Clinics", "slug": "acme-clinics", "website": "https://acmeclinics.example", "industry": "Healthcare", "subindustry": "Healthcare -> Healthcare Services", "status": "Active", "isHiring": true},
+  {"id": 2, "name": "BrightPath Logistics", "slug": "brightpath", "website": "https://www.brightpath.example", "industry": "B2B", "subindustry": "B2B -> Supply Chain and Logistics", "status": "Active", "isHiring": true},
+  {"id": 3, "name": "Quietly Closed Inc", "slug": "quietly-closed", "website": "https://quietly.example", "industry": "B2B", "subindustry": "B2B", "status": "Inactive", "isHiring": false},
+  {"id": 4, "name": "Not Hiring Labs", "slug": "not-hiring", "website": "https://nothiring.example", "industry": "Fintech", "subindustry": "Fintech", "status": "Active", "isHiring": false},
+  {"id": 5, "name": "Nowhere Robotics", "slug": "nowhere-robotics", "website": "https://nowhere.example", "industry": "Industrials", "subindustry": "Industrials -> Manufacturing and Robotics", "status": "Active", "isHiring": true}
+]

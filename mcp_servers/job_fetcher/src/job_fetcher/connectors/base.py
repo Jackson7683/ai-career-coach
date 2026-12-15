@@ -15,7 +15,16 @@ _SLUG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$")
 
 
 class ConnectorError(RuntimeError):
-    """The ATS API returned an error or an unexpected payload."""
+    """The ATS API returned an error or an unexpected payload.
+
+    `status_code` is the HTTP status when the API answered with an error (404 for
+    an unknown or deleted board), None for network errors and bad payloads. The
+    company registry (P1-7) pauses a board only after repeated 404s.
+    """
+
+    def __init__(self, message: str, status_code: int | None = None) -> None:
+        super().__init__(message)
+        self.status_code = status_code
 
 
 def check_slug(value: str, what: str = "board") -> str:
@@ -37,9 +46,9 @@ def get_json(url: str, client: httpx.Client | None = None, params: dict[str, Any
         if own:
             client.close()
     if resp.status_code == 404:
-        raise ConnectorError(f"Not found: {url} (check the board / company name)")
+        raise ConnectorError(f"Not found: {url} (check the board / company name)", 404)
     if resp.status_code >= 400:
-        raise ConnectorError(f"GET {url} returned HTTP {resp.status_code}")
+        raise ConnectorError(f"GET {url} returned HTTP {resp.status_code}", resp.status_code)
     try:
         return resp.json()
     except ValueError as exc:

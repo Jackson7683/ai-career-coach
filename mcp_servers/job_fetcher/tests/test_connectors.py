@@ -114,3 +114,14 @@ def test_ashby_compensation_and_unlisted():
 def test_board_slug_validation(bad):
     with pytest.raises(ValueError):
         greenhouse.fetch_raw(bad, client=client_for({}))
+
+
+def test_connector_errors_carry_http_status():
+    """The registry (P1-7) pauses boards on repeated 404s only, so the status must survive."""
+    with pytest.raises(ConnectorError) as missing:
+        greenhouse.fetch_jobs("gone", client=client_for({}))
+    assert missing.value.status_code == 404
+    flaky = make_client(httpx.MockTransport(lambda r: httpx.Response(503)))
+    with pytest.raises(ConnectorError) as down:
+        ashby.fetch_jobs("linear", client=flaky)
+    assert down.value.status_code == 503

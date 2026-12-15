@@ -30,7 +30,7 @@
   - Implement sparse BM25 index + dense search fused via Reciprocal Rank Fusion (`k=60`) as default; keep `BgeReranker` opt-in (`RERANKER_PROVIDER=bge`) with no hardcoded `0.70` cut-off (calibrate any future threshold via `P2-6`).
   - **AC**: Precision benchmark passes `>= 0.80` mean precision@3 (`0.950` achieved on 10 sample JDs).
 
-- [ ] **P1-7** | **Build ATS Board Discovery & `dim_companies` Registry** (`P0`, `3 pts`, Owner: `Claude Code + Gemini`, Deps: `P1-2, P1-4`)
+- [~] **P1-7** | **Build ATS Board Discovery & `dim_companies` Registry** (`P0`, `3 pts`, Owner: `Claude Code + Gemini`, Deps: `P1-2, P1-4`)
   - Implement weekly `company_discovery_dag.py` to populate `dim_companies` (`company_name`, `industry_sector`, `ats_provider`, `board_token`, `is_active`, `consecutive_failures`) from public directories (`yc-oss/api`, open ATS lists), public employer registries (S&P 500 / Fortune 1000 / SEC EDGAR), USAJobs API, and user-pasted URLs (excluding Adzuna free-tier aggregation per ToS); auto-pause boards on consecutive 404s.
   - **AC**: Discovery DAG seeds active ATS boards across tech and non-tech sectors.
 

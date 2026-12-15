@@ -53,6 +53,7 @@ class BoardFetch:
     raw_key: str | None = None
     job_count: int = 0
     error: str | None = None
+    status_code: int | None = None  # HTTP status of a failed fetch (404: board gone)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -113,7 +114,7 @@ def land_raw(s3: S3Client, bucket: str, provider: str, board: str, raw: Any, at:
 def fetch_and_land(s3: S3Client, bucket: str, provider: str, board: str, at: datetime, *,
                    samples_dir: str | Path | None = None, limit: int | None = None) -> BoardFetch:
     """Fetch one board and land it. Connector errors are returned, not raised, so one
-    dead board doesn't fail the run (P1-7 tracks consecutive failures)."""
+    dead board doesn't fail the run; `record_board_health` feeds them to the registry."""
     from job_fetcher.connectors import ConnectorError
 
     result = BoardFetch(provider, board)
@@ -122,6 +123,7 @@ def fetch_and_land(s3: S3Client, bucket: str, provider: str, board: str, at: dat
         result.job_count = len(postings_from_raw(provider, board, raw, limit=limit))
     except (ConnectorError, ValueError) as exc:
         result.error = str(exc)
+        result.status_code = getattr(exc, "status_code", None)
         log.warning("Board %s/%s failed: %s", provider, board, exc)
         return result
     result.raw_key = land_raw(s3, bucket, provider, board, raw, at)
@@ -172,6 +174,22 @@ def stage_new_postings(conn: Any, s3: S3Client, bucket: str, fetches: list[Board
         conn.rollback()
         raise
     return summary
+
+
+def board_probe_results(fetches: list[BoardFetch]) -> list[Any]:
+    """Fetch outcomes as registry probe results: 404 counts toward auto-pause, other errors don't."""
+    from pipelines.registry.models import BoardRef, ProbeResult, ProbeStatus
+
+    out = []
+    for f in fetches:
+        if f.error is None:
+            status = ProbeStatus.OK
+        elif f.status_code == 404:
+            status = ProbeStatus.NOT_FOUND
+        else:
+            status = ProbeStatus.ERROR
+        out.append(ProbeResult(BoardRef(f.provider, f.board.lower()), status, f.job_count, error=f.error))
+    return out
 
 
 def load_masker() -> PiiMasker | None:
