@@ -60,8 +60,10 @@ FOR ()-[t:TRANSFERS_TO]-() ON (t.weight);
 //   (:RoleArchetype {id, title, industry_sector})
 //   (:CareerDriver {name})
 //   Edges: [:PROGRESSES_TO {typical_years, key_delta_skills}], [:REQUIRES_CREDENTIAL],
-//          [:OFFERS_DRIVER], (:JobPosting)-[:REQUIRES {level, min_years}]->(:Skill).
-//   The blueprint names no edges for JobPosting -> Company or RoleArchetype -> CareerTrack yet.
+//          [:OFFERS_DRIVER], (:JobPosting)-[:REQUIRES {level, min_years}]->(:Skill),
+//          (:JobPosting)-[:POSTED_BY]->(:Company),
+//          (:RoleArchetype)-[:PART_OF_TRACK {rung}]->(:CareerTrack)   (rung: 1 = entry of the ladder)
+//   POSTED_BY and PART_OF_TRACK are not in the blueprint; named here (Jie, 2026-12-15).
 // ---------------------------------------------------------------------------------------------
 
 CREATE CONSTRAINT company_id_unique IF NOT EXISTS
