@@ -1,0 +1,20 @@
+{
+  "_note": "Hand-checked public ATS boards (2026-12-15) across sectors. The discovery DAG still probes each one before it goes active. Add rows freely: company_name, ats_provider (greenhouse | lever | ashby), board_token, industry_sector (one of pipelines.transform.enrich.INDUSTRY_SECTORS), website.",
+  "companies": [
+    {"company_name": "Stripe", "ats_provider": "greenhouse", "board_token": "stripe", "industry_sector": "finance", "website": "https://stripe.com"},
+    {"company_name": "Palantir Technologies", "ats_provider": "lever", "board_token": "palantir", "industry_sector": "technology", "website": "https://www.palantir.com"},
+    {"company_name": "Linear", "ats_provider": "ashby", "board_token": "linear", "industry_sector": "technology", "website": "https://linear.app"},
+    {"company_name": "Oscar Health", "ats_provider": "greenhouse", "board_token": "oscar", "industry_sector": "healthcare", "website": "https://www.hioscar.com"},
+    {"company_name": "One Medical", "ats_provider": "greenhouse", "board_token": "onemedical", "industry_sector": "healthcare", "website": "https://www.onemedical.com"},
+    {"company_name": "Robinhood", "ats_provider": "greenhouse", "board_token": "robinhood", "industry_sector": "finance", "website": "https://robinhood.com"},
+    {"company_name": "Chime Financial", "ats_provider": "greenhouse", "board_token": "chime", "industry_sector": "finance", "website": "https://www.chime.com"},
+    {"company_name": "Khan Academy", "ats_provider": "greenhouse", "board_token": "khanacademy", "industry_sector": "education", "website": "https://www.khanacademy.org"},
+    {"company_name": "Coursera", "ats_provider": "greenhouse", "board_token": "coursera", "industry_sector": "education", "website": "https://www.coursera.org"},
+    {"company_name": "Flexport", "ats_provider": "greenhouse", "board_token": "flexport", "industry_sector": "logistics", "website": "https://www.flexport.com"},
+    {"company_name": "sweetgreen", "ats_provider": "greenhouse", "board_token": "sweetgreen", "industry_sector": "hospitality", "website": "https://www.sweetgreen.com"},
+    {"company_name": "The New York Times", "ats_provider": "greenhouse", "board_token": "thenewyorktimes", "industry_sector": "media", "website": "https://www.nytimes.com"},
+    {"company_name": "Anduril Industries", "ats_provider": "greenhouse", "board_token": "andurilindustries", "industry_sector": "government", "website": "https://www.anduril.com"},
+    {"company_name": "Relativity Space", "ats_provider": "greenhouse", "board_token": "relativity", "industry_sector": "manufacturing", "website": "https://www.relativityspace.com"},
+    {"company_name": "SpaceX", "ats_provider": "greenhouse", "board_token": "spacex", "industry_sector": "manufacturing", "website": "https://www.spacex.com"}
+  ]
+}

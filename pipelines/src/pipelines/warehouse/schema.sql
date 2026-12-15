@@ -98,3 +98,60 @@ CREATE TABLE IF NOT EXISTS ops.posting_fingerprints (
     posting_s3_key         VARCHAR(1024),
     PRIMARY KEY (fingerprint)
 );
+
+-- Company & ATS board registry (P1-7, pipelines.registry). One row per board;
+-- a company can have several (say Greenhouse and Lever). The discovery DAG adds
+-- boards, `ats_ingestion` records each fetch here, and a board is paused
+-- (is_active = FALSE) after `PAUSE_AFTER_404S` consecutive 404s. Timeouts and
+-- 5xx answers don't count. `warehouse.dim_companies` mirrors each company's
+-- primary board (the active one with the most jobs).
+CREATE TABLE IF NOT EXISTS ops.company_boards (
+    board_id               VARCHAR(64)   NOT NULL,  -- sha256(provider, lower(board_token))
+    company_key            VARCHAR(64)   NOT NULL,  -- same key as warehouse.dim_companies
+    company_name           VARCHAR(256)  NOT NULL,
+    ats_provider           VARCHAR(32)   NOT NULL,  -- greenhouse | lever | ashby | usajobs
+    board_token            VARCHAR(128)  NOT NULL,  -- USAJobs: lower-case agency subelement code
+    industry_sector        VARCHAR(64),             -- from the source directory; NULL = infer from postings
+    website                VARCHAR(512),
+    discovery_source       VARCHAR(32)   NOT NULL,  -- seed | yc | sp500 | usajobs | user_url
+    is_active              BOOLEAN       NOT NULL,
+    consecutive_failures   INTEGER       NOT NULL,  -- consecutive 404s
+    last_status            VARCHAR(16),             -- ok | not_found | error
+    last_error             VARCHAR(512),
+    last_job_count         INTEGER,
+    discovered_at          TIMESTAMP     NOT NULL,
+    last_checked_at        TIMESTAMP,
+    last_success_at        TIMESTAMP,
+    updated_at             TIMESTAMP     NOT NULL,
+    PRIMARY KEY (board_id)
+);
+
+-- Companies from public directories, and what probing the ATS APIs found.
+-- Misses are re-probed after a few weeks, errors on the next run.
+CREATE TABLE IF NOT EXISTS ops.discovery_candidates (
+    candidate_key          VARCHAR(64)   NOT NULL,  -- sha256(source, normalized company name)
+    source                 VARCHAR(32)   NOT NULL,
+    company_name           VARCHAR(256)  NOT NULL,
+    website                VARCHAR(512),
+    industry_sector        VARCHAR(64),
+    status                 VARCHAR(16)   NOT NULL,  -- found | not_found | error
+    board_id               VARCHAR(64),
+    probe_count            INTEGER       NOT NULL,
+    first_seen_at          TIMESTAMP     NOT NULL,
+    last_probed_at         TIMESTAMP     NOT NULL,
+    PRIMARY KEY (candidate_key)
+);
+
+-- Job URLs users pasted; the discovery DAG checks each board and adds it.
+CREATE TABLE IF NOT EXISTS ops.board_submissions (
+    submission_id          VARCHAR(64)   NOT NULL,  -- sha256(provider, lower(board_token))
+    url                    VARCHAR(2048) NOT NULL,
+    ats_provider           VARCHAR(32)   NOT NULL,
+    board_token            VARCHAR(128)  NOT NULL,
+    company_name           VARCHAR(256),
+    status                 VARCHAR(16)   NOT NULL,  -- pending | accepted | rejected
+    note                   VARCHAR(512),
+    submitted_at           TIMESTAMP     NOT NULL,
+    processed_at           TIMESTAMP,
+    PRIMARY KEY (submission_id)
+);

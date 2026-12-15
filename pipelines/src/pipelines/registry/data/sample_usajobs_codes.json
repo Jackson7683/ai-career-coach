@@ -1,0 +1,6 @@
+{"CodeList": [{"ValidValue": [
+  {"Code": "VA", "Value": "Department of Veterans Affairs", "Acronym": "VA", "IsDisabled": "No"},
+  {"Code": "VATA", "Value": "Veterans Health Administration", "ParentCode": "VA", "IsDisabled": "No"},
+  {"Code": "VAXX", "Value": "Sample Office With No Openings", "ParentCode": "VA", "IsDisabled": "No"},
+  {"Code": "VAZZ", "Value": "Sample Disabled Office", "ParentCode": "VA", "IsDisabled": "Yes"}
+]}]}

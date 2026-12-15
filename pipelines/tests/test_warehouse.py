@@ -1,3 +1,4 @@
+import re
 from datetime import UTC, datetime, timedelta
 
 from pipelines.lake import StagedPosting
@@ -31,8 +32,9 @@ def _scalar(conn, sql, *args):
 def test_schema_avoids_postgres_only_features():
     sql = schema_sql().upper()
     code = "\n".join(line.split("--", 1)[0] for line in sql.splitlines())
-    for banned in ("SERIAL", "JSONB", " TEXT", "ON CONFLICT", "CHECK", "[]", "IDENTITY"):
+    for banned in ("SERIAL", "JSONB", " TEXT", "ON CONFLICT", "[]", "IDENTITY"):
         assert banned not in code, banned
+    assert not re.search(r"\bCHECK\s*\(", code)
     for table in ("DIM_SKILLS", "DIM_COMPANIES", "FACT_JOB_POSTINGS", "BRIDGE_JOB_SKILLS"):
         assert f"WAREHOUSE.{table}" in sql
     for col in ("INDUSTRY_SECTOR", "WORK_MODE", "SENIORITY_LEVEL"):
@@ -61,7 +63,8 @@ def test_apply_schema_is_idempotent(pg_conn):
         "SELECT table_schema || '.' || table_name FROM information_schema.tables "
         "WHERE table_schema IN ('warehouse', 'ops')").fetchall()}
     assert tables == {"warehouse.dim_companies", "warehouse.dim_skills", "warehouse.fact_job_postings",
-                      "warehouse.bridge_job_skills", "ops.posting_fingerprints"}
+                      "warehouse.bridge_job_skills", "ops.posting_fingerprints", "ops.company_boards",
+                      "ops.discovery_candidates", "ops.board_submissions"}
 
 
 def test_dedup_store_bumps_duplicates_only(pg_conn):

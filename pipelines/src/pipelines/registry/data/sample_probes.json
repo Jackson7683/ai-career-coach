@@ -1,0 +1,24 @@
+{
+  "_note": "Offline answers for SampleProber (use_samples runs and tests). Boards not listed answer 404. Job counts are illustrative, not live data.",
+  "boards": {
+    "greenhouse/stripe": {"job_count": 3, "company_name": "Stripe"},
+    "lever/palantir": {"job_count": 1},
+    "ashby/linear": {"job_count": 2},
+    "greenhouse/oscar": {"job_count": 40, "company_name": "Oscar Health"},
+    "greenhouse/onemedical": {"job_count": 25, "company_name": "One Medical"},
+    "greenhouse/robinhood": {"job_count": 60, "company_name": "Robinhood"},
+    "greenhouse/chime": {"job_count": 30, "company_name": "Chime Financial, Inc"},
+    "greenhouse/khanacademy": {"job_count": 8, "company_name": "Khan Academy"},
+    "greenhouse/coursera": {"job_count": 12, "company_name": "Coursera"},
+    "greenhouse/flexport": {"job_count": 50, "company_name": "Flexport"},
+    "greenhouse/sweetgreen": {"job_count": 20, "company_name": "sweetgreen"},
+    "greenhouse/thenewyorktimes": {"job_count": 70, "company_name": "The New York Times"},
+    "greenhouse/andurilindustries": {"job_count": 300, "company_name": "Anduril Industries"},
+    "greenhouse/relativity": {"job_count": 0, "company_name": "Relativity Space"},
+    "greenhouse/spacex": {"job_count": 200, "company_name": "SpaceX"},
+    "greenhouse/acmeclinics": {"job_count": 5, "company_name": "Acme Clinics"},
+    "lever/brightpath": {"job_count": 4},
+    "ashby/ledgerly": {"job_count": 6},
+    "usajobs/vata": {"job_count": 2}
+  }
+}

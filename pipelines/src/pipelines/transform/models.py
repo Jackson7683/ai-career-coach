@@ -12,6 +12,7 @@ class JobSource(StrEnum):
     GREENHOUSE = "greenhouse"
     LEVER = "lever"
     ASHBY = "ashby"
+    USAJOBS = "usajobs"
     MANUAL_URL = "manual_url"
     MANUAL_PDF = "manual_pdf"
 

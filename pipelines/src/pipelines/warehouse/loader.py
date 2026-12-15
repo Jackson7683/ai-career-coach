@@ -26,7 +26,7 @@ from pipelines.warehouse.db import (
 )
 
 TAXONOMY_SOURCE = "seed_v1"
-ATS_PROVIDERS = {"greenhouse", "lever", "ashby"}
+ATS_PROVIDERS = {"greenhouse", "lever", "ashby", "usajobs"}  # board-based sources (USAJobs: agency code)
 
 COMPANY_COLS = ("company_key", "company_name", "normalized_name", "industry_sector", "industry_sector_source",
                 "ats_provider", "board_token", "is_active", "consecutive_failures", "first_seen_at",
@@ -68,6 +68,13 @@ def registry_sectors(conn: Any, keys: Sequence[str]) -> dict[str, str]:
         return {k: s for k, s in cur.fetchall()}
 
 
+def registry_boards(conn: Any, boards: set[tuple[str, str]]) -> dict[tuple[str, str], tuple[str, str, str | None]]:
+    """(provider, lower(board)) -> (company_key, company_name, sector) for boards in `ops.company_boards`."""
+    from pipelines.registry.store import registry_companies
+
+    return registry_companies(conn, boards)
+
+
 def load_postings(conn: Any, staged: Sequence[StagedPosting], posting_s3_key: str,
                   *, loaded_at: datetime | None = None) -> LoadStats:
     loaded = utc_naive(loaded_at or datetime.now(UTC))
@@ -77,10 +84,21 @@ def load_postings(conn: Any, staged: Sequence[StagedPosting], posting_s3_key: st
     if not by_fp:
         return LoadStats(0, 0, 0, 0)
 
+    # Postings from a registered board belong to the registry's company (P1-7):
+    # Lever and Ashby only give the board token ("palantir"), not the name.
+    registered = registry_boards(conn, {
+        (r.posting.source.value, r.posting.board) for r in by_fp.values()
+        if r.posting.source.value in ATS_PROVIDERS and r.posting.board
+    })
+
     def company_name(rec: StagedPosting) -> str:
+        hit = registered.get((rec.posting.source.value, (rec.posting.board or "").lower()))
+        if hit:
+            return hit[1]
         return (rec.posting.company or rec.posting.board or "unknown").strip()
 
     overrides = registry_sectors(conn, sorted({company_key(company_name(r)) for r in by_fp.values()}))
+    overrides.update({ckey: sector for ckey, _, sector in registered.values() if sector})
 
     companies: dict[str, list[Any]] = {}
     skills: dict[str, tuple[Any, ...]] = {}

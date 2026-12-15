@@ -1,7 +1,7 @@
 """ATS ingestion: public ATS boards -> S3 raw JSON -> dedup + guards -> staged postings in S3.
 
 Every 6 hours, for each board (Airflow Variable `ats_boards`, else the defaults
-in `pipelines.ingest`, plus active boards in `warehouse.dim_companies`):
+in `pipelines.ingest`, plus active boards in the `ops.company_boards` registry):
 
 1. `fetch_board` (one mapped task per board) calls the public ATS API and lands
    the response unchanged under `raw/{provider}/{board}/dt=.../`.
@@ -10,12 +10,16 @@ in `pipelines.ingest`, plus active boards in `warehouse.dim_companies`):
    masks PII when `pipelines[pii]` is installed, and lands new postings under
    `postings/dt=.../`. It emits the `staged_postings` asset event that
    triggers `warehouse_sync`.
+3. `record_board_health` tells the registry how each board did: a success
+   resets its failure count, a 404 adds one, and 3 in a row pause the board
+   (timeouts and 5xx don't count). Skipped in sample runs.
 
 Trigger with `{"use_samples": true}` to read the committed sample responses
 instead of the live APIs (no network needed).
 
 Legal ingestion only (CLAUDE.md rule 2): public Greenhouse / Lever / Ashby
-posting APIs. No LinkedIn, no scraping.
+posting APIs and the official USAJobs API (agency boards from the registry;
+needs `USAJOBS_API_KEY` + `USAJOBS_EMAIL`). No LinkedIn, no scraping.
 """
 
 from __future__ import annotations
@@ -60,7 +64,7 @@ def _s3():
         "limit_per_board": Param(None, type=["null", "integer"], minimum=1,
                                  description="Cap postings per board (handy for a quick test run)."),
     },
-    tags=["ingestion", "p1-4"],
+    tags=["ingestion", "p1-4", "p1-7"],
     doc_md=__doc__,
 )
 def ats_ingestion():
@@ -82,16 +86,12 @@ def ats_ingestion():
         configured = Variable.get("ats_boards", default=None, deserialize_json=True) or DEFAULT_BOARDS
         boards = [{"provider": b["provider"], "board": b["board"]} for b in configured]
         if not get_current_context()["params"]["use_samples"]:
-            # Active boards from the company registry (seeded by P1-7's discovery DAG).
+            # Active boards from the company registry (company_discovery DAG, P1-7).
+            from pipelines.registry.store import active_boards
+
             conn = _pg_conn()
             try:
-                with conn.cursor() as cur:
-                    cur.execute(
-                        "SELECT ats_provider, board_token FROM warehouse.dim_companies "
-                        "WHERE is_active AND board_token IS NOT NULL "
-                        "AND ats_provider IN ('greenhouse', 'lever', 'ashby')"
-                    )
-                    boards += [{"provider": p, "board": b} for p, b in cur.fetchall()]
+                boards += [{"provider": b.provider, "board": b.token} for b in active_boards(conn)]
             finally:
                 conn.close()
         unique = {(b["provider"], b["board"].lower()): b for b in boards}
@@ -135,9 +135,33 @@ def ats_ingestion():
         }
         return summary.to_dict()
 
+    @task
+    def record_board_health(fetches: list[dict]) -> dict:
+        """Feed fetch outcomes to the registry: success resets failures, 404s count toward auto-pause."""
+        from pipelines.ingest import BoardFetch, board_probe_results, now_utc
+        from pipelines.registry.store import record_probe_results, sync_dim_companies
+
+        if get_current_context()["params"]["use_samples"]:
+            return {"skipped": "sample run"}
+        at = now_utc()
+        conn = _pg_conn()
+        try:
+            counts = record_probe_results(conn, board_probe_results([BoardFetch(**f) for f in fetches]), at)
+            if counts["paused"] or counts["ok"]:
+                sync_dim_companies(conn, at)
+            conn.commit()
+        except BaseException:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+        return counts
+
     boards = list_boards()
     ensure_schema() >> boards
-    stage_postings(fetch_board.expand(board=boards))
+    fetches = fetch_board.expand(board=boards)
+    stage_postings(fetches)
+    record_board_health(fetches)
 
 
 ats_ingestion()
