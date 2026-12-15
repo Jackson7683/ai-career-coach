@@ -6,7 +6,7 @@ import pytest
 
 from api.retrieval import (
     BgeReranker, BM25Index, HybridConfig, HybridSearcher, RerankerError, TermOverlapReranker,
-    reciprocal_rank_fusion, reranker_from_env, tokenize,
+    reciprocal_rank_fusion, reranker_from_env, threshold_from_env, tokenize,
 )
 from api.retrieval.rerank import BGE_FILES, BGE_REPO, download_bge
 from pipelines.vectors import (
@@ -140,7 +140,7 @@ def test_rerank_drops_below_threshold_and_reorders():
         def score(self, query, texts):
             return [0.95 if "Kafka consumers" in t else 0.75 if "Kafka event" in t else 0.2 for t in texts]
 
-    searcher = HybridSearcher(store, e, reranker=Fixed())
+    searcher = HybridSearcher(store, e, reranker=Fixed(), config=HybridConfig(threshold=0.70))
     trace = searcher.run("Kafka event streams", ChunkKind.RESUME_BULLET)
     assert trace.reranked
     assert [h.metadata["bullet_id"] for h in trace.hits] == ["b3", "a3"]
@@ -148,6 +148,10 @@ def test_rerank_drops_below_threshold_and_reorders():
     assert len(trace.fused) > 2  # the rest were dropped by the 0.70 threshold
     no_rerank = searcher.search("Kafka event streams", ChunkKind.RESUME_BULLET, rerank=False)
     assert no_rerank[0].rerank_score is None
+    # default: no cut-off, the reranker only reorders
+    kept = HybridSearcher(store, e, reranker=Fixed()).run("Kafka event streams", ChunkKind.RESUME_BULLET)
+    assert [h.metadata["bullet_id"] for h in kept.hits[:2]] == ["b3", "a3"]
+    assert len(kept.hits) == min(10, len(kept.fused))
 
 
 def test_rerank_reads_only_top_n_fused_candidates():
@@ -255,10 +259,13 @@ def test_bge_reranker_missing_files_and_env(tmp_path):
         BgeReranker(tmp_path).score("q", ["t"])
     assert reranker_from_env({"RERANKER_MODEL_DIR": str(tmp_path)}) is None
     assert reranker_from_env({"RERANKER_PROVIDER": "none"}) is None
+    assert threshold_from_env({}) is None and threshold_from_env({"RERANKER_THRESHOLD": "0.01"}) == 0.01
     for f in BGE_FILES:
         (tmp_path / f).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / f).write_bytes(b"x")
-    r = reranker_from_env({"RERANKER_MODEL_DIR": str(tmp_path), "RERANKER_QUERY_TEMPLATE": "Q: {query}"})
+    assert reranker_from_env({"RERANKER_MODEL_DIR": str(tmp_path)}) is None  # opt-in even with the files present
+    r = reranker_from_env({"RERANKER_PROVIDER": "bge", "RERANKER_MODEL_DIR": str(tmp_path),
+                           "RERANKER_QUERY_TEMPLATE": "Q: {query}"})
     assert isinstance(r, BgeReranker) and r.model_dir == tmp_path and r.query_template == "Q: {query}"
     with pytest.raises(ValueError):
         reranker_from_env({"RERANKER_PROVIDER": "openai"})

@@ -10,11 +10,12 @@ from api.retrieval.bm25 import BM25Index, SparseMatch, tokenize
 from api.retrieval.fusion import RRF_K, reciprocal_rank_fusion
 from api.retrieval.hybrid import HybridConfig, HybridHit, HybridSearcher, SearchTrace
 from api.retrieval.rerank import (
-    RERANK_THRESHOLD, BgeReranker, Reranker, RerankerError, TermOverlapReranker, download_bge, reranker_from_env,
+    BLUEPRINT_THRESHOLD, BgeReranker, Reranker, RerankerError, TermOverlapReranker, download_bge, reranker_from_env,
+    threshold_from_env,
 )
 
 __all__ = [
-    "RERANK_THRESHOLD",
+    "BLUEPRINT_THRESHOLD",
     "RRF_K",
     "BM25Index",
     "BgeReranker",
@@ -29,5 +30,6 @@ __all__ = [
     "download_bge",
     "reciprocal_rank_fusion",
     "reranker_from_env",
+    "threshold_from_env",
     "tokenize",
 ]
