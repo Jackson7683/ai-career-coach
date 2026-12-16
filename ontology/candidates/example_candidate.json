@@ -1,0 +1,81 @@
+{
+  "_comment": "Fictional example candidate for tests and as a template. Copy to ontology/candidates/private/<you>.json (git ignores that folder) and replace every value with your own verified facts.",
+  "candidate": {"id": "cand_example", "name": "Example Candidate"},
+  "resume_version": {"id": "rv_example_v1", "version_tag": "v1-backend-master", "created_at": "2026-12-16T00:00:00Z"},
+  "experiences": [
+    {
+      "id": "exp_northwind",
+      "company": "Northwind Capital (fictional)",
+      "role": "VP Engineering",
+      "start_date": "2020-01-01",
+      "end_date": null,
+      "tenure_months": 72,
+      "bullets": [
+        {
+          "id": "b_1",
+          "text": "Built a low-latency order routing engine in Java Vert.x handling 40k messages per second at p99 under 2 ms.",
+          "skills": [
+            {"skill": "Vert.x", "proficiency": "Expert", "years_applied": 5},
+            {"skill": "Low-Latency Trading Systems", "proficiency": "Advanced", "years_applied": 5}
+          ]
+        },
+        {
+          "id": "b_2",
+          "text": "Migrated 300 stored procedures from a Sybase ASE reporting store into a columnar warehouse, cutting nightly batch time by 60%.",
+          "skills": [
+            {"skill": "Sybase ASE", "proficiency": "Expert", "years_applied": 6},
+            {"skill": "Data Warehousing", "proficiency": "Advanced", "years_applied": 3}
+          ]
+        },
+        {
+          "id": "b_3",
+          "text": "Introduced Apache Kafka event streams between trading and risk services, replacing nightly file drops.",
+          "skills": [{"skill": "Apache Kafka", "proficiency": "Advanced", "years_applied": 3}]
+        }
+      ]
+    },
+    {
+      "id": "exp_contoso",
+      "company": "Contoso Health (fictional)",
+      "role": "Senior Software Engineer",
+      "start_date": "2016-03-01",
+      "end_date": "2019-12-31",
+      "tenure_months": 46,
+      "bullets": [
+        {
+          "id": "b_4",
+          "text": "Led a team of four engineers delivering Python services for claims intake under HIPAA controls.",
+          "skills": [
+            {"skill": "Python", "proficiency": "Advanced", "years_applied": 4},
+            {"skill": "HIPAA", "proficiency": "Intermediate", "years_applied": 3},
+            {"skill": "Team Mentorship", "proficiency": "Advanced", "years_applied": 2}
+          ]
+        }
+      ]
+    }
+  ],
+  "credentials": [{"name": "PMP", "issued_date": "2023-05-10"}],
+  "excludes": [
+    {"skill": "PostgreSQL", "reason": "Never ran it in production; only read about it", "verified_date": "2026-12-16"},
+    {"skill": "FIX", "reason": "Order routing used an in-house wire format, not FIX", "verified_date": "2026-12-16"},
+    {"skill": "Solidity", "reason": "Zero enterprise production experience; strictly academic knowledge", "verified_date": "2026-12-16"}
+  ],
+  "goal": {
+    "id": "goal_example",
+    "goal_mode": "outcome_driven",
+    "raw_intent": "Move into high-leverage technical leadership without direct people-management burnout",
+    "target_title": null,
+    "horizon": "medium-term",
+    "weight_compensation": 0.85,
+    "weight_stability_longevity": 0.7,
+    "weight_leadership_scope": 0.8,
+    "weight_work_life_balance": 0.65,
+    "seeks_drivers": [
+      {"driver": "IC Longevity", "priority": 1},
+      {"driver": "Low Burnout", "priority": 2}
+    ],
+    "maps_to": [
+      {"archetype_id": "ra_staff_swe", "confidence": 0.91, "fit_reason": "Concurrency depth fits Staff IC scope"}
+    ]
+  }
+}
