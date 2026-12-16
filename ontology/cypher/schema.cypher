@@ -64,7 +64,7 @@ FOR ()-[t:TRANSFERS_TO]-() ON (t.weight);
 //          [:OFFERS_DRIVER], (:JobPosting)-[:REQUIRES {level, min_years}]->(:Skill),
 //          (:JobPosting)-[:POSTED_BY]->(:Company),
 //          (:RoleArchetype)-[:PART_OF_TRACK {rung}]->(:CareerTrack)   (rung: 1 = entry of the ladder)
-//   POSTED_BY and PART_OF_TRACK are not in the blueprint; named here (Jie, 2026-12-15).
+//   POSTED_BY and PART_OF_TRACK were named here (Jie, 2026-12-15) and added to BLUEPRINT section 4 in P2-2.
 // ---------------------------------------------------------------------------------------------
 
 CREATE CONSTRAINT company_id_unique IF NOT EXISTS
