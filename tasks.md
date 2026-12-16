@@ -40,11 +40,11 @@
   - Write `ontology/cypher/schema.cypher` for 3 decoupled sub-graphs (**Skill & Capability**, **Market & Career Path**, **User Identity**), including `:Candidate`, `:Skill`, `:Certification`, `:CareerDriver`, `:JobPosting`, `:Company`, `:ResumeBullet` (`embedding_id` only—no vectors in Neo4j), `:ResumeVersion`, `:Experience`, `:CareerGoal` (nullable `target_title`, `raw_intent`, `goal_mode`, `[:SEEKS_DRIVER]`, `[:MAPS_TO]`), `:RoleArchetype`, and `:CareerTrack`.
   - **AC**: Constraints and indexes apply cleanly on fresh Neo4j instance.
 
-- [ ] **P2-2** | **Seed Skill Taxonomy, Aliases & Transferability Weights** (`P0`, `5 pts`, Owner: `Gemini + Jie`, Deps: `P2-1`)
+- [x] **P2-2** | **Seed Skill Taxonomy, Aliases & Transferability Weights** (`P0`, `5 pts`, Owner: `Gemini + Jie`, Deps: `P2-1`)
   - Author `ontology/cypher/seed_transferability.cql` with multi-sector `:Skill` nodes (`category`, `industry_sector`), `:Certification` gates (`RN`, `CPA`, `PMP`, `Series 7`), `:CareerDriver` nodes (`Public Visibility`, `IC Longevity`, `Low Burnout`, `People Management`, `High Equity Upside`), canonical `[:ALIAS_OF]` edges, `:RoleArchetype` ladders on `:CareerTrack` via `[:PART_OF_TRACK {rung}]`, and directed weighted `[:TRANSFERS_TO]` edges (e.g., `Sybase -> PostgreSQL 0.85`, `Vert.x -> Async Concurrency 0.90`).
   - **AC**: Multi-hop Cypher query returns expected transfer scores and certification/driver matches.
 
-- [ ] **P2-3** | **Model Candidate Profile, Goals & `EXCLUDES` Edges** (`P0`, `3 pts`, Owner: `Jie + Gemini`, Deps: `P2-1, P2-2`)
+- [/] **P2-3** | **Model Candidate Profile, Goals & `EXCLUDES` Edges** (`P0`, `3 pts`, Owner: `Jie + Gemini`, Deps: `P2-1, P2-2`)
   - Load Jie's verified `Experience`/`ResumeBullet`s and encode hard `EXCLUDES` edges (e.g., `PostgreSQL`, `FIX protocol`, `Solidity`) + abstract `:CareerGoal` (`goal_mode`, `[:SEEKS_DRIVER]`, universal weights). Keep the inferred behavioral preference buffer separate from verified `Graph 3` facts.
   - **AC**: Query blocks all `EXCLUDES` skills 100% and isolates inferred signals from verified bullets.
 
