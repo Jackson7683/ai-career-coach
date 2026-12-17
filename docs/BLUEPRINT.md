@@ -132,21 +132,29 @@ The graph topology decouples into three specialized sub-graphs that cleanly sepa
 
 * **Sub-Graph 1: Skill & Capability Graph (Shared Global Taxonomy)**: Generalized across tech, healthcare, finance, operations, and trades. Contains `:Skill` (`name`, `canonical_name`, `category`: technical/clinical/financial/operational/leadership, `industry_sector`), `:SkillCategory`, and `:Certification` (`name`, `issuing_body`, `is_mandatory_gate` for licensed roles like RN, CPA, Series 7, PMP, CDL-A). Structural edges include `[:ALIAS_OF]`, `[:BELONGS_TO]`, `[:TRANSFERS_TO {weight, justification}]`, and `[:COMPLEMENTS]`.
 
-* **Sub-Graph 2: Market & Career Path Graph (Shared Global Market State)**: Models live market structures via `:Company`, `:JobPosting` (with `industry_sector`), `:CareerTrack`, `:RoleArchetype` (linked via `[:PROGRESSES_TO {typical_years, key_delta_skills}]` and `[:REQUIRES_CREDENTIAL]->(:Certification)`), and canonical `:CareerDriver` nodes (e.g., *Public Visibility*, *IC Longevity*, *Low Burnout*, *People Management*, *High Equity Upside*, *Social Impact*) connected via `(:RoleArchetype)-[:OFFERS_DRIVER]->(:CareerDriver)`. Rich narrative role profiles are embedded in Pinecone/`pgvector` rather than adding brittle boolean columns to Neo4j.
+* **Sub-Graph 2: Market & Career Path Graph (Shared Global Market State)**: Models live market structures via `:Company`, `:JobPosting` (with `industry_sector`, linked via `(:JobPosting)-[:POSTED_BY]->(:Company)`), `:CareerTrack`, `:RoleArchetype` (placed on a ladder via `(:RoleArchetype)-[:PART_OF_TRACK {rung}]->(:CareerTrack)`, rung 1 = entry, and linked via `[:PROGRESSES_TO {typical_years, key_delta_skills}]` and `[:REQUIRES_CREDENTIAL]->(:Certification)`), and canonical `:CareerDriver` nodes (e.g., *Public Visibility*, *IC Longevity*, *Low Burnout*, *People Management*, *High Equity Upside*, *Social Impact*) connected via `(:RoleArchetype)-[:OFFERS_DRIVER]->(:CareerDriver)`. Rich narrative role profiles are embedded in Pinecone/`pgvector` rather than adding brittle boolean columns to Neo4j.
 
 * **Sub-Graph 3: User Identity & Career State Graph (Candidate Private Workspace)**: Strictly scoped per `$candidate_id`. `:CareerGoal` supports nullable `target_title`, storing `raw_intent`, `goal_mode` (`"exploring"` | `"concrete_role"` | `"directional"` | `"outcome_driven"` | `"sustain_and_deepen"`), universal numeric weights (`weight_compensation`, `weight_stability_longevity`, `weight_leadership_scope`, `weight_work_life_balance`), `[:SEEKS_DRIVER {priority}]->(:CareerDriver)`, and optional resolved `[:MAPS_TO {confidence, fit_reason}]->(:RoleArchetype)`. Isolates private candidate history via `:Experience`, `:ResumeVersion`, `:ResumeBullet` (storing `embedding_id` while vectors live in Pinecone/`pgvector`), `[:DEMONSTRATES]`, `[:HOLDS_CREDENTIAL]`, hard `[:EXCLUDES]` boundaries, and `[:JOB_INTERACTION]`.
 
 ```
-// Core Constraints
+// Core Constraints (12 Unique Constraints; :Experience intentionally unconstrained for per-resume-version flexibility)
 CREATE CONSTRAINT FOR (c:Candidate) REQUIRE c.id IS UNIQUE;
 CREATE CONSTRAINT FOR (s:Skill) REQUIRE s.name IS UNIQUE;
+CREATE CONSTRAINT FOR (sc:SkillCategory) REQUIRE sc.name IS UNIQUE;
 CREATE CONSTRAINT FOR (cert:Certification) REQUIRE cert.name IS UNIQUE;
+CREATE CONSTRAINT FOR (ct:CareerTrack) REQUIRE ct.id IS UNIQUE;
 CREATE CONSTRAINT FOR (ra:RoleArchetype) REQUIRE ra.id IS UNIQUE;
 CREATE CONSTRAINT FOR (cd:CareerDriver) REQUIRE cd.name IS UNIQUE;
+CREATE CONSTRAINT FOR (co:Company) REQUIRE co.id IS UNIQUE;
 CREATE CONSTRAINT FOR (j:JobPosting) REQUIRE j.id IS UNIQUE;
 CREATE CONSTRAINT FOR (b:ResumeBullet) REQUIRE b.id IS UNIQUE;
 CREATE CONSTRAINT FOR (g:CareerGoal) REQUIRE g.id IS UNIQUE;
 CREATE CONSTRAINT FOR (rv:ResumeVersion) REQUIRE rv.id IS UNIQUE;
+
+// Multi-Sector Lookup Indexes
+CREATE INDEX FOR (s:Skill) ON (s.industry_sector);
+CREATE INDEX FOR (s:Skill) ON (s.canonical_name);
+CREATE INDEX FOR (j:JobPosting) ON (j.industry_sector);
 
 // Sub-Graph 1 & 2: Global Taxonomies, Certifications, Progression & Drivers
 (:Certification {name: "PMP", issuing_body: "PMI", is_mandatory_gate: true})
@@ -155,6 +163,8 @@ CREATE CONSTRAINT FOR (rv:ResumeVersion) REQUIRE rv.id IS UNIQUE;
 (:RoleArchetype {id: "ra_lead_swe", title: "Lead Systems Engineer", industry_sector: "Technology"})
   -[:PROGRESSES_TO {typical_years: 3.5, key_delta_skills: ["Multi-Org Architecture", "Executive Alignment"]}]->
   (:RoleArchetype {id: "ra_staff_swe", title: "Staff Distributed Systems Engineer", industry_sector: "Technology"})
+
+(:RoleArchetype {id: "ra_staff_swe"})-[:PART_OF_TRACK {rung: 4}]->(:CareerTrack {id: "track_backend", name: "Backend & Distributed Systems"})
 
 (:RoleArchetype {id: "ra_staff_swe"})-[:OFFERS_DRIVER]->(:CareerDriver {name: "IC Longevity"})
 (:RoleArchetype {id: "ra_staff_swe"})-[:OFFERS_DRIVER]->(:CareerDriver {name: "High Equity Upside"})

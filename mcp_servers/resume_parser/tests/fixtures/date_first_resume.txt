@@ -1,0 +1,42 @@
+MORGAN LEE
+555-010-0142 | morgan.lee@example.com
+SUMMARY
+Highlights: 9 years' experience building low-latency Java services, pricing engines, and container
+platforms on Kubernetes.
+Technologies: Java (Spring Boot, Vert.x), Python, SQL, PostgreSQL, Redis, Apache Kafka, Spark, Airflow,
+React, AWS (EKS, S3), Docker, Jenkins
+AI: Prompt Engineering, LangChain, Vector Search
+EXPERIENCE
+2023 – Till date Northwind Capital, Markets New York, NY
+ Vice President
+● Led engineering of low-latency Java pricing engines processing $500M+ in daily trades, applying
+caching optimizations to reach sub-millisecond execution.
+● Built event-driven pipelines (Apache Kafka, Vert.x) processing 2M+ daily events with zero data
+loss.
+● Partnered with product managers and quantitative strategists to define technical roadmaps for the pricing
+platform.
+03/2019 – 2023 Northwind Capital, Markets New York, NY
+ Associate
+● Engineered backend microservices using Java (Spring Boot) and Python for order execution, cutting
+processing time by 60%.
+● Built trading dashboards using React and modern JavaScript.
+06/2017 – 02/2019 Fabrikam Staffing Inc. Boston, MA
+ Software Engineer
+ Client: Contoso Air (contract)
+● Developed web modules using Angular and TypeScript, improving page load time by 40%.
+● Automated build and release workflows using Jenkins pipelines.
+01/2015 – 05/2017 Tailspin Consulting Inc.
+ Software Engineer / Program Analyst
+ Client: Woodgrove Bank (contract) Charlotte, NC
+● Delivered 2 identity applications with OAuth 2.0 authorization flows for 1M+ retail users.
+● Designed REST APIs using Node.js and Express.js for authentication and request logging.
+ Client: Litware Health (contract) Raleigh, NC
+● Led frontend engineering for a clinical analytics dashboard built with Angular.
+EDUCATION
+09/2012 – 12/2014 Example Tech Springfield, IL
+ MS, Computer Science
+● Published 2 papers on distributed scheduling.
+09/2008 – 06/2012 Example Institute of Technology Shanghai, CN
+ BS, Electrical Engineering
+ADDITIONAL
+● AWS Certified Solutions Architect – Associate

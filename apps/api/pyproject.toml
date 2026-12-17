@@ -7,6 +7,9 @@ requires-python = ">=3.13"
 dependencies = [
     "neo4j>=6.4.1",
     "pipelines",
+    "pydantic>=2.11",
+    # inferred-signal buffer (P2-3); pure Python
+    "redis>=5.0",
 ]
 
 [project.optional-dependencies]

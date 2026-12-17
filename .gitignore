@@ -25,3 +25,7 @@ node_modules/
 apps/web/dist/
 *.tsbuildinfo
 mcp_servers/job_fetcher/samples/live/
+
+# Real candidate profiles (P2-3): personal data, kept on the owner's machine only
+ontology/candidates/private/*
+!ontology/candidates/private/.gitkeep

@@ -225,6 +225,19 @@ def _skill_patterns() -> tuple[tuple[SeedSkill, re.Pattern[str]], ...]:
     return tuple(out)
 
 
+def match_skills(text: str) -> dict[str, int]:
+    """Seed-taxonomy skill name -> mention count in `text` (same matcher as `extract_skills`).
+
+    Used on resumes (P2-4) so JD and resume keywords come from one vocabulary.
+    """
+    found: dict[str, int] = {}
+    for skill, rx in _skill_patterns():
+        n = len(rx.findall(text))
+        if n:
+            found[skill.name] = n
+    return dict(sorted(found.items()))
+
+
 _OPTIONAL_HEADER_RE = re.compile(
     r"\b(?:nice[- ]to[- ]have|preferred|bonus|plus|desirable|good to have|ideally)\b", re.I
 )
@@ -248,6 +261,11 @@ def _sections(text: str) -> list[tuple[str, bool]]:
                 optional = False
         out.append((line, optional))
     return out
+
+
+def tag_optional_lines(text: str) -> list[tuple[str, bool]]:
+    """Public form of the line tagger: (line, under a "nice to have" header)."""
+    return _sections(text)
 
 
 def extract_skills(posting: JobPosting) -> list[SkillMention]:

@@ -28,7 +28,8 @@ def _unique_keys() -> dict[str, tuple[str, ...]]:
 
 def test_every_required_label_has_a_unique_key():
     keys = _unique_keys()
-    assert SKILL_GRAPH | MARKET_GRAPH | USER_GRAPH <= set(keys)
+    # :Experience is intentionally unconstrained (BLUEPRINT section 4): one per resume version.
+    assert set(keys) == SKILL_GRAPH | MARKET_GRAPH | USER_GRAPH - {"Experience"}
     # Keys from the blueprint's core constraints.
     assert keys["Skill"] == ("name",)
     assert keys["Certification"] == ("name",)
@@ -49,7 +50,7 @@ def test_statements_are_named_idempotent_and_unique():
     names = [o.name for o in objects]
     assert len(names) == len(set(names))
     for statement in load_statements():
-        assert " IF NOT EXISTS " in f" {statement} "
+        assert " IF NOT EXISTS " in f" {statement} " or statement.startswith("DROP ") and statement.endswith(" IF EXISTS")
 
 
 def test_no_vectors_in_neo4j():
@@ -115,6 +116,18 @@ def test_uniqueness_is_enforced(neo4j_driver, label, key):
                 tx.run(f"CREATE (:{label} {{{key}: $v}})", v=value).consume()
         finally:
             tx.close()  # never committed: rolls back (the failed run may already have closed it)
+
+
+def test_retired_constraint_is_dropped(neo4j_driver):
+    # A database set up by the first P2-1 schema: constraint instead of the plain index.
+    with neo4j_driver.session() as session:
+        session.run("DROP INDEX experience_id IF EXISTS").consume()
+        session.run("CREATE CONSTRAINT experience_id_unique IF NOT EXISTS "
+                    "FOR (e:Experience) REQUIRE e.id IS UNIQUE").consume()
+    assert verify_schema(neo4j_driver).retired_present == ["experience_id_unique"]
+    apply_schema(neo4j_driver)
+    report = verify_schema(neo4j_driver)
+    assert report.ok, report.problems
 
 
 def test_verify_reports_a_changed_definition(neo4j_driver, tmp_path):
