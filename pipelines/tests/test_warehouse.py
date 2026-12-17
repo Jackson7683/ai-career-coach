@@ -63,7 +63,8 @@ def test_apply_schema_is_idempotent(pg_conn):
         "SELECT table_schema || '.' || table_name FROM information_schema.tables "
         "WHERE table_schema IN ('warehouse', 'ops')").fetchall()}
     assert tables == {"warehouse.dim_companies", "warehouse.dim_skills", "warehouse.fact_job_postings",
-                      "warehouse.bridge_job_skills", "ops.posting_fingerprints", "ops.company_boards",
+                      "warehouse.bridge_job_skills", "warehouse.fact_match_runs",
+                      "warehouse.bridge_match_run_skills", "ops.posting_fingerprints", "ops.company_boards",
                       "ops.discovery_candidates", "ops.board_submissions"}
 
 

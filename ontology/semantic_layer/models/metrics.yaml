@@ -1,0 +1,47 @@
+# MetricFlow metrics (P2-5). The blueprint's four metrics, plus the simple metrics
+# that `create_metric: true` adds in semantic_models.yml (total_tracked_jobs,
+# remote_jobs_count, hybrid_jobs_count, active_jobs_count, skill_demand_count,
+# ats_score_value, total_match_runs). Slice any of them with --group-by, e.g.
+# posting__industry_sector, posting__work_mode, match_run__job_track, skill__skill_name.
+version: 2
+
+metrics:
+  - name: avg_match_score_by_track
+    label: Average match score by track
+    description: >
+      Average deterministic Skill-Graph match score; group by match_run__job_track.
+      The blueprint's fixed track filter ('Big Tech', 'Hedge Fund / Prop', ...) is left
+      out: those names aren't seed :CareerTrack names, so it would always return nothing.
+    type: simple
+    type_params:
+      measure: match_score_value
+
+  - name: top_missing_skills_30d
+    label: Missing skill instances, trailing 30 days
+    description: >
+      Required posting skills with no candidate coverage (missing or excluded), summed
+      over a trailing 30-day window; group by skill__skill_name to rank them.
+    type: cumulative
+    type_params:
+      measure: missing_skill_instance_count
+      cumulative_type_params:
+        window: 30 days
+
+  - name: remote_hybrid_ratio
+    label: Remote share of tracked jobs
+    description: >
+      Remote postings / all tracked postings (the blueprint's definition). Group by
+      posting__work_mode with total_tracked_jobs for the full remote / hybrid / onsite split.
+    type: ratio
+    type_params:
+      numerator: remote_jobs_count
+      denominator: total_tracked_jobs
+
+  - name: skill_market_unlock_rate
+    label: Active postings asking for a skill
+    description: >
+      Active JobPostings requiring a skill; group by skill__skill_name and
+      posting__industry_sector. Powers Module 6 Skill ROI.
+    type: simple
+    type_params:
+      measure: active_skill_demand_count

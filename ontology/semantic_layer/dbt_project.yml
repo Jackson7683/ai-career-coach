@@ -1,0 +1,27 @@
+# dbt project for the MetricFlow semantic layer (P2-5).
+# Run it through `npm run metrics -- <dbt|mf> <args>` (scripts/semantic_layer.py),
+# which loads .env, points dbt at profiles.yml here and runs from this folder.
+# Semantic models and metrics: models/semantic_models.yml, models/metrics.yaml.
+name: career_coach_semantic
+version: "1.0.0"
+config-version: 2
+profile: career_coach
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages", "logs"]
+
+flags:
+  send_anonymous_usage_stats: false  # no telemetry calls to dbt Labs
+
+vars:
+  # A posting stays active until its board has been fetched successfully for this many
+  # days without listing it (see models/marts/job_postings.sql). Failed fetches, API
+  # outages and pipeline stops never make a posting inactive. Relative to the data,
+  # not to today, so metrics are deterministic for a given warehouse state.
+  active_posting_window_days: 3
+
+models:
+  career_coach_semantic:
+    +materialized: view
