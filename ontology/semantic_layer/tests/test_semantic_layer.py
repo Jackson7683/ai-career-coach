@@ -51,8 +51,15 @@ POSTINGS = [
              WorkplaceType.HYBRID, T0),
     _posting("2", "Registered Nurse", "Mercy Health", "Requirements\n- BLS certification\n- Patient care",
              WorkplaceType.REMOTE, T0 - timedelta(days=1)),
+    # Closed: its board kept answering (posting 5 seen today) without it for 10 days.
     _posting("3", "Backend Engineer", "Beta Corp", "Requirements\n- Python\n- Kafka", WorkplaceType.REMOTE,
-             T0 - timedelta(days=10)),  # stale: outside the 3-day active window
+             T0 - timedelta(days=10)),
+    _posting("5", "Site Reliability Engineer", "Beta Corp", "Requirements\n- Terraform", WorkplaceType.ONSITE, T0),
+    # Outage: nothing on this board was seen for 10 days, so its posting stays active.
+    _posting("6", "Data Engineer", "Delta Data", "Requirements\n- Python", WorkplaceType.REMOTE,
+             T0 - timedelta(days=10)),
+    # Paused board (repeated 404s): inactive although seen today.
+    _posting("7", "Platform Engineer", "Echo Labs", "Requirements\n- Kafka", WorkplaceType.ONSITE, T0),
     _posting("4", "Financial Analyst", "Gamma Bank", "Requirements\n- Excel and financial modeling",
              WorkplaceType.ONSITE, T0 - timedelta(days=2)),
 ]
@@ -88,6 +95,8 @@ def semantic_db():
             load_postings(conn, POSTINGS, "postings/test.jsonl", loaded_at=T0)
             keys = dict(conn.execute("SELECT source_job_id, posting_key FROM warehouse.fact_job_postings").fetchall())
             record_match_runs(conn, _runs(keys), loaded_at=T0)
+            conn.execute("UPDATE warehouse.dim_companies SET is_active = FALSE, ats_provider = 'greenhouse', "
+                         "board_token = 'echo labs' WHERE company_name = 'Echo Labs'")
             conn.commit()
         env = {**os.environ, "POSTGRES_HOST": info.get("host", "localhost"), "POSTGRES_PORT": str(info.get("port", 5432)),
                "POSTGRES_USER": info["user"], "POSTGRES_PASSWORD": info["password"], "POSTGRES_DB": name,
@@ -122,8 +131,8 @@ def test_remote_hybrid_ratio(semantic_db, tmp_path):
     rows = _query(semantic_db, tmp_path, "remote_hybrid_ratio,total_tracked_jobs,remote_jobs_count,hybrid_jobs_count",
                   "posting__industry_sector")
     by_sector = {r["posting__industry_sector"]: r for r in rows}
-    assert sum(int(r["total_tracked_jobs"]) for r in rows) == 4
-    assert sum(int(r["remote_jobs_count"]) for r in rows) == 2
+    assert sum(int(r["total_tracked_jobs"]) for r in rows) == 7
+    assert sum(int(r["remote_jobs_count"]) for r in rows) == 3
     assert sum(int(r["hybrid_jobs_count"]) for r in rows) == 1
     assert float(by_sector["healthcare"]["remote_hybrid_ratio"]) == 1.0
 
@@ -148,5 +157,18 @@ def test_top_missing_skills_30d(semantic_db, tmp_path):
 def test_skill_market_unlock_rate(semantic_db, tmp_path):
     rows = _query(semantic_db, tmp_path, "skill_market_unlock_rate,skill_demand_count", "skill__skill_name")
     got = {r["skill__skill_name"]: (int(r["skill_market_unlock_rate"]), int(r["skill_demand_count"])) for r in rows}
-    assert got["Python"] == (1, 2)  # the Beta Corp posting is no longer active
-    assert got["Kafka"] == (1, 2)
+    assert got["Python"] == (2, 3)  # Acme + Delta Data (outage); the closed Beta Corp posting doesn't count
+    assert got["Kafka"] == (1, 3)  # Acme only: Beta Corp's closed, Echo Labs' board is paused
+
+
+def test_active_means_still_listed_not_recent(semantic_db, tmp_path):
+    rows = _query(semantic_db, tmp_path, "active_jobs_count,total_tracked_jobs", "posting__company_name")
+    got = {r["posting__company_name"]: (int(r["active_jobs_count"]), int(r["total_tracked_jobs"])) for r in rows}
+    assert got == {
+        "Acme": (1, 1),
+        "Mercy Health": (1, 1),
+        "Gamma Bank": (1, 1),
+        "Beta Corp": (1, 2),  # the posting missing from 10 days of successful fetches is closed
+        "Delta Data": (1, 1),  # no fetch succeeded for 10 days: an outage, so it stays active
+        "Echo Labs": (0, 1),  # board paused after repeated 404s
+    }

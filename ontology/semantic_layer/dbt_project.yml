@@ -16,9 +16,10 @@ flags:
   send_anonymous_usage_stats: false  # no telemetry calls to dbt Labs
 
 vars:
-  # A posting is "active" when it was seen within this many days of the newest
-  # posting in the warehouse. Relative to the data, not to today, so metrics
-  # are deterministic for a given warehouse state. Ingestion runs every 6h.
+  # A posting stays active until its board has been fetched successfully for this many
+  # days without listing it (see models/marts/job_postings.sql). Failed fetches, API
+  # outages and pipeline stops never make a posting inactive. Relative to the data,
+  # not to today, so metrics are deterministic for a given warehouse state.
   active_posting_window_days: 3
 
 models:
