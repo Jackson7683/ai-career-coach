@@ -123,3 +123,8 @@ Newest entry at the bottom. Append one entry each time you finish a piece of wor
 - **Decided:** the reranker stays off by default (`RERANKER_PROVIDER` unset).
 - **Next:** options to beat dense alone: weight the dense channel in RRF or use dense only; try a different cross-encoder (`bge-reranker-v2-m3`) or Gemini as a judge on the top 10.
 
+
+### 2026-12-17 — Claude (claude.ai project thread)
+- **Changed:** `docs/handover.md` now holds a Claude → Gemini handover for Phases 1–2 (Jie asked for a summary of what was built vs the blueprint, results vs baselines, and questions for Gemini before app-level work). CLAUDE.md status line updated.
+- **Next:** Jie discusses the open questions with Gemini; decisions go into CLAUDE.md / BLUEPRINT.md before Phase 3.
+- **Open decisions:** the 15 questions in `docs/handover.md` section 5 (default retrieval path, reranker, chunking, taxonomy, track mapping, EXCLUDES paraphrases, Presidio in Airflow, Phase 3 agent scope, ...).

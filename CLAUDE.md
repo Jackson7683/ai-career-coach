@@ -2,7 +2,7 @@
 
 An AI-based application to help people boost their career growth: an AI Job-Matching & Skill-Graph Career Coach.
 
-> **Status:** Early scaffold. The architecture and build plan are in [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md). [`docs/handover.md`](docs/handover.md) is still a placeholder for Gemini's handover.
+> **Status:** Phases 1 and 2 built. The architecture and build plan are in [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md). [`docs/handover.md`](docs/handover.md) holds the Phase 1–2 results and open questions for Gemini (2026-12-17).
 
 ## Who works here
 
