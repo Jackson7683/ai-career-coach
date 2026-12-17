@@ -29,3 +29,6 @@ mcp_servers/job_fetcher/samples/live/
 # Real candidate profiles (P2-3): personal data, kept on the owner's machine only
 ontology/candidates/private/*
 !ontology/candidates/private/.gitkeep
+
+# P2-6 golden JDs: employer text stays local (pointers + samples are committed)
+evals/golden_dataset/.cache/

@@ -1,0 +1,22 @@
+{
+  "_comment": "Which public postings make up the P2-6 golden dataset. scripts/fetch_golden_jds.py --select picks, per entry, the first `count` open postings (lowest job id first) whose title contains one of `title_any` (case-insensitive) and none of `title_none`, and writes jd_pointers.json. Boards come from the P1-7 seed registry; sectors are the registry's. Re-selecting changes the dataset: do it only on purpose.",
+  "target": 30,
+  "entries": [
+    {"provider": "greenhouse", "board": "stripe", "sector": "finance", "count": 2, "title_any": ["backend engineer", "software engineer"]},
+    {"provider": "lever", "board": "palantir", "sector": "technology", "count": 2, "title_any": ["software engineer", "forward deployed"]},
+    {"provider": "ashby", "board": "linear", "sector": "technology", "count": 2, "title_any": ["engineer", "designer"]},
+    {"provider": "greenhouse", "board": "oscar", "sector": "healthcare", "count": 2, "title_any": ["risk adjustment", "medical economics", "fp&a"]},
+    {"provider": "greenhouse", "board": "oscar", "sector": "healthcare", "count": 2, "title_any": ["case manager"], "title_none": ["bilingual"]},
+    {"provider": "greenhouse", "board": "onemedical", "sector": "healthcare", "count": 2, "title_any": ["nurse", "medical assistant", "phlebotom"]},
+    {"provider": "greenhouse", "board": "robinhood", "sector": "finance", "count": 2, "title_any": ["analyst", "data scientist", "engineer"]},
+    {"provider": "greenhouse", "board": "chime", "sector": "finance", "count": 2, "title_any": ["accounting", "accountant", "financial", "fp&a", "compliance"]},
+    {"provider": "greenhouse", "board": "khanacademy", "sector": "education", "count": 1, "title_any": ["content", "teacher", "curriculum", "engineer"]},
+    {"provider": "greenhouse", "board": "coursera", "sector": "education", "count": 1, "title_any": ["instructional", "program manager", "marketing", "content"]},
+    {"provider": "greenhouse", "board": "flexport", "sector": "logistics", "count": 3, "title_any": ["operations", "logistics", "customs", "supply", "warehouse"]},
+    {"provider": "greenhouse", "board": "sweetgreen", "sector": "hospitality", "count": 2, "title_any": ["manager", "chef", "restaurant", "kitchen"]},
+    {"provider": "greenhouse", "board": "thenewyorktimes", "sector": "media", "count": 2, "title_any": ["editor", "reporter", "producer", "journalist"]},
+    {"provider": "greenhouse", "board": "relativity", "sector": "manufacturing", "count": 1, "title_any": ["technician", "manufacturing", "supply chain", "quality"]},
+    {"provider": "greenhouse", "board": "spacex", "sector": "manufacturing", "count": 2, "title_any": ["technician", "manufacturing", "supply chain", "quality"]},
+    {"provider": "greenhouse", "board": "andurilindustries", "sector": "government", "count": 2, "title_any": ["program manager", "technical program", "project manager"]}
+  ]
+}
