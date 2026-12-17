@@ -12,7 +12,9 @@
     "typecheck": "turbo run typecheck",
     "stack:up": "docker compose -f infra/docker-compose.yml --env-file .env up -d --wait",
     "stack:down": "docker compose -f infra/docker-compose.yml --env-file .env down",
-    "graph:schema": "uv run python scripts/apply_neo4j_schema.py"
+    "graph:schema": "uv run python scripts/apply_neo4j_schema.py",
+    "graph:seed": "uv run python scripts/seed_neo4j_taxonomy.py",
+    "graph:candidate": "uv run python scripts/load_candidate.py"
   },
   "devDependencies": {
     "turbo": "^2"
