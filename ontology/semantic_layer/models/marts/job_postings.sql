@@ -21,7 +21,10 @@ select
     f.first_seen_at,
     f.last_seen_at,
     case when f.work_mode = 'remote' then 1 else 0 end as is_remote_int,
+    case when f.work_mode = 'hybrid' then 1 else 0 end as is_hybrid_int,
     case when f.work_mode in ('remote', 'hybrid') then 1 else 0 end as is_remote_or_hybrid_int,
+    case when f.last_seen_at >= {{ dbt.dateadd('day', -1 * var('active_posting_window_days'), 'l.max_seen_at') }}
+         then 1 else 0 end as is_active_int,
     f.last_seen_at >= {{ dbt.dateadd('day', -1 * var('active_posting_window_days'), 'l.max_seen_at') }} as is_active
 from {{ source('warehouse', 'fact_job_postings') }} as f
 cross join latest as l

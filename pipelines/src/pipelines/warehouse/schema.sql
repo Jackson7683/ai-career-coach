@@ -85,9 +85,10 @@ CREATE TABLE IF NOT EXISTS warehouse.bridge_job_skills (
     PRIMARY KEY (posting_key, skill_key)
 );
 
--- Match runs (P2-5 semantic layer; written by the matching agent / ats_scorer,
--- P2-4). One row per scoring of one posting for one candidate. Scores are the
--- deterministic ATS + skill-graph scores, 0..1, checked by the writer.
+-- Match runs (P2-5 semantic layer; written by pipelines.warehouse.match_runs from
+-- the P2-4 ats_scorer reports). One row per scoring of one posting for one
+-- candidate. Scores are the deterministic Skill-Graph and ATS scores, 0..1,
+-- checked by the writer.
 -- `candidate_id` is the opaque Neo4j :Candidate id: no names or resume text here.
 CREATE TABLE IF NOT EXISTS warehouse.fact_match_runs (
     match_run_key          VARCHAR(64)   NOT NULL,  -- sha256(candidate_id, posting_key, run_at)
@@ -95,8 +96,8 @@ CREATE TABLE IF NOT EXISTS warehouse.fact_match_runs (
     career_goal_id         VARCHAR(64),             -- :CareerGoal the run scored against, if any
     posting_key            VARCHAR(64)   NOT NULL,  -- warehouse.fact_job_postings
     job_track              VARCHAR(128),            -- :CareerTrack name the posting maps to; NULL = unmapped
-    match_score            DECIMAL(6,4)  NOT NULL,  -- 0..1 overall deterministic match score
-    ats_score              DECIMAL(6,4),            -- 0..1 keyword coverage + section alignment
+    match_score            DECIMAL(6,4)  NOT NULL,  -- 0..1 Skill-Graph match score (keyword coverage without a graph)
+    ats_score              DECIMAL(6,4),            -- 0..1 ATS score (the 0-100 score / 100)
     required_skill_count   INTEGER       NOT NULL,
     missing_skill_count    INTEGER       NOT NULL,
     scorer_version         VARCHAR(32)   NOT NULL,
@@ -111,8 +112,9 @@ CREATE TABLE IF NOT EXISTS warehouse.fact_match_runs (
 CREATE TABLE IF NOT EXISTS warehouse.bridge_match_run_skills (
     match_run_key          VARCHAR(64)   NOT NULL,
     skill_key              VARCHAR(64)   NOT NULL,  -- warehouse.dim_skills
+    skill_name             VARCHAR(128)  NOT NULL,  -- as scored, so gaps outside dim_skills still have a name
     is_required            BOOLEAN       NOT NULL,
-    coverage               VARCHAR(16)   NOT NULL,  -- covered | transferable | missing
+    coverage               VARCHAR(16)   NOT NULL,  -- covered | transferable | missing | excluded
     run_date               DATE          NOT NULL,
     loaded_at              TIMESTAMP     NOT NULL,
     PRIMARY KEY (match_run_key, skill_key)

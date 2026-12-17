@@ -10,6 +10,6 @@ sources:
       - name: fact_job_postings
       - name: bridge_job_skills
       - name: fact_match_runs
-        description: Written by the matching agent (P2-4); empty until then.
+        description: One row per candidate x posting scoring (pipelines.warehouse.match_runs, from the P2-4 scorer).
       - name: bridge_match_run_skills
-        description: Per-skill coverage of each match run; empty until P2-4.
+        description: Per-skill coverage of each match run (covered | transferable | missing | excluded).

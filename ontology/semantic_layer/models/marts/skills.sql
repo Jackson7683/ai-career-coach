@@ -1,4 +1,4 @@
--- Skill taxonomy (seed taxonomy until the Neo4j skill graph, P2-2).
+-- Warehouse skill vocabulary (pipelines' seed taxonomy, the JD-side vocabulary).
 select
     skill_key,
     skill_name,

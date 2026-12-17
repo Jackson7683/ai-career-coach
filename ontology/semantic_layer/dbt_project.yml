@@ -1,6 +1,7 @@
 # dbt project for the MetricFlow semantic layer (P2-5).
-# Run it through `npm run metrics -- <command>` (scripts/semantic_layer.py), which
-# loads .env, points dbt at profiles.yml here and runs from this folder.
+# Run it through `npm run metrics -- <dbt|mf> <args>` (scripts/semantic_layer.py),
+# which loads .env, points dbt at profiles.yml here and runs from this folder.
+# Semantic models and metrics: models/semantic_models.yml, models/metrics.yaml.
 name: career_coach_semantic
 version: "1.0.0"
 config-version: 2
@@ -10,6 +11,9 @@ model-paths: ["models"]
 macro-paths: ["macros"]
 target-path: "target"
 clean-targets: ["target", "dbt_packages", "logs"]
+
+flags:
+  send_anonymous_usage_stats: false  # no telemetry calls to dbt Labs
 
 vars:
   # A posting is "active" when it was seen within this many days of the newest

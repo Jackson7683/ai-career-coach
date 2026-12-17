@@ -1,0 +1,175 @@
+# MetricFlow semantic models (P2-5, BLUEPRINT section 4 "Semantic Layer").
+# Joins happen only along declared entities (posting, skill, match_run): MetricFlow
+# builds them from these keys, so no query needs a hand-written ("synthetic") join.
+#
+# Beyond the blueprint table: skills_sm (skill names / categories as dimensions)
+# and match_skill_gaps_sm (per-run skill coverage). missing_skill_instance_count
+# lives there, not in job_skill_demand_sm, because "missing" is a property of a
+# candidate's match run, not of the job market.
+version: 2
+
+semantic_models:
+  - name: job_postings_sm
+    description: One row per tracked job posting (warehouse.fact_job_postings + dim_companies).
+    model: ref('job_postings')
+    defaults:
+      agg_time_dimension: posted_date
+    entities:
+      - name: posting
+        type: primary
+        expr: posting_key
+      - name: company
+        type: foreign
+        expr: company_key
+    dimensions:
+      - name: posted_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: industry_sector
+        type: categorical
+      - name: work_mode
+        type: categorical
+      - name: seniority_level
+        type: categorical
+      - name: company_name
+        type: categorical
+      - name: is_active
+        type: categorical
+    measures:
+      - name: total_tracked_jobs
+        description: Postings tracked (first seen in the period).
+        agg: sum
+        expr: "1"
+        create_metric: true
+      - name: remote_jobs_count
+        description: Postings whose work_mode is remote.
+        agg: sum
+        expr: is_remote_int
+        create_metric: true
+      - name: hybrid_jobs_count
+        agg: sum
+        expr: is_hybrid_int
+        create_metric: true
+      - name: active_jobs_count
+        description: Postings seen within active_posting_window_days of the newest posting.
+        agg: sum
+        expr: is_active_int
+        create_metric: true
+
+  - name: skills_sm
+    description: Warehouse skill vocabulary, joined in through the skill entity.
+    model: ref('skills')
+    entities:
+      - name: skill
+        type: primary
+        expr: skill_key
+    dimensions:
+      - name: skill_name
+        type: categorical
+      - name: skill_category
+        type: categorical
+      - name: skill_sector
+        type: categorical
+
+  - name: job_skill_demand_sm
+    description: One row per (posting, skill) the posting asks for (bridge_job_skills).
+    model: ref('job_skill_demand')
+    defaults:
+      agg_time_dimension: demand_date
+    entities:
+      - name: demand
+        type: primary
+        expr: demand_key
+      - name: posting
+        type: foreign
+        expr: posting_key
+      - name: skill
+        type: foreign
+        expr: skill_key
+    dimensions:
+      - name: demand_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: is_required
+        type: categorical
+    measures:
+      - name: active_skill_demand_count
+        description: Active postings asking for the skill.
+        agg: sum
+        expr: is_active_int
+      - name: skill_demand_count
+        description: Postings asking for the skill, active or not.
+        agg: sum
+        expr: "1"
+        create_metric: true
+
+  - name: match_runs_sm
+    description: One row per candidate x posting scoring (fact_match_runs).
+    model: ref('match_runs')
+    defaults:
+      agg_time_dimension: match_date
+    entities:
+      - name: match_run
+        type: primary
+        expr: match_run_key
+      - name: posting
+        type: foreign
+        expr: posting_key
+    dimensions:
+      - name: match_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: job_track
+        type: categorical
+      - name: candidate_id
+        type: categorical
+      - name: scorer_version
+        type: categorical
+    measures:
+      - name: match_score_value
+        description: Skill-Graph match score (0..1) of a run.
+        agg: average
+        expr: match_score
+      - name: ats_score_value
+        description: ATS score (0..1) of a run.
+        agg: average
+        expr: ats_score
+        create_metric: true
+      - name: total_match_runs
+        agg: sum
+        expr: "1"
+        create_metric: true
+
+  - name: match_skill_gaps_sm
+    description: One row per (match run, posting skill) with the candidate's coverage.
+    model: ref('match_skill_gaps')
+    defaults:
+      agg_time_dimension: gap_date
+    entities:
+      - name: match_skill
+        type: primary
+        expr: match_skill_key
+      - name: match_run
+        type: foreign
+        expr: match_run_key
+      - name: skill
+        type: foreign
+        expr: skill_key
+    dimensions:
+      - name: gap_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: coverage
+        type: categorical
+      - name: gap_skill_name
+        type: categorical
+        expr: skill_name
+    measures:
+      - name: missing_skill_instance_count
+        description: Required posting skills the candidate doesn't cover (missing or excluded).
+        agg: sum
+        expr: is_missing_int

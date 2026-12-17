@@ -14,7 +14,8 @@
     "stack:down": "docker compose -f infra/docker-compose.yml --env-file .env down",
     "graph:schema": "uv run python scripts/apply_neo4j_schema.py",
     "graph:seed": "uv run python scripts/seed_neo4j_taxonomy.py",
-    "graph:candidate": "uv run python scripts/load_candidate.py"
+    "graph:candidate": "uv run python scripts/load_candidate.py",
+    "metrics": "uv run --group semantic python scripts/semantic_layer.py"
   },
   "devDependencies": {
     "turbo": "^2"
