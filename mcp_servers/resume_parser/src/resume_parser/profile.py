@@ -15,6 +15,14 @@ from resume_parser.parse import ParsedResume
 MIN_BULLET_CHARS = 12  # the profile format's minimum
 
 
+def _company_label(company: str | None, clients: list[str]) -> str:
+    """Staffing / consulting employers keep their clients in the label: 'Acme Inc. (clients: X; Y)'."""
+    name = company or "(company not recognized: please fill in)"
+    if clients:
+        name += f" ({'client' if len(clients) == 1 else 'clients'}: {'; '.join(clients)})"
+    return name[:200]
+
+
 def to_profile(parsed: ParsedResume, *, candidate_id: str, resume_version_id: str,
                version_tag: str | None = None, created_at: str | None = None) -> dict[str, Any]:
     experiences = []
@@ -29,7 +37,7 @@ def to_profile(parsed: ParsedResume, *, candidate_id: str, resume_version_id: st
             continue
         experiences.append({
             "id": exp.id,
-            "company": exp.company or "(company not recognized: please fill in)",
+            "company": _company_label(exp.company, exp.clients),
             "role": exp.role or "(role not recognized: please fill in)",
             "start_date": exp.start_date.isoformat() if exp.start_date else None,
             "end_date": exp.end_date.isoformat() if exp.end_date and not exp.is_current else None,

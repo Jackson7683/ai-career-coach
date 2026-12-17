@@ -114,7 +114,9 @@ def section_checks(resume: ParsedResume, jd: JobPosting | JobDescription) -> lis
     checks = [
         Check(name="experience_section", passed=Section.EXPERIENCE in resume.sections),
         Check(name="education_section", passed=Section.EDUCATION in resume.sections),
-        Check(name="skills_section", passed=Section.SKILLS in resume.sections),
+        Check(name="skills_section", passed=Section.SKILLS in resume.sections or bool(resume.skills_listed),
+              detail="" if Section.SKILLS in resume.sections else
+              ("labelled skill list in another section" if resume.skills_listed else "")),
         Check(name="standard_headings", passed=not resume.unrecognized_headings,
               detail=", ".join(resume.unrecognized_headings)),
         Check(name="roles_dated", passed=bool(exps) and all(e.start_date for e in exps),

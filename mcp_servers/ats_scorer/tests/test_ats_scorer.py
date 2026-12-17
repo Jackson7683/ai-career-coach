@@ -177,3 +177,11 @@ def test_resume_naming_an_excluded_skill_is_flagged(graph, candidate):
                                "- Wrote Solidity contracts and tuned Postgres indexes for 2M users.\n")
     r = skill_graph_match(graph, candidate, JobDescription("Engineer", "Kafka"), resume=claims)
     assert r.excluded_mentions == ["PostgreSQL", "Solidity"]
+
+
+def test_labelled_skill_list_counts_as_skills_section():
+    text = (SAMPLE.parent / "date_first_resume.txt").read_text(encoding="utf-8")
+    report = score_resume(parse_resume_text(text), JD)
+    check = next(c for c in report.section_checks if c.name == "skills_section")
+    assert check.passed and check.detail == "labelled skill list in another section"
+    assert "standard_headings" in {c.name for c in report.section_checks if c.passed}

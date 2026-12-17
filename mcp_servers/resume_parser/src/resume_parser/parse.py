@@ -47,7 +47,8 @@ _HEADINGS: dict[Section, tuple[str, ...]] = {
     Section.PROJECTS: ("projects", "selected projects", "personal projects", "key projects"),
     Section.OTHER: ("awards", "honors", "publications", "volunteer", "volunteering", "volunteer experience",
                     "interests", "languages", "references", "activities", "leadership", "patents",
-                    "speaking", "affiliations", "memberships", "additional information"),
+                    "speaking", "affiliations", "memberships", "additional information", "additional",
+                    "other", "miscellaneous"),
 }
 _HEADING_LOOKUP = {h: s for s, names in _HEADINGS.items() for h in names}
 
@@ -58,7 +59,7 @@ _MONTHS = {m: i for i, names in enumerate(
      ("nov", "november"), ("dec", "december")], start=1) for m in names}
 _MONTH_ALT = "|".join(sorted(_MONTHS, key=len, reverse=True))
 _POINT = rf"(?:(?:{_MONTH_ALT})\.?\s+\d{{4}}|\d{{1,2}}/\d{{4}}|\d{{4}}-\d{{2}}|\d{{4}})"
-_PRESENT = r"(?:present|current|now|today|ongoing)"
+_PRESENT = r"(?:present|current|now|today|ongoing|(?:till|until|up\s+to|to)\s+(?:date|now|present)|date)\b"
 _RANGE_RE = re.compile(rf"(?P<start>{_POINT})\s*(?:-|–|—|to|until)\s*(?P<end>{_POINT}|{_PRESENT})", re.IGNORECASE)
 _SINGLE_RE = re.compile(rf"(?<![\d/])(?P<point>{_POINT})(?![\d/])", re.IGNORECASE)
 _LOCATION_RE = re.compile(
@@ -86,6 +87,18 @@ _EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 _PHONE_RE = re.compile(r"(?:\+?\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b")
 _LINK_RE = re.compile(r"\b(?:linkedin\.com/in/|github\.com/|https?://)\S+", re.IGNORECASE)
 _COMPANY_SUFFIX_RE = re.compile(r"^(?:inc|llc|ltd|llp|corp|co|plc|gmbh|s\.?a|pte|lp)\.?$", re.IGNORECASE)
+# "Acme Staffing Inc. Boston, MA" or "Acme.Inc New York, NY": a company name glued to a right-aligned location.
+_COMPANY_THEN_LOCATION_RE = re.compile(
+    r"^(?P<company>.*?\b(?:inc|llc|ltd|llp|corp|corporation|co|plc|gmbh|pte|lp)\.?)\s+"
+    r"(?P<location>[A-Z][a-zA-Z.'\- ]+,\s*(?:[A-Z]{2}|[A-Z][a-z]+))$", re.IGNORECASE)
+_CLIENT_RE = re.compile(r"^\s*clients?\s*:\s*(?P<client>.+?)\s*$", re.IGNORECASE)
+_LABEL_RE = re.compile(r"^\s*(?P<label>[A-Za-z][\w &/+.-]{0,30}?)\s*:\s*(?P<value>.*)$")
+_SKILL_LABELS = {"skills", "technical skills", "technologies", "technology", "tech stack", "tools", "tooling",
+                 "languages", "programming languages", "frameworks", "platforms", "databases", "core skills",
+                 "key skills", "competencies", "core competencies", "expertise", "ai", "ml", "ai/ml", "cloud",
+                 "data", "devops", "libraries", "software"}
+_CERT_LINE_RE = re.compile(r"\b(?:certified|certification|certificate|licen[cs]e[d]?)\b", re.IGNORECASE)
+_TERMINAL = (".", "!", "?", ";")
 _SKILL_SPLIT_RE = re.compile(r"\s*(?:,|;|\||•|·|/(?=\s)|\s{2,})\s*")
 
 
@@ -114,6 +127,7 @@ class ParsedExperience(BaseModel):
     end_date: date | None = None
     is_current: bool = False
     tenure_months: int | None = None
+    clients: list[str] = Field(default_factory=list)  # "Client: X (contract)" lines under a staffing employer
     header: str = ""  # the raw header line(s), for review
     bullets: list[ParsedBullet] = Field(default_factory=list)
 
@@ -221,10 +235,25 @@ def _split_parts(text: str) -> list[str]:
     return parts
 
 
+def _client_name(line: str) -> str | None:
+    """'Client: Acme Corp (contract) Austin, TX' -> 'Acme Corp (contract)'."""
+    m = _CLIENT_RE.match(line)
+    if not m:
+        return None
+    name = m["client"]
+    loc = re.search(r"\s+[A-Z][a-zA-Z.'\- ]*,\s*(?:[A-Z]{2}|[A-Z][a-z]+)$", name)
+    if loc and (")" in name[: loc.start()] or len(name[: loc.start()].split()) >= 2):
+        name = name[: loc.start()]
+    return name.strip(" ,") or None
+
+
 def _assign_header(exp: ParsedExperience, lines: list[str], as_of: date | None) -> None:
     exp.header = " / ".join(lines)
     parts: list[str] = []
     for line in lines:
+        if client := _client_name(line):
+            exp.clients.append(client)
+            continue
         m = _RANGE_RE.search(line)
         if m and exp.start_date is None:
             exp.start_date = _parse_point(m["start"])
@@ -239,8 +268,14 @@ def _assign_header(exp: ParsedExperience, lines: list[str], as_of: date | None) 
         line = re.sub(r"\(\s*\)", "", line).strip(" ,|–—-")
         if line:
             parts.extend(_split_parts(line))
-    rest = []
+    split_parts: list[str] = []
     for p in parts:
+        if (m := _COMPANY_THEN_LOCATION_RE.match(p)) and not _ROLE_WORDS.search(m["company"]):
+            split_parts += [m["company"].strip(), m["location"].strip()]
+        else:
+            split_parts.append(p)
+    rest = []
+    for p in split_parts:
         if exp.location is None and _LOCATION_RE.match(p):
             exp.location = p
         else:
@@ -258,12 +293,19 @@ def _assign_header(exp: ParsedExperience, lines: list[str], as_of: date | None) 
         exp.tenure_months = _months_between(exp.start_date, end)
 
 
+def _clear_continuation(line: str, previous_bullet: str) -> bool:
+    """A wrapped bullet's tail: the bullet is unfinished and this line starts lower-case.
+    Holds even when the next line is a dated job header (the tail of a role's last bullet)."""
+    return (line[:1].islower() and not previous_bullet.rstrip().endswith(_TERMINAL)
+            and not _RANGE_RE.search(line) and not heading_of(line)[1])
+
+
 def _looks_like_continuation(line: str, previous_bullet: str) -> bool:
-    if _RANGE_RE.search(line) or heading_of(line)[1]:
+    if _RANGE_RE.search(line) or heading_of(line)[1] or _CLIENT_RE.match(line):
         return False
     if line[:1].islower() or line[:1].isdigit() or line[:1] in "(&%$":
         return True
-    return not previous_bullet.rstrip().endswith((".", "!", "?", ";"))
+    return not previous_bullet.rstrip().endswith(_TERMINAL)
 
 
 # --- main -------------------------------------------------------------------------
@@ -315,7 +357,9 @@ def parse_resume_text(
     for section, body in blocks:
         content = [ln for ln in body if ln.strip()]
         if section is Section.SUMMARY:
-            summary += [ln.strip() for ln in content]
+            prose, skills = _split_summary(content)
+            summary += prose
+            out.skills_listed += skills
         elif section is Section.EXPERIENCE:
             _parse_experience(content, out, as_of)
         elif section is Section.EDUCATION:
@@ -325,9 +369,13 @@ def parse_resume_text(
                 ln = _BULLET_RE.sub("", ln)
                 if ":" in ln and len(ln.split(":", 1)[0]) <= 30:
                     ln = ln.split(":", 1)[1]
-                out.skills_listed += [s.strip(" .") for s in _SKILL_SPLIT_RE.split(ln) if 1 <= len(s.strip(" .")) <= 50]
+                out.skills_listed += _split_skill_list(ln)
         elif section is Section.CERTIFICATIONS:
             out.certifications += [_BULLET_RE.sub("", ln).strip() for ln in content]
+        elif section is Section.OTHER:
+            # "Additional" / "Other" sections often hold the certifications.
+            out.certifications += [_BULLET_RE.sub("", ln).strip() for ln in content
+                                   if _CERT_LINE_RE.search(ln) and len(ln.strip()) <= 120]
     out.summary = " ".join(summary) or None
     out.skills_listed = list(dict.fromkeys(out.skills_listed))
 
@@ -343,6 +391,40 @@ def parse_resume_text(
 
     _score_confidence(out)
     return out
+
+
+def _split_skill_list(text: str) -> list[str]:
+    """'Java (Spring Boot, Vert.x), Python' -> ['Java', 'Spring Boot', 'Vert.x', 'Python']."""
+    text = re.sub(r"\s*[()]\s*", ", ", text)
+    return [s.strip(" .") for s in _SKILL_SPLIT_RE.split(text) if 1 <= len(s.strip(" .")) <= 50]
+
+
+def _split_summary(content: list[str]) -> tuple[list[str], list[str]]:
+    """Summary text vs. labelled skill lists inside it ("Technologies: Java, Python, ...").
+
+    A labelled block runs until the next "Label:" line. It counts as skills when the label is a
+    known skills label or the value reads as a list (3+ comma items of at most 3 words each)."""
+    blocks: list[tuple[str | None, list[str]]] = []
+    for raw in content:
+        line = _BULLET_RE.sub("", raw).strip()
+        m = _LABEL_RE.match(line)
+        if m and len(m["label"].split()) <= 3:
+            blocks.append((m["label"].strip().lower(), [m["value"]]))
+        elif blocks:
+            blocks[-1][1].append(line)
+        else:
+            blocks.append((None, [line]))
+    prose: list[str] = []
+    skills: list[str] = []
+    for label, lines in blocks:
+        text = " ".join(x for x in lines if x)
+        items = _split_skill_list(text)
+        listy = len(items) >= 3 and sum(len(i.split()) <= 3 for i in items) / len(items) >= 0.8
+        if label is not None and (label in _SKILL_LABELS or listy):
+            skills += items
+        else:
+            prose.append(text)
+    return prose, skills
 
 
 def _parse_experience(content: list[str], out: ParsedResume, as_of: date | None) -> None:
@@ -370,9 +452,14 @@ def _parse_experience(content: list[str], out: ParsedResume, as_of: date | None)
                 pending_bullets.append(text)
             else:
                 current.bullets.append(ParsedBullet(id="", text=text))
+        elif current is not None and current.bullets and not header and _CLIENT_RE.match(line):
+            # "Client: X" between bullets: the same employer, a new client engagement.
+            if client := _client_name(line):
+                current.clients.append(client)
         elif current is not None and current.bullets and not header \
-                and not (_RANGE_RE.search(nxt) and not _BULLET_RE.match(nxt)) \
-                and _looks_like_continuation(line, current.bullets[-1].text):
+                and (_clear_continuation(line, current.bullets[-1].text)
+                     or (not (_RANGE_RE.search(nxt) and not _BULLET_RE.match(nxt))
+                         and _looks_like_continuation(line, current.bullets[-1].text))):
             last = current.bullets[-1]
             current.bullets[-1] = ParsedBullet(id="", text=f"{last.text} {line}")
         else:
@@ -397,31 +484,58 @@ def _parse_experience(content: list[str], out: ParsedResume, as_of: date | None)
             out.warnings.append(f"could not tell role and company apart in '{exp.header}'")
 
 
+_SCHOOL_RE = re.compile(r"\b(?:university|college|institute|school|academy|polytechnic|tech)\b", re.IGNORECASE)
+_TRAILING_LOCATION_RE = re.compile(r",\s*(?:[A-Z]{2}|[A-Z][a-z]+)$")
+
+
 def _parse_education(content: list[str], out: ParsedResume) -> None:
-    entry: list[str] = []
+    entry: list[str] = []  # one item per source line (bullets kept only in `raw`)
+    details: list[str] = []
 
     def flush() -> None:
         if not entry:
             return
-        text = " ".join(entry)
+        text = " ".join(entry + details)
         ed = ParsedEducation(raw=text)
-        points = [m["end"] for m in _RANGE_RE.finditer(text)] or [m["point"] for m in _SINGLE_RE.finditer(text)]
+        head = " | ".join(entry)  # line breaks are field breaks
+        points = [m["end"] for m in _RANGE_RE.finditer(head)] or [m["point"] for m in _SINGLE_RE.finditer(head)]
         if points and not re.fullmatch(_PRESENT, points[-1], re.IGNORECASE):
             ed.end_date = _parse_point(points[-1], end=True)
-        cleaned = _SINGLE_RE.sub(" ", _RANGE_RE.sub(" ", text))
-        parts = [p for p in _split_parts(cleaned) if p and not _LOCATION_RE.match(p)]
-        degree = next((p for p in parts if _DEGREE_RE.search(p)), None)
-        ed.degree = degree
-        ed.institution = next((p for p in parts if p is not degree), None)
+        cleaned = _SINGLE_RE.sub(" ", _RANGE_RE.sub(" ", head))
+        parts: list[str] = []
+        for p in _split_parts(cleaned):
+            if _LOCATION_RE.match(p) and _SCHOOL_RE.search(p):
+                p = _TRAILING_LOCATION_RE.sub("", p).strip()  # "Example Tech Springfield, IL"
+            elif _LOCATION_RE.match(p):
+                continue
+            if p:
+                parts.append(p)
+        idx = next((i for i, p in enumerate(parts) if _DEGREE_RE.search(p)), None)
+        if idx is not None:
+            degree = parts[idx]
+            nxt = parts[idx + 1] if idx + 1 < len(parts) else None
+            # "MS, Mechanical Engineering" was split on the comma: put the field back.
+            if len(degree) <= 6 and nxt and not _SCHOOL_RE.search(nxt) and not any(c.isdigit() for c in nxt):
+                degree = f"{degree}, {nxt}"
+                parts.pop(idx + 1)
+            ed.degree = degree
+            parts.pop(idx)
+        ed.institution = next((p for p in parts if _SCHOOL_RE.search(p)), parts[0] if parts else None)
         out.education.append(ed)
         entry.clear()
+        details.clear()
 
     for raw in content:
+        is_bullet = bool(_BULLET_RE.match(raw))
         line = _BULLET_RE.sub("", raw).strip()
-        starts_new = bool(_DEGREE_RE.search(line)) or re.search(r"\b(?:university|college|institute|school)\b",
-                                                                  line, re.IGNORECASE)
-        if entry and starts_new and any(_DEGREE_RE.search(e) for e in entry) and any(
-                re.search(r"\b(?:university|college|institute|school)\b", e, re.IGNORECASE) for e in entry):
+        if is_bullet and entry:
+            details.append(line)  # coursework, publications, honors
+            continue
+        dated = bool(_RANGE_RE.search(line))
+        has_school = any(_SCHOOL_RE.search(e) for e in entry)
+        has_degree = any(_DEGREE_RE.search(e) for e in entry)
+        starts_new = bool(_DEGREE_RE.search(line)) or bool(_SCHOOL_RE.search(line))
+        if entry and (dated and (has_school or has_degree) or (starts_new and has_school and has_degree)):
             flush()
         entry.append(line)
     flush()

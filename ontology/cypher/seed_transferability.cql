@@ -1,7 +1,7 @@
 // ============================================================================
 // P2-2: Multi-Sector Skill Taxonomy, Aliases, Certifications, Drivers & Weights
 // Target: Neo4j 5.x (Idempotent MERGE against P2-1 unique constraints)
-// Footprint: 10 Categories | ~85 Canonical Skills | ~45 Aliases |
+// Footprint: 10 Categories | ~85 Canonical Skills | 52 Aliases |
 //            16 Certifications | 8 CareerDrivers | 5 Tracks | 18 Archetypes |
 //            ~55 Directional TRANSFERS_TO edges
 // ============================================================================
@@ -131,7 +131,7 @@ MATCH (c:SkillCategory {name: row.category})
 MERGE (s)-[:BELONGS_TO]->(c);
 
 // ----------------------------------------------------------------------------
-// 3. Skill Aliases (~45 [:ALIAS_OF] edges)
+// 3. Skill Aliases (52 [:ALIAS_OF] edges)
 // ----------------------------------------------------------------------------
 UNWIND [
   {alias: "Postgres", canonical: "PostgreSQL", sector: "tech"},
@@ -178,7 +178,16 @@ UNWIND [
   {alias: "TPM", canonical: "Program Management", sector: "cross_sector"},
   {alias: "DevRel", canonical: "Developer Advocacy", sector: "cross_sector"},
   {alias: "Tech Docs", canonical: "Technical Writing", sector: "cross_sector"},
-  {alias: "On-Call Escalation", canonical: "Incident Management", sector: "cross_sector"}
+  {alias: "On-Call Escalation", canonical: "Incident Management", sector: "cross_sector"},
+  // Names the ingestion/resume skill vocabulary (pipelines.transform skills_seed.json) uses
+  // for concepts the taxonomy names differently, so parsed resumes don't create duplicates.
+  {alias: "CI/CD", canonical: "CI/CD Automation", sector: "tech"},
+  {alias: "Microservices", canonical: "Microservices Architecture", sector: "tech"},
+  {alias: "Oracle Database", canonical: "Oracle DB", sector: "tech"},
+  {alias: "GAAP", canonical: "GAAP Accounting", sector: "finance"},
+  {alias: "Agile", canonical: "Agile Project Delivery", sector: "cross_sector"},
+  {alias: "Stakeholder Management", canonical: "Stakeholder Alignment", sector: "cross_sector"},
+  {alias: "Registered Nurse", canonical: "Registered Nursing", sector: "healthcare"}
 ] AS a
 MERGE (al:Skill {name: a.alias})
 SET al.canonical_name = a.canonical,

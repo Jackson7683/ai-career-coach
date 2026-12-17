@@ -14,6 +14,13 @@ def sample_text() -> str:
     return (FIXTURES / "sample_resume.txt").read_text(encoding="utf-8")
 
 
+def date_first_text() -> str:
+    """Made-up resume in a date-first layout: dates lead each job line, the location is right-aligned
+    on the same line, roles sit on their own line, staffing employers list "Client:" sub-headers,
+    skills are labelled lines inside the summary and the certification sits under "ADDITIONAL"."""
+    return (FIXTURES / "date_first_resume.txt").read_text(encoding="utf-8")
+
+
 def make_pdf(lines: list[str]) -> bytes:
     """A one-page PDF (Helvetica, one text line per `Tj`), enough for pypdf to extract."""
     def esc(s: str) -> str:

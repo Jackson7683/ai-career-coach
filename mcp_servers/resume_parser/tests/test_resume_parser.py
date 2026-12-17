@@ -20,7 +20,7 @@ from resume_parser import (
 )
 from resume_parser.parse import heading_of
 
-from .conftest import make_docx, make_pdf, sample_text
+from .conftest import date_first_text, make_docx, make_pdf, sample_text
 
 
 def test_sample_text_structure():
@@ -46,6 +46,57 @@ def test_sample_text_structure():
     assert r.skills_listed[:4] == ["Java", "Python", "Go", "SQL"] and "Kubernetes" in r.skills_listed
     assert r.certifications == ["AWS Solutions Architect – Associate (2021)"]
     assert r.warnings == [] and r.confidence == 1.0
+
+
+def test_date_first_layout():
+    r = parse_resume_text(date_first_text(), as_of=date(2026, 12, 1))
+    assert r.sections == [Section.SUMMARY, Section.EXPERIENCE, Section.EDUCATION, Section.OTHER]
+    assert r.unrecognized_headings == []  # "ADDITIONAL" is a known heading
+    assert [(e.role, e.company) for e in r.experiences] == [
+        ("Vice President", "Northwind Capital"),
+        ("Associate", "Northwind Capital"),
+        ("Software Engineer", "Fabrikam Staffing Inc."),
+        ("Software Engineer / Program Analyst", "Tailspin Consulting Inc."),
+    ]
+    vp, assoc, fabrikam, tailspin = r.experiences
+    # "Till date" is a current job
+    assert (vp.start_date, vp.end_date, vp.is_current, vp.tenure_months) == (date(2023, 1, 1), None, True, 48)
+    # the last line of a wrapped bullet stays with its bullet, not the next job's header
+    assert vp.bullets[-1].text.endswith("technical roadmaps for the pricing platform.")
+    assert len(vp.bullets) == 3 and len(assoc.bullets) == 2
+    assert (assoc.start_date, assoc.end_date) == (date(2019, 3, 1), date(2023, 12, 1))
+    # company glued to a right-aligned location
+    assert fabrikam.location == "Boston, MA" and fabrikam.clients == ["Contoso Air (contract)"]
+    # a second "Client:" line under the same employer is not a new job
+    assert tailspin.clients == ["Woodgrove Bank (contract)", "Litware Health (contract)"]
+    assert len(tailspin.bullets) == 3
+    assert [(e.institution, e.degree, e.end_date) for e in r.education] == [
+        ("Example Tech Springfield", "MS, Computer Science", date(2014, 12, 1)),
+        ("Example Institute of Technology Shanghai", "BS, Electrical Engineering", date(2012, 6, 1)),
+    ]
+    # labelled skill lines in the summary are skills, the prose stays summary
+    assert r.skills_listed[:4] == ["Java", "Spring Boot", "Vert.x", "Python"]
+    assert {"AWS", "EKS", "LangChain"} <= set(r.skills_listed)
+    assert r.summary.startswith("9 years' experience") and "Technologies" not in r.summary
+    assert r.certifications == ["AWS Certified Solutions Architect – Associate"]
+    assert r.warnings == [] and r.confidence == 1.0
+
+
+def test_date_first_draft_profile_keeps_clients():
+    r = parse_resume_text(date_first_text(), as_of=date(2026, 12, 1))
+    draft = to_profile(r, candidate_id="cand_df", resume_version_id="rv_df")
+    companies = [e["company"] for e in draft["experiences"]]
+    assert companies[2] == "Fabrikam Staffing Inc. (client: Contoso Air (contract))"
+    assert companies[3].startswith("Tailspin Consulting Inc. (clients: Woodgrove Bank")
+
+
+@pytest.mark.parametrize("line,present", [
+    ("2020 – Till date Acme Corp", True), ("2020 to date Acme Corp", True), ("2020 - Present", True),
+    ("2020 - Up to now", True), ("2020 – 2022 Acme Corp", False),
+])
+def test_present_spellings(line, present):
+    r = parse_resume_text(f"EXPERIENCE\n{line}\n Analyst\n- Delivered quarterly forecasts for 12 units.\n")
+    assert r.experiences[0].is_current is present
 
 
 def test_contact_details_never_leave_the_parser():
