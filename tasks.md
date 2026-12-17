@@ -52,7 +52,7 @@
   - Create MCP servers to parse PDF/DOCX resumes into structured `Experience`/`Bullet` JSON and score ATS keyword coverage + section alignment.
   - **AC**: Outputs deterministic ATS + Skill-Graph match scores.
 
-- [~] **P2-5** | **Define dbt MetricFlow Metrics (`metrics.yaml`)** (`P1`, `3 pts`, Owner: `Claude Code + Gemini`, Deps: `P1-4, P2-1`)
+- [x] **P2-5** | **Define dbt MetricFlow Metrics (`metrics.yaml`)** (`P1`, `3 pts`, Owner: `Claude Code + Gemini`, Deps: `P1-4, P2-1`)
   - Create `ontology/semantic_layer/semantic_models.yml` (`job_postings_sm`, `job_skill_demand_sm`, `match_runs_sm`) and `metrics.yaml` (`avg_match_score_by_track`, `top_missing_skills_30d`, `remote_hybrid_ratio`, `skill_market_unlock_rate`) sliced by `industry_sector` and `work_mode`.
   - **AC**: MetricFlow CLI compiles and queries deterministic metrics without synthetic joins.
 
