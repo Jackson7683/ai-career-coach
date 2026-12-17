@@ -1,6 +1,6 @@
 {
   "_comment": "P2-6 golden JDs: pointers only, the text lives in the git-ignored .cache/jds/ (scripts/fetch_golden_jds.py) or, for 5 of them, in samples/.",
-  "selected_at": "2026-12-17T05:14:18+00:00",
+  "selected_at": "2026-12-17T05:27:42+00:00",
   "jds": [
     {
       "jd_id": "jd01",
@@ -11,7 +11,7 @@
       "company": "Stripe",
       "title": "Backend Engineer, Core Technology",
       "sector": "finance",
-      "fetched_at": "2026-12-17T05:13:25+00:00",
+      "fetched_at": "2026-12-17T05:26:51+00:00",
       "description_sha256": "ed5d84c69487366a222dd89b1070d1092f3fdd4b10981865edafadf8cbce2cca"
     },
     {
@@ -23,7 +23,7 @@
       "company": "Stripe",
       "title": "Software Engineer, Money Movement",
       "sector": "finance",
-      "fetched_at": "2026-12-17T05:13:26+00:00",
+      "fetched_at": "2026-12-17T05:26:52+00:00",
       "description_sha256": "5930f5b89724c16c6566075a79609a7dbfcea1bf8b1a7bb0494aa2718b186036"
     },
     {
@@ -35,7 +35,7 @@
       "company": "palantir",
       "title": "Forward Deployed Enablement Engineer - Customer Success",
       "sector": "technology",
-      "fetched_at": "2026-12-17T05:13:28+00:00",
+      "fetched_at": "2026-12-17T05:26:54+00:00",
       "description_sha256": "1818cbc13f53e88748e702bba03cd84c232a4885166d22678ba7a159c040ee92"
     },
     {
@@ -47,7 +47,7 @@
       "company": "palantir",
       "title": "Privacy and Civil Liberties Software Engineer, Internship",
       "sector": "technology",
-      "fetched_at": "2026-12-17T05:13:28+00:00",
+      "fetched_at": "2026-12-17T05:26:54+00:00",
       "description_sha256": "900db0219ddcaad626e11df2589fdb569d14ad84a3d9c37ff05bf4e6bf643f55"
     },
     {
@@ -59,7 +59,7 @@
       "company": "linear",
       "title": "Senior / Staff Product Engineer",
       "sector": "technology",
-      "fetched_at": "2026-12-17T05:13:29+00:00",
+      "fetched_at": "2026-12-17T05:26:55+00:00",
       "description_sha256": "7a95d716c9a788c3314da7d998d1886e4372e7e91ffba6227d843406a75a8eff"
     },
     {
@@ -71,7 +71,7 @@
       "company": "linear",
       "title": "Product Engineer",
       "sector": "technology",
-      "fetched_at": "2026-12-17T05:13:29+00:00",
+      "fetched_at": "2026-12-17T05:26:55+00:00",
       "description_sha256": "4e5490ed8084b7229af4878320721371887e1e497765c92b653d6cbdd845b31c"
     },
     {
@@ -83,7 +83,7 @@
       "company": "Oscar Health",
       "title": "Associate, Medical Economics",
       "sector": "healthcare",
-      "fetched_at": "2026-12-17T05:13:30+00:00",
+      "fetched_at": "2026-12-17T05:26:56+00:00",
       "description_sha256": "7f0d3e0d51e08fc11550dfa409b7c49d92f233ff2a2739ec1dd3728aebaed5e2"
     },
     {
@@ -95,7 +95,7 @@
       "company": "Oscar Health",
       "title": "Senior Data Scientist, Risk Adjustment",
       "sector": "healthcare",
-      "fetched_at": "2026-12-17T05:13:30+00:00",
+      "fetched_at": "2026-12-17T05:26:56+00:00",
       "description_sha256": "ca6f33792278d98dd5875cc15db84f1fbb85cbf4a8bdc1b2cfeaea895d1599aa"
     },
     {
@@ -107,7 +107,7 @@
       "company": "Oscar Health",
       "title": "Case Manager",
       "sector": "healthcare",
-      "fetched_at": "2026-12-17T05:13:30+00:00",
+      "fetched_at": "2026-12-17T05:26:56+00:00",
       "description_sha256": "432aa4ac3e6ff3761289d108a9ad74fdad2f6b66572c3e3f42189b9e1f89b002"
     },
     {
@@ -119,7 +119,7 @@
       "company": "Oscar Health",
       "title": "CCM Case Manager",
       "sector": "healthcare",
-      "fetched_at": "2026-12-17T05:13:30+00:00",
+      "fetched_at": "2026-12-17T05:26:56+00:00",
       "description_sha256": "5611490e4fd548693d258b78da3375ef11c1e0c6e0abcf644f68c64d41dd2c7e"
     },
     {
@@ -131,7 +131,7 @@
       "company": "One Medical",
       "title": "Medical Assistant (Entry level)",
       "sector": "healthcare",
-      "fetched_at": "2026-12-17T05:13:32+00:00",
+      "fetched_at": "2026-12-17T05:26:58+00:00",
       "description_sha256": "775893e0fb590a13cc2c0f91f8c79d8661f3b30c2bcebb827ed085be95ea71c3"
     },
     {
@@ -143,7 +143,7 @@
       "company": "One Medical",
       "title": "Phlebotomist/Adminstrative Assistant (Entry level)",
       "sector": "healthcare",
-      "fetched_at": "2026-12-17T05:13:32+00:00",
+      "fetched_at": "2026-12-17T05:26:58+00:00",
       "description_sha256": "a7565ffd06a9f21e73120b65e451f382e4243f5509904e05a860bb94166141f3"
     },
     {
@@ -155,7 +155,7 @@
       "company": "Robinhood",
       "title": "Software Developer, Data Engineering",
       "sector": "finance",
-      "fetched_at": "2026-12-17T05:13:33+00:00",
+      "fetched_at": "2026-12-17T05:26:59+00:00",
       "description_sha256": "bc7937396f6b0c947e4b04403351bf627f767fb3206595f63cb676d072b7df46"
     },
     {
@@ -167,7 +167,7 @@
       "company": "Robinhood",
       "title": "Staff Software Engineer, Web3",
       "sector": "finance",
-      "fetched_at": "2026-12-17T05:13:34+00:00",
+      "fetched_at": "2026-12-17T05:27:00+00:00",
       "description_sha256": "edfa9b393e3f6a1aacc21089473b9e971fc588ce1f03b6e97d1976baff38a58e"
     },
     {
@@ -179,7 +179,7 @@
       "company": "Chime Financial, Inc",
       "title": "Software Engineer, Financial Platform",
       "sector": "finance",
-      "fetched_at": "2026-12-17T05:13:35+00:00",
+      "fetched_at": "2026-12-17T05:27:00+00:00",
       "description_sha256": "2fe32a518be39b860b4e7d8c4ba17d3638c1372d617fe21fea7dbd02d42cf4a6"
     },
     {
@@ -191,7 +191,7 @@
       "company": "Chime Financial, Inc",
       "title": "Senior Software Engineer, Jade Awareness - AI Financial Partner",
       "sector": "finance",
-      "fetched_at": "2026-12-17T05:13:35+00:00",
+      "fetched_at": "2026-12-17T05:27:00+00:00",
       "description_sha256": "c699f597f0968babf70b0175aad5791b8c85c0cfdd55a3f80115e33c2f8bbdf5"
     },
     {
@@ -203,11 +203,23 @@
       "company": "Khan Academy",
       "title": "Senior Search & AI Discoverability Engineer (12 month contract, 40 hours/week, $85/hour)",
       "sector": "education",
-      "fetched_at": "2026-12-17T05:13:35+00:00",
+      "fetched_at": "2026-12-17T05:27:01+00:00",
       "description_sha256": "84dc07cc89b312117d28bf71ba08d641a6b35222083fe78796547eeb9ebbc41e"
     },
     {
       "jd_id": "jd18",
+      "provider": "greenhouse",
+      "board": "khanacademy",
+      "job_id": "8412438",
+      "url": "https://job-boards.greenhouse.io/khanacademy/jobs/8412438",
+      "company": "Khan Academy",
+      "title": "Sr. Content Creator, AP Business and Personal Finance (12-Month Fixed Term)",
+      "sector": "education",
+      "fetched_at": "2026-12-17T05:27:01+00:00",
+      "description_sha256": "5594098051fc976d3a2ea94f294347bf132e8e413dcecd7fb3cf09f7b364338c"
+    },
+    {
+      "jd_id": "jd19",
       "provider": "greenhouse",
       "board": "flexport",
       "job_id": "7166036",
@@ -215,11 +227,11 @@
       "company": "Flexport",
       "title": "Business Operations Manager, Office of the CEO",
       "sector": "logistics",
-      "fetched_at": "2026-12-17T05:13:37+00:00",
+      "fetched_at": "2026-12-17T05:27:02+00:00",
       "description_sha256": "16ef639acf5c1600c844f394ef050544cae33153c26672e666b2d7839b7ce13c"
     },
     {
-      "jd_id": "jd19",
+      "jd_id": "jd20",
       "provider": "greenhouse",
       "board": "flexport",
       "job_id": "7273081",
@@ -227,11 +239,11 @@
       "company": "Flexport",
       "title": "Ocean Operations Associate",
       "sector": "logistics",
-      "fetched_at": "2026-12-17T05:13:37+00:00",
+      "fetched_at": "2026-12-17T05:27:02+00:00",
       "description_sha256": "4c238916e5d28fb3ed3889dfd231805509f5b28a702e551460b405c0d2fbc465"
     },
     {
-      "jd_id": "jd20",
+      "jd_id": "jd21",
       "provider": "greenhouse",
       "board": "flexport",
       "job_id": "7311883",
@@ -239,11 +251,11 @@
       "company": "Flexport",
       "title": "Staff Applied AI Engineer, Autonomous Supply Chains",
       "sector": "logistics",
-      "fetched_at": "2026-12-17T05:13:38+00:00",
+      "fetched_at": "2026-12-17T05:27:02+00:00",
       "description_sha256": "963d685c450539a9a4893b54bb9a45fc0b131bc80c75c406dfa8e742f85c8594"
     },
     {
-      "jd_id": "jd21",
+      "jd_id": "jd22",
       "provider": "greenhouse",
       "board": "sweetgreen",
       "job_id": "7926956",
@@ -251,11 +263,11 @@
       "company": "sweetgreen",
       "title": "Assistant Restaurant Manager",
       "sector": "hospitality",
-      "fetched_at": "2026-12-17T05:13:38+00:00",
+      "fetched_at": "2026-12-17T05:27:03+00:00",
       "description_sha256": "0285596c19c33a445466ed98fd7318b917004cb4eccfc547b5b4d697a1b0f0a1"
     },
     {
-      "jd_id": "jd22",
+      "jd_id": "jd23",
       "provider": "greenhouse",
       "board": "sweetgreen",
       "job_id": "7987822",
@@ -263,11 +275,11 @@
       "company": "sweetgreen",
       "title": "Restaurant General Manager",
       "sector": "hospitality",
-      "fetched_at": "2026-12-17T05:13:38+00:00",
+      "fetched_at": "2026-12-17T05:27:03+00:00",
       "description_sha256": "e98fa6f586223f69865a2f69daa619e55f7e1efa7342cd78b7a5b2a9a75bfc51"
     },
     {
-      "jd_id": "jd23",
+      "jd_id": "jd24",
       "provider": "greenhouse",
       "board": "thenewyorktimes",
       "job_id": "4630813005",
@@ -275,11 +287,11 @@
       "company": "The New York Times",
       "title": "Senior Video Journalist, NYT Magazine",
       "sector": "media",
-      "fetched_at": "2026-12-17T05:13:39+00:00",
+      "fetched_at": "2026-12-17T05:27:04+00:00",
       "description_sha256": "4675b848f3656284df5848bfee6f2ceb469126bfbf42da441625d7feece93a48"
     },
     {
-      "jd_id": "jd24",
+      "jd_id": "jd25",
       "provider": "greenhouse",
       "board": "thenewyorktimes",
       "job_id": "4643808005",
@@ -287,11 +299,11 @@
       "company": "The New York Times",
       "title": "Senior Video Journalist, Podcast Video, Popcast",
       "sector": "media",
-      "fetched_at": "2026-12-17T05:13:39+00:00",
+      "fetched_at": "2026-12-17T05:27:04+00:00",
       "description_sha256": "f7be61b50dcf6a84d1ed28754da88fa8e7491dc3516f2f031467de483f6195d4"
     },
     {
-      "jd_id": "jd25",
+      "jd_id": "jd26",
       "provider": "greenhouse",
       "board": "relativity",
       "job_id": "8205991002",
@@ -299,11 +311,11 @@
       "company": "Relativity Space",
       "title": "Integration & Test Engineer II, Stage Two Manufacturing",
       "sector": "manufacturing",
-      "fetched_at": "2026-12-17T05:13:42+00:00",
+      "fetched_at": "2026-12-17T05:27:07+00:00",
       "description_sha256": "f47cea3924b76c0fb8313367e90fa7536b56fbed7de6020fe6c924d6ac0ecd58"
     },
     {
-      "jd_id": "jd26",
+      "jd_id": "jd27",
       "provider": "greenhouse",
       "board": "spacex",
       "job_id": "8484033002",
@@ -311,11 +323,11 @@
       "company": "SpaceX",
       "title": "Starlink Production Technician - TWTA",
       "sector": "manufacturing",
-      "fetched_at": "2026-12-17T05:13:54+00:00",
+      "fetched_at": "2026-12-17T05:27:18+00:00",
       "description_sha256": "b8fc1315f8dd4178714cae82638460413f3d4df5020815b90c7d302629ee7205"
     },
     {
-      "jd_id": "jd27",
+      "jd_id": "jd28",
       "provider": "greenhouse",
       "board": "spacex",
       "job_id": "8490731002",
@@ -323,11 +335,11 @@
       "company": "SpaceX",
       "title": "Sr. Supply Chain Planner (Starship)",
       "sector": "manufacturing",
-      "fetched_at": "2026-12-17T05:13:54+00:00",
+      "fetched_at": "2026-12-17T05:27:18+00:00",
       "description_sha256": "df0b576f69e8067e1c440dde4075f7b15464b0e005caeb363c507fd2aa5646fc"
     },
     {
-      "jd_id": "jd28",
+      "jd_id": "jd29",
       "provider": "greenhouse",
       "board": "andurilindustries",
       "job_id": "4695037007",
@@ -335,11 +347,11 @@
       "company": "Anduril Industries",
       "title": "Staff Technical Program Manager, Hardware Robotics, Air Dominance & Strike",
       "sector": "government",
-      "fetched_at": "2026-12-17T05:14:17+00:00",
+      "fetched_at": "2026-12-17T05:27:40+00:00",
       "description_sha256": "fb1cdf71aa4986ff51860f7959fa49b092f30c02fd7e17d142b274da2e626f7b"
     },
     {
-      "jd_id": "jd29",
+      "jd_id": "jd30",
       "provider": "greenhouse",
       "board": "andurilindustries",
       "job_id": "4695056007",
@@ -347,7 +359,7 @@
       "company": "Anduril Industries",
       "title": "Senior Technical Program Manager, Missiles",
       "sector": "government",
-      "fetched_at": "2026-12-17T05:14:16+00:00",
+      "fetched_at": "2026-12-17T05:27:39+00:00",
       "description_sha256": "10faca32618d6f797ded5aafb1beee0befd9385aba2f5abddae76d322ba8a21d"
     }
   ]

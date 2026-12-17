@@ -1,0 +1,727 @@
+{
+ "_comment": "Fictional candidates for the P2-6 golden dataset: c1-c6 reuse the P1-6 bench pool, g7-g17 are new. No real people.",
+ "candidates": [
+  {
+   "candidate_id": "c1",
+   "resume_version_id": "c1-v1",
+   "company": "Northwind Capital",
+   "title": "Senior Software Engineer",
+   "bullets": [
+    {
+     "bullet_id": "c1-b01",
+     "text": "Migrated a 2 TB Sybase ASE trade-booking database to PostgreSQL 15 with zero downtime, cutting licensing costs by $400K a year."
+    },
+    {
+     "bullet_id": "c1-b02",
+     "text": "Built FIX protocol 4.4 order-routing gateways in Java handling 30,000 messages per second for equities desks."
+    },
+    {
+     "bullet_id": "c1-b03",
+     "text": "Designed Kafka event streams that replaced nightly batch jobs, giving risk teams intraday positions within 2 seconds."
+    },
+    {
+     "bullet_id": "c1-b04",
+     "text": "Reduced p99 latency of the pricing API from 180 ms to 35 ms by adding Redis caching and query tuning."
+    },
+    {
+     "bullet_id": "c1-b05",
+     "text": "Wrote Python services on AWS Lambda and ECS to reconcile trades against clearing-house reports."
+    },
+    {
+     "bullet_id": "c1-b06",
+     "text": "Mentored four junior engineers through code reviews and weekly pairing sessions."
+    },
+    {
+     "bullet_id": "c1-b07",
+     "text": "Introduced contract tests and CI pipelines in GitHub Actions, cutting failed deployments by 60%."
+    },
+    {
+     "bullet_id": "c1-b08",
+     "text": "Modeled market-data schemas and wrote complex SQL window functions for P&L attribution reports."
+    },
+    {
+     "bullet_id": "c1-b09",
+     "text": "Led the on-call rotation for trading systems during market hours and wrote incident runbooks."
+    },
+    {
+     "bullet_id": "c1-b10",
+     "text": "Implemented OAuth2 and mutual TLS between internal microservices to pass a SOC 2 audit."
+    }
+   ],
+   "source": "evals/retrieval_bench (P1-6)"
+  },
+  {
+   "candidate_id": "c2",
+   "resume_version_id": "c2-v1",
+   "company": "Lumen Labs",
+   "title": "Machine Learning Engineer",
+   "bullets": [
+    {
+     "bullet_id": "c2-b01",
+     "text": "Wrote custom CUDA kernels for attention layers, speeding up transformer training by 1.8x on A100 GPUs."
+    },
+    {
+     "bullet_id": "c2-b02",
+     "text": "Trained and fine-tuned PyTorch recommendation models on 2 billion user interactions."
+    },
+    {
+     "bullet_id": "c2-b03",
+     "text": "Deployed models behind a low-latency gRPC serving layer with Triton, holding p95 under 20 ms."
+    },
+    {
+     "bullet_id": "c2-b04",
+     "text": "Designed online A/B experiments and analyzed lift with sequential testing to decide model launches."
+    },
+    {
+     "bullet_id": "c2-b05",
+     "text": "Built a feature store on Spark and Delta Lake shared by six data science teams."
+    },
+    {
+     "bullet_id": "c2-b06",
+     "text": "Set up model monitoring for data drift and automatic retraining triggers in Airflow."
+    },
+    {
+     "bullet_id": "c2-b07",
+     "text": "Cleaned and labeled 500K support tickets to train an intent classifier with 92% accuracy."
+    },
+    {
+     "bullet_id": "c2-b08",
+     "text": "Distilled a large language model into a smaller model for on-device inference, cutting memory 4x."
+    },
+    {
+     "bullet_id": "c2-b09",
+     "text": "Presented research findings to executives and gave internal tech talks on retrieval systems."
+    },
+    {
+     "bullet_id": "c2-b10",
+     "text": "Built streaming ingestion of clickstream events from Kinesis into the training data lake."
+    }
+   ],
+   "source": "evals/retrieval_bench (P1-6)"
+  },
+  {
+   "candidate_id": "c3",
+   "resume_version_id": "c3-v1",
+   "company": "Atlas Hosting",
+   "title": "Site Reliability Engineer",
+   "bullets": [
+    {
+     "bullet_id": "c3-b01",
+     "text": "Wrote eBPF programs to trace kernel-level network latency across 3,000 Linux hosts."
+    },
+    {
+     "bullet_id": "c3-b02",
+     "text": "Ran 40 Kubernetes clusters with Helm and Argo CD, upgrading them with zero customer impact."
+    },
+    {
+     "bullet_id": "c3-b03",
+     "text": "Codified AWS and GCP infrastructure in Terraform modules reused by 25 teams."
+    },
+    {
+     "bullet_id": "c3-b04",
+     "text": "Served as incident commander for SEV-1 outages and ran blameless postmortems."
+    },
+    {
+     "bullet_id": "c3-b05",
+     "text": "Built Prometheus and Grafana dashboards with SLO burn-rate alerts that cut pager noise by 70%."
+    },
+    {
+     "bullet_id": "c3-b06",
+     "text": "Automated capacity planning with Python scripts that forecast compute spend each quarter."
+    },
+    {
+     "bullet_id": "c3-b07",
+     "text": "Hardened container images and patched CVEs within 48 hours across the fleet."
+    },
+    {
+     "bullet_id": "c3-b08",
+     "text": "Cut cloud spend by 28% by rightsizing instances and moving batch jobs to spot capacity."
+    },
+    {
+     "bullet_id": "c3-b09",
+     "text": "Coordinated a data-center exit with networking, security and app teams across three time zones."
+    },
+    {
+     "bullet_id": "c3-b10",
+     "text": "Wrote chaos-engineering experiments that verified failover between availability zones."
+    }
+   ],
+   "source": "evals/retrieval_bench (P1-6)"
+  },
+  {
+   "candidate_id": "c4",
+   "resume_version_id": "c4-v1",
+   "company": "Riverside General Hospital",
+   "title": "Registered Nurse, Medical ICU",
+   "bullets": [
+    {
+     "bullet_id": "c4-b01",
+     "text": "Provided direct care for up to three critically ill patients per shift in a 24-bed medical ICU."
+    },
+    {
+     "bullet_id": "c4-b02",
+     "text": "Managed ventilated patients and titrated vasoactive drips under physician protocols."
+    },
+    {
+     "bullet_id": "c4-b03",
+     "text": "Documented assessments, medication administration and care plans in Epic EHR."
+    },
+    {
+     "bullet_id": "c4-b04",
+     "text": "Precepted and oriented 12 newly graduated nurses to critical care practice."
+    },
+    {
+     "bullet_id": "c4-b05",
+     "text": "Led the unit's central-line infection prevention bundle, reducing CLABSI rates to zero for 14 months."
+    },
+    {
+     "bullet_id": "c4-b06",
+     "text": "Responded to rapid response and code blue events as a member of the hospital resuscitation team."
+    },
+    {
+     "bullet_id": "c4-b07",
+     "text": "Educated patients and families on discharge medications and follow-up care."
+    },
+    {
+     "bullet_id": "c4-b08",
+     "text": "Holds an active RN license, BLS and ACLS certifications and the CCRN credential."
+    },
+    {
+     "bullet_id": "c4-b09",
+     "text": "Served as charge nurse, assigning staff and managing bed flow during night shifts."
+    },
+    {
+     "bullet_id": "c4-b10",
+     "text": "Developed a sepsis screening checklist adopted by three inpatient units."
+    }
+   ],
+   "source": "evals/retrieval_bench (P1-6)"
+  },
+  {
+   "candidate_id": "c5",
+   "resume_version_id": "c5-v1",
+   "company": "Bluestem Retail Group",
+   "title": "Senior Accountant",
+   "bullets": [
+    {
+     "bullet_id": "c5-b01",
+     "text": "Owned the month-end close for three legal entities, closing the books in 5 business days instead of 9."
+    },
+    {
+     "bullet_id": "c5-b02",
+     "text": "Prepared balance sheet reconciliations and journal entries under US GAAP."
+    },
+    {
+     "bullet_id": "c5-b03",
+     "text": "Supported external auditors during the annual audit and resolved all findings before sign-off."
+    },
+    {
+     "bullet_id": "c5-b04",
+     "text": "Documented and tested SOX 404 internal controls over revenue and procurement."
+    },
+    {
+     "bullet_id": "c5-b05",
+     "text": "Implemented NetSuite as the general ledger, migrating five years of historical data."
+    },
+    {
+     "bullet_id": "c5-b06",
+     "text": "Built the annual operating budget and monthly variance reports for department heads."
+    },
+    {
+     "bullet_id": "c5-b07",
+     "text": "Calculated ASC 606 revenue recognition schedules for multi-year SaaS contracts."
+    },
+    {
+     "bullet_id": "c5-b08",
+     "text": "Managed accounts payable for 600 vendors and cut late payments by 80%."
+    },
+    {
+     "bullet_id": "c5-b09",
+     "text": "Built Excel and Power BI models forecasting cash flow 13 weeks ahead."
+    },
+    {
+     "bullet_id": "c5-b10",
+     "text": "Holds an active CPA license."
+    }
+   ],
+   "source": "evals/retrieval_bench (P1-6)"
+  },
+  {
+   "candidate_id": "c6",
+   "resume_version_id": "c6-v1",
+   "company": "Corvid Software",
+   "title": "Technical Program Manager",
+   "bullets": [
+    {
+     "bullet_id": "c6-b01",
+     "text": "Ran a cross-functional program of 5 engineering teams to launch a payments product in 4 countries on schedule."
+    },
+    {
+     "bullet_id": "c6-b02",
+     "text": "Owned the quarterly roadmap and prioritized the backlog with engineering and design leads."
+    },
+    {
+     "bullet_id": "c6-b03",
+     "text": "Interviewed 40 customers and turned the findings into product requirements documents."
+    },
+    {
+     "bullet_id": "c6-b04",
+     "text": "Managed risks, dependencies and status reporting to the VP of Engineering in weekly reviews."
+    },
+    {
+     "bullet_id": "c6-b05",
+     "text": "Introduced Jira workflows and sprint rituals that improved delivery predictability by 30%."
+    },
+    {
+     "bullet_id": "c6-b06",
+     "text": "Negotiated scope and timelines with vendors and legal for a data-processing agreement."
+    },
+    {
+     "bullet_id": "c6-b07",
+     "text": "Holds a PMP certification and a Certified Scrum Master credential."
+    },
+    {
+     "bullet_id": "c6-b08",
+     "text": "Defined product success metrics and built dashboards tracking activation and retention."
+    },
+    {
+     "bullet_id": "c6-b09",
+     "text": "Led a migration program moving 200 internal services to Kubernetes across 12 teams."
+    },
+    {
+     "bullet_id": "c6-b10",
+     "text": "Facilitated quarterly planning and OKR setting for a 60-person engineering org."
+    }
+   ],
+   "source": "evals/retrieval_bench (P1-6)"
+  },
+  {
+   "candidate_id": "g7",
+   "resume_version_id": "g7-v1",
+   "company": "Brightline Apps",
+   "title": "Product Engineer",
+   "bullets": [
+    {
+     "bullet_id": "g7-b01",
+     "text": "Built a real-time collaborative editor in React and TypeScript with a Node.js and GraphQL backend used by 40,000 teams."
+    },
+    {
+     "bullet_id": "g7-b02",
+     "text": "Shipped an offline sync feature end to end, from design doc to rollout, without a dedicated product manager."
+    },
+    {
+     "bullet_id": "g7-b03",
+     "text": "Cut page load time by 45% by code-splitting the React bundle and rendering at the edge."
+    },
+    {
+     "bullet_id": "g7-b04",
+     "text": "Worked asynchronously across five time zones on a fully remote team of eight engineers."
+    },
+    {
+     "bullet_id": "g7-b05",
+     "text": "Built a React Native mobile app that shares 70% of its code with the web client."
+    },
+    {
+     "bullet_id": "g7-b06",
+     "text": "Added an LLM summarization feature using model APIs and prompt templates, checked against an evaluation set of 300 cases."
+    },
+    {
+     "bullet_id": "g7-b07",
+     "text": "Designed PostgreSQL schemas and REST APIs for billing and subscriptions."
+    },
+    {
+     "bullet_id": "g7-b08",
+     "text": "Ran usability tests with customers and reworked onboarding flows, raising activation by 12%."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g8",
+   "resume_version_id": "g8-v1",
+   "company": "Meridian Health Plan",
+   "title": "Data Scientist",
+   "bullets": [
+    {
+     "bullet_id": "g8-b01",
+     "text": "Built risk adjustment models predicting HCC scores for 300,000 members with Python and gradient boosting."
+    },
+    {
+     "bullet_id": "g8-b02",
+     "text": "Wrote BigQuery SQL over medical and pharmacy claims to explain cost trends by market."
+    },
+    {
+     "bullet_id": "g8-b03",
+     "text": "Replaced a spreadsheet-based monthly report with dbt models and Airflow pipelines."
+    },
+    {
+     "bullet_id": "g8-b04",
+     "text": "Designed retrospective studies measuring the financial and clinical outcomes of care management programs."
+    },
+    {
+     "bullet_id": "g8-b05",
+     "text": "Built Spark pipelines processing 2 billion claim lines a month."
+    },
+    {
+     "bullet_id": "g8-b06",
+     "text": "Built Looker and Tableau dashboards for finance leaders reviewing medical cost by region."
+    },
+    {
+     "bullet_id": "g8-b07",
+     "text": "Presented findings at monthly market finance reviews and tracked follow-up actions with market leads."
+    },
+    {
+     "bullet_id": "g8-b08",
+     "text": "Holds an MS in Biostatistics."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g9",
+   "resume_version_id": "g9-v1",
+   "company": "Harborview Family Clinic",
+   "title": "Medical Assistant",
+   "bullets": [
+    {
+     "bullet_id": "g9-b01",
+     "text": "Performed 30 or more venipuncture blood draws a day, including pediatric and difficult-access patients."
+    },
+    {
+     "bullet_id": "g9-b02",
+     "text": "Roomed patients, recorded vital signs and updated charts in athenahealth."
+    },
+    {
+     "bullet_id": "g9-b03",
+     "text": "Greeted patients at the front desk, scheduled visits and verified insurance with a friendly, patient-first manner."
+    },
+    {
+     "bullet_id": "g9-b04",
+     "text": "Processed, labeled and shipped lab specimens following chain-of-custody procedures."
+    },
+    {
+     "bullet_id": "g9-b05",
+     "text": "Calmed anxious patients during blood draws by explaining each step of the procedure."
+    },
+    {
+     "bullet_id": "g9-b06",
+     "text": "Typed 60 words per minute while handling phones, email and the scheduling system at once."
+    },
+    {
+     "bullet_id": "g9-b07",
+     "text": "Completed a phlebotomy certificate program; holds a high school diploma."
+    },
+    {
+     "bullet_id": "g9-b08",
+     "text": "Volunteered for extra shifts and new tasks during the clinic's move to a new EHR system."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g10",
+   "resume_version_id": "g10-v1",
+   "company": "Pinecrest Health Partners",
+   "title": "RN Case Manager",
+   "bullets": [
+    {
+     "bullet_id": "g10-b01",
+     "text": "Managed a caseload of 80 members with diabetes, heart failure and COPD through telephonic care management."
+    },
+    {
+     "bullet_id": "g10-b02",
+     "text": "Coordinated transitions between hospital, skilled nursing, home health and outpatient care."
+    },
+    {
+     "bullet_id": "g10-b03",
+     "text": "Screened members for social determinants of health and connected them with food, housing and transport resources."
+    },
+    {
+     "bullet_id": "g10-b04",
+     "text": "Holds an active multistate compact RN license and the CCM credential."
+    },
+    {
+     "bullet_id": "g10-b05",
+     "text": "Worked 4 years as a med-surg hospital nurse before moving into care management."
+    },
+    {
+     "bullet_id": "g10-b06",
+     "text": "Provided crisis support and advocated for members in disputes with providers and pharmacies."
+    },
+    {
+     "bullet_id": "g10-b07",
+     "text": "Taught members about medications and self-management plans by phone and secure messaging."
+    },
+    {
+     "bullet_id": "g10-b08",
+     "text": "Reduced 30-day readmissions across the caseload by 18%."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g11",
+   "resume_version_id": "g11-v1",
+   "company": "Copper Kettle Kitchens",
+   "title": "Restaurant General Manager",
+   "bullets": [
+    {
+     "bullet_id": "g11-b01",
+     "text": "Ran a 60-seat fast-casual restaurant as general manager for 3 years with 25 team members."
+    },
+    {
+     "bullet_id": "g11-b02",
+     "text": "Supervised shifts of 8 to 10 crew members as an assistant manager for 2 years."
+    },
+    {
+     "bullet_id": "g11-b03",
+     "text": "Hired, trained and coached crew, promoting four team members to shift leads."
+    },
+    {
+     "bullet_id": "g11-b04",
+     "text": "Forecast weekly sales and scheduled labor to hold labor cost at 24% of sales."
+    },
+    {
+     "bullet_id": "g11-b05",
+     "text": "Ran weekly inventory counts and ordering, cutting food waste by 15%."
+    },
+    {
+     "bullet_id": "g11-b06",
+     "text": "Holds a ServSafe Manager certification."
+    },
+    {
+     "bullet_id": "g11-b07",
+     "text": "Redesigned the line setup and prep schedule, cutting lunch ticket times from 7 to 4 minutes."
+    },
+    {
+     "bullet_id": "g11-b08",
+     "text": "Unloaded 50 lb deliveries and worked every station on the line during peak hours."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g12",
+   "resume_version_id": "g12-v1",
+   "company": "Metro Public Media",
+   "title": "Video Journalist",
+   "bullets": [
+    {
+     "bullet_id": "g12-b01",
+     "text": "Reported, shot and edited 120 short documentaries over 9 years at a regional news outlet."
+    },
+    {
+     "bullet_id": "g12-b02",
+     "text": "Edited in Adobe Premiere and After Effects, combining interviews, archival photos, graphics and animation."
+    },
+    {
+     "bullet_id": "g12-b03",
+     "text": "Produced weekly video versions of a culture podcast for YouTube and social platforms."
+    },
+    {
+     "bullet_id": "g12-b04",
+     "text": "Worked with editors and reporters to turn investigative stories into multimedia features."
+    },
+    {
+     "bullet_id": "g12-b05",
+     "text": "Uses Adobe Creative Cloud daily, including Premiere, Audition and Photoshop."
+    },
+    {
+     "bullet_id": "g12-b06",
+     "text": "Won a regional Emmy for a documentary on housing displacement."
+    },
+    {
+     "bullet_id": "g12-b07",
+     "text": "Made news-judgment calls on deadline about what to film and publish during breaking news."
+    },
+    {
+     "bullet_id": "g12-b08",
+     "text": "Recorded and mixed field audio for video and podcast segments."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g13",
+   "resume_version_id": "g13-v1",
+   "company": "Ironclad Aerospace",
+   "title": "Supply Chain Planner",
+   "bullets": [
+    {
+     "bullet_id": "g13-b01",
+     "text": "Ran master production scheduling for three assembly lines building satellite components."
+    },
+    {
+     "bullet_id": "g13-b02",
+     "text": "Maintained multi-level bills of materials in SAP and tracked fulfillment of every subassembly."
+    },
+    {
+     "bullet_id": "g13-b03",
+     "text": "Set reorder points and safety stock from demand history, cutting stockouts by 40%."
+    },
+    {
+     "bullet_id": "g13-b04",
+     "text": "Negotiated contracts and pricing with 30 machining and electronics suppliers."
+    },
+    {
+     "bullet_id": "g13-b05",
+     "text": "Automated purchase signals with Python scripts that read inventory levels nightly."
+    },
+    {
+     "bullet_id": "g13-b06",
+     "text": "Acted as the liaison between engineering and procurement for long-lead parts."
+    },
+    {
+     "bullet_id": "g13-b07",
+     "text": "Managed ocean freight of imported components from East Asia to the US, including customs clearance."
+    },
+    {
+     "bullet_id": "g13-b08",
+     "text": "Controlled material costs, reducing purchase price variance by 6%."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g14",
+   "resume_version_id": "g14-v1",
+   "company": "Vector Launch Systems",
+   "title": "Integration and Test Technician",
+   "bullets": [
+    {
+     "bullet_id": "g14-b01",
+     "text": "Assembled and wired electro-mechanical harnesses and RF assemblies in a cleanroom under ESD procedures."
+    },
+    {
+     "bullet_id": "g14-b02",
+     "text": "Used hand and power tools to build and torque structural assemblies to drawing specifications."
+    },
+    {
+     "bullet_id": "g14-b03",
+     "text": "Read engineering drawings, schematics and work instructions to build and inspect hardware."
+    },
+    {
+     "bullet_id": "g14-b04",
+     "text": "Ran functional and acceptance tests on avionics boxes and recorded results in inspection records."
+    },
+    {
+     "bullet_id": "g14-b05",
+     "text": "Led root cause analysis on hardware non-conformances and wrote corrective actions."
+    },
+    {
+     "bullet_id": "g14-b06",
+     "text": "Reviewed fixtures and tolerance stack-ups with design engineers using CAD and GD&T."
+    },
+    {
+     "bullet_id": "g14-b07",
+     "text": "Holds a BS in Mechanical Engineering with 3 years building and testing launch vehicle stages."
+    },
+    {
+     "bullet_id": "g14-b08",
+     "text": "Worked rotating shifts, including weekends, during launch campaigns."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g15",
+   "resume_version_id": "g15-v1",
+   "company": "Lincoln High School",
+   "title": "Business and Finance Teacher",
+   "bullets": [
+    {
+     "bullet_id": "g15-b01",
+     "text": "Taught AP and honors business and personal finance courses to high school students for 6 years."
+    },
+    {
+     "bullet_id": "g15-b02",
+     "text": "Wrote unit plans, assessments and practice questions aligned with the AP course framework."
+    },
+    {
+     "bullet_id": "g15-b03",
+     "text": "Prepared students for AP exams, with 82% scoring 3 or higher."
+    },
+    {
+     "bullet_id": "g15-b04",
+     "text": "Reviewed and edited curriculum written by other teachers for accuracy and rigor."
+    },
+    {
+     "bullet_id": "g15-b05",
+     "text": "Built course materials in Google Docs and Sheets and published them to the school's learning platform."
+    },
+    {
+     "bullet_id": "g15-b06",
+     "text": "Found where students got stuck on budgeting and credit topics and rewrote those lessons."
+    },
+    {
+     "bullet_id": "g15-b07",
+     "text": "Coached the school's entrepreneurship club through business plan competitions."
+    },
+    {
+     "bullet_id": "g15-b08",
+     "text": "Met curriculum deadlines while co-writing a district course with two colleagues."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g16",
+   "resume_version_id": "g16-v1",
+   "company": "Openfield Learning",
+   "title": "SEO Engineer",
+   "bullets": [
+    {
+     "bullet_id": "g16-b01",
+     "text": "Led technical SEO for a 2-million-page education site, adding structured data and fixing crawl issues in code."
+    },
+    {
+     "bullet_id": "g16-b02",
+     "text": "Shipped SEO changes directly in Go and React instead of handing off tickets."
+    },
+    {
+     "bullet_id": "g16-b03",
+     "text": "Tracked rankings and traffic with Google Search Console, Google Analytics, Semrush and Ahrefs."
+    },
+    {
+     "bullet_id": "g16-b04",
+     "text": "Monitored how AI answer engines retrieve and cite the site's pages and reworked content to be cited."
+    },
+    {
+     "bullet_id": "g16-b05",
+     "text": "Turned analytics data into quarterly insights for content and product teams."
+    },
+    {
+     "bullet_id": "g16-b06",
+     "text": "Worked independently while partnering with engineers and editors across three teams."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g17",
+   "resume_version_id": "g17-v1",
+   "company": "Keystone Partners",
+   "title": "Strategy Consultant",
+   "bullets": [
+    {
+     "bullet_id": "g17-b01",
+     "text": "Spent 5 years in management consulting advising logistics and industrial clients."
+    },
+    {
+     "bullet_id": "g17-b02",
+     "text": "Built financial models from a blank sheet for pricing and network decisions and defended them to client CFOs."
+    },
+    {
+     "bullet_id": "g17-b03",
+     "text": "Visited warehouses and ports to map freight flows before recommending a network redesign."
+    },
+    {
+     "bullet_id": "g17-b04",
+     "text": "Ran the weekly metrics review and quarterly planning cadence for a regional operations unit."
+    },
+    {
+     "bullet_id": "g17-b05",
+     "text": "Wrote short decision memos for executives on ambiguous strategic questions."
+    },
+    {
+     "bullet_id": "g17-b06",
+     "text": "Got four business units to agree on a shared demand forecasting process."
+    },
+    {
+     "bullet_id": "g17-b07",
+     "text": "Built carrier and partner performance scorecards and ran quarterly business reviews with them."
+    }
+   ]
+  }
+ ]
+}

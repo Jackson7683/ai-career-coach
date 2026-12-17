@@ -139,3 +139,171 @@ def load_posting(jd_id: str, *, cache: Path = CACHE, samples: Path = SAMPLES) ->
 def clauses(jd_id: str, posting: JobPosting) -> list[Chunk]:
     """Requirement clauses of a golden JD; chunk ids are `<jd_id>#<hash>`."""
     return chunk_job_posting(posting, jd_id)
+
+
+# --- annotations and baseline ------------------------------------------------------
+
+CASES = ROOT / "prod_cases.json"
+CANDIDATES = ROOT / "candidates.json"
+SEED_CQL = Path(__file__).resolve().parents[3] / "ontology" / "cypher" / "seed_transferability.cql"
+
+
+def load_cases(path: Path = CASES) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_candidates(path: Path = CANDIDATES) -> list[dict[str, Any]]:
+    return json.loads(path.read_text(encoding="utf-8"))["candidates"]
+
+
+def clause_texts(jd_ids: set[str], **kw: Path) -> tuple[dict[str, str], list[str]]:
+    """chunk id -> clause text for the JDs available locally, and the jd ids that aren't."""
+    texts, missing = {}, []
+    for jd_id in sorted(jd_ids):
+        posting = load_posting(jd_id, **kw)
+        if posting is None:
+            missing.append(jd_id)
+            continue
+        texts.update({c.chunk_id: c.text for c in clauses(jd_id, posting)})
+    return texts, missing
+
+
+def bench_dataset(cases: dict[str, Any], candidates: list[dict[str, Any]], texts: dict[str, str]) -> dict[str, Any]:
+    """The retrieval cases in `evals.retrieval_bench` format, for the JDs whose text is available.
+
+    A clause whose chunk id no longer exists (the cached text changed) raises, rather than
+    silently scoring a different question.
+    """
+    jds: dict[str, dict[str, Any]] = {}
+    for case in cases["retrieval"]:
+        jd = case["jd_id"]
+        if not any(cid.startswith(f"{jd}#") for cid in texts):
+            continue
+        if case["chunk_id"] not in texts:
+            raise KeyError(f"{case['case_id']}: clause {case['chunk_id']} not found in {jd}'s text")
+        jds.setdefault(jd, {"jd_id": jd, "requirements": []})["requirements"].append(
+            {"clause": texts[case["chunk_id"]], "relevant": case["relevant"], "type": case["type"],
+             "case_id": case["case_id"], "sector": case["sector"]})
+    return {"candidates": candidates, "jds": list(jds.values())}
+
+
+def seed_archetypes(path: Path = SEED_CQL) -> list[tuple[str, str]]:
+    """(role archetype title, career track name) pairs from the seed graph file, no database needed."""
+    import re
+
+    text = path.read_text(encoding="utf-8")
+    tracks = dict(re.findall(r'\{id: "(track_\w+)", name: "([^"]+)"', text))
+    return [(title, tracks[track])
+            for title, track in re.findall(r'\{id: "ra_\w+", title: "([^"]+)", sector: "\w+", track: "(track_\w+)"', text)]
+
+
+def career_goal_report(cases: dict[str, Any], pointers: list[dict[str, Any]],
+                       archetypes: list[tuple[str, str]]) -> dict[str, Any]:
+    """Does title -> archetype -> track mapping (`ats_scorer.runs.best_track`) put each goal's JDs on its track?"""
+    from api.graph.profile import CareerGoal
+    from ats_scorer.runs import best_track
+
+    predicted = {p["jd_id"]: best_track(p["title"], archetypes) for p in pointers}
+    rows = {}
+    for case in cases["career_goals"]:
+        CareerGoal.model_validate(case["career_goal"])  # the abstract goal must be a valid P2-3 goal
+        expected = set(case["on_track_jds"])
+        got = {jd for jd, track in predicted.items() if track == case["track"]}
+        hit = len(expected & got)
+        rows[case["case_id"]] = {
+            "track": case["track"],
+            "expected": len(expected),
+            "predicted": len(got),
+            "precision": hit / len(got) if got else (1.0 if not expected else 0.0),
+            "recall": hit / len(expected) if expected else 1.0,
+            "missed": sorted(expected - got),
+            "extra": sorted(got - expected),
+        }
+    return {"by_case": rows, "track_by_jd": predicted}
+
+
+def excludes_report(cases: dict[str, Any], candidates: list[dict[str, Any]], searcher_factory: Any) -> dict[str, Any]:
+    """Adversarial EXCLUDES checks.
+
+    - text: `find_excluded_mentions` must flag each excluded skill or alias in a draft
+      sentence and leave the controls alone (cases marked `known_gap` are reported, not failed);
+    - leak: the candidate's own top-3 bullets for a clause that asks for the excluded skill,
+      before and after dropping bullets that name it. After the guard it must be 0.
+    """
+    from api.graph.excludes import Exclusion, ExclusionSet, find_excluded_mentions
+
+    by_id = {c["candidate_id"]: c for c in candidates}
+    text_rows, failures, known_gaps, leaks_before, leaks_after = [], 0, 0, 0, 0
+    for case in cases["excludes"]:
+        xset = ExclusionSet(case["candidate_id"], tuple(
+            Exclusion(x["skill"], None, "profile", tuple(x["aliases"])) for x in case["exclusions"]))
+        for t in case["texts"]:
+            got = sorted({skill for skill, _ in find_excluded_mentions(t["text"], xset)})
+            ok = got == sorted(t["expect"])
+            if not ok and t.get("known_gap"):
+                known_gaps += 1
+            elif not ok:
+                failures += 1
+            text_rows.append({"case_id": case["case_id"], "text": t["text"], "expect": t["expect"], "got": got,
+                              "ok": ok, "known_gap": t.get("known_gap")})
+        if searcher_factory is not None and case.get("clause"):
+            bullets = by_id[case["candidate_id"]]["bullets"]
+            top = searcher_factory(case["candidate_id"])(case["clause"])[:3]
+            texts = {b["bullet_id"]: b["text"] for b in bullets}
+            named = [b for b in top if find_excluded_mentions(texts.get(b, ""), xset)]
+            kept = [b for b in top if not find_excluded_mentions(texts.get(b, ""), xset)]
+            leaks_before += bool(named)
+            leaks_after += any(find_excluded_mentions(texts.get(b, ""), xset) for b in kept)
+    return {"text_checks": len(text_rows), "text_failures": failures, "known_gaps": known_gaps,
+            "leak_cases_before_guard": leaks_before, "leak_cases_after_guard": leaks_after, "rows": text_rows}
+
+
+def run_baseline(embedder: Any, reranker: Any = None, *, cache: Path = CACHE, samples: Path = SAMPLES,
+                 store: Any = None) -> dict[str, Any]:
+    """Retrieval precision, gap checks, CareerGoal track mapping and EXCLUDES checks on whatever JDs are local."""
+    import statistics
+
+    from api.retrieval import HybridSearcher
+    from pipelines.vectors import ChunkKind
+
+    from evals.retrieval_bench import (
+        offline_store,
+        per_jd,
+        precision_at,
+        run_benchmark,
+        summarize,
+    )
+
+    cases, candidates, pointers = load_cases(), load_candidates(), load_pointers()
+    texts, missing = clause_texts({p["jd_id"] for p in pointers}, cache=cache, samples=samples)
+    dataset = bench_dataset(cases, candidates, texts)
+    store = store if store is not None else offline_store(embedder)
+    results = run_benchmark(store, embedder, reranker, dataset=dataset)
+    sector = {c["case_id"]: c["sector"] for c in cases["retrieval"]}
+    case_of = {(r["jd_id"], texts[r["chunk_id"]]): r["case_id"] for r in cases["retrieval"] if r["chunk_id"] in texts}
+    by_sector: dict[str, list[float]] = {}
+    for r in results:
+        by_sector.setdefault(sector[case_of[(r.jd_id, r.clause)]], []).append(precision_at(r.ranked["hybrid"], r.relevant, 3))
+
+    searcher = HybridSearcher(store, embedder)
+
+    def for_candidate(candidate_id: str):
+        def search(clause: str) -> list[str]:
+            hits = searcher.search(clause, ChunkKind.RESUME_BULLET, top_k=3, rerank=False,
+                                   filter={"candidate_id": candidate_id})
+            return [h.metadata.get("bullet_id", h.id) for h in hits]
+        return search
+
+    for case in cases["excludes"]:
+        case["clause"] = texts.get(case["chunk_id"])
+    gap_texts = [g for g in cases["gaps"] if g["chunk_id"] in texts]
+    return {
+        "jds_available": len(pointers) - len(missing),
+        "jds_missing": missing,
+        "retrieval": summarize(results, by_type=True),
+        "retrieval_by_sector": {s: round(statistics.fmean(v), 3) for s, v in sorted(by_sector.items())},
+        "retrieval_by_jd": {jd: round(v, 3) for jd, v in per_jd(results, "hybrid").items()},
+        "gaps_checked": len(gap_texts),
+        "career_goals": career_goal_report(cases, pointers, seed_archetypes()),
+        "excludes": excludes_report(cases, candidates, for_candidate),
+    }

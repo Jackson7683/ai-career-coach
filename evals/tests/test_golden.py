@@ -49,3 +49,37 @@ def test_cache_wins_over_sample_and_clause_ids(tmp_path):
     assert ids == [c.chunk_id for c in clauses("jd01", _p("1", "Other title"))]  # ids depend on text only
     ptr = pointer("jd01", posting, "finance")
     assert ptr["job_id"] == "1" and len(ptr["description_sha256"]) == 64
+
+
+def test_annotations_are_consistent():
+    from evals.golden import load_candidates, load_cases, load_pointers
+
+    cases, pointers = load_cases(), load_pointers()
+    jd_ids = {p["jd_id"] for p in pointers}
+    bullets = {b["bullet_id"] for c in load_candidates() for b in c["bullets"]}
+    assert len(pointers) == 30 and len({p["sector"] for p in pointers}) >= 8
+    assert {r["jd_id"] for r in cases["retrieval"]} == jd_ids  # every JD has annotated clauses
+    assert len(cases["retrieval"]) >= 100
+    for r in cases["retrieval"]:
+        assert r["chunk_id"].startswith(r["jd_id"] + "#") and r["relevant"] and set(r["relevant"]) <= bullets
+        assert r["type"] in ("lexical", "semantic", "mixed")
+    candidate_ids = {c["candidate_id"] for c in load_candidates()}
+    assert {x["candidate_id"] for x in cases["excludes"]} <= candidate_ids
+    assert {g["candidate_id"] for g in cases["career_goals"]} <= candidate_ids
+
+
+def test_samples_only_baseline(tmp_path):
+    """With no cache (a fresh clone), the 5 committed samples still run end to end."""
+    from evals.golden import SAMPLES, load_cases, run_baseline
+    from pipelines.vectors import HashingEmbedder
+
+    sample_ids = {p.stem for p in SAMPLES.glob("jd*.json")}
+    assert len(sample_ids) == 5
+    report = run_baseline(HashingEmbedder(), cache=tmp_path / "empty")
+    assert report["jds_available"] == 5
+    expected = sum(r["jd_id"] in sample_ids for r in load_cases()["retrieval"])
+    assert report["retrieval"]["hybrid"]["queries"] == expected
+    ex = report["excludes"]
+    assert ex["text_failures"] == 0 and ex["leak_cases_after_guard"] == 0
+    goals = report["career_goals"]["by_case"]
+    assert goals["cg3"]["recall"] == 1.0  # TPM titles map to the program track
