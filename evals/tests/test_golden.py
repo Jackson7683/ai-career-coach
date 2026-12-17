@@ -22,8 +22,8 @@ def _p(job_id: str, title: str, desc: str = DESC) -> JobPosting:
 
 
 def test_selection_file_targets_30():
-    target, entries = load_selection()
-    assert target == 30 and sum(e.count for e in entries) == 30
+    target, entries, reserve = load_selection()
+    assert target == 30 and sum(e.count for e in entries) == 30 and reserve
     assert len({e.sector for e in entries}) >= 8  # tech and general-public sectors
 
 

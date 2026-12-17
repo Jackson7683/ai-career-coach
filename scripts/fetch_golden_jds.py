@@ -42,11 +42,13 @@ PAUSE_S = 0.5  # be gentle with the public APIs
 
 
 def select() -> int:
-    target, entries = load_selection()
+    target, entries, reserve = load_selection()
     boards: dict[tuple[str, str], list] = {}
     taken: set[tuple[str, str]] = set()
     pointers = []
-    for entry in entries:
+    for entry in [*entries, *reserve]:
+        if entry in reserve and len(pointers) >= target:
+            break
         key = (entry.provider, entry.board)
         if key not in boards:
             print(f"fetching {entry.provider}/{entry.board} ...", flush=True)
@@ -59,7 +61,7 @@ def select() -> int:
         picked = pick(entry, boards[key], taken)
         if len(picked) < entry.count:
             print(f"  {entry.board} {list(entry.title_any)}: only {len(picked)} of {entry.count}", file=sys.stderr)
-        for posting in picked:
+        for posting in picked[: max(0, target - len(pointers))] if entry in reserve else picked:
             jd_id = f"jd{len(pointers) + 1:02d}"
             save_posting(posting, cache_path(jd_id))
             pointers.append(pointer(jd_id, posting, entry.sector))

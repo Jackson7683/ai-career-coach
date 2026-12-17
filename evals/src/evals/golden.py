@@ -48,13 +48,17 @@ class SelectionEntry:
         return any(k in t for k in self.title_any) and not any(k in t for k in self.title_none)
 
 
-def load_selection(path: Path = SELECTION) -> tuple[int, list[SelectionEntry]]:
+def _entries(rows: list[dict[str, Any]]) -> list[SelectionEntry]:
+    return [SelectionEntry(e["provider"], e["board"], e["sector"], int(e["count"]),
+                           tuple(k.casefold() for k in e["title_any"]),
+                           tuple(k.casefold() for k in e.get("title_none", ())))
+            for e in rows]
+
+
+def load_selection(path: Path = SELECTION) -> tuple[int, list[SelectionEntry], list[SelectionEntry]]:
+    """(target, entries, reserve entries that fill any shortfall in order)."""
     data = json.loads(path.read_text(encoding="utf-8"))
-    entries = [SelectionEntry(e["provider"], e["board"], e["sector"], int(e["count"]),
-                              tuple(k.casefold() for k in e["title_any"]),
-                              tuple(k.casefold() for k in e.get("title_none", ())))
-               for e in data["entries"]]
-    return int(data["target"]), entries
+    return int(data["target"]), _entries(data["entries"]), _entries(data.get("reserve", []))
 
 
 def _job_id_order(posting: JobPosting) -> tuple[int, str]:
