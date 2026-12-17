@@ -1,0 +1,1835 @@
+{
+ "_comment": "P2-6 golden dataset annotations. JDs are named by jd_id (jd_pointers.json) and clauses by chunk id (chunk_job_posting with doc_id = jd_id), so no employer text is stored here. Labels are our own paraphrases. Bullets come from the fictional candidates in candidates.json.",
+ "retrieval": [
+  {
+   "case_id": "r001",
+   "jd_id": "jd01",
+   "sector": "finance",
+   "chunk_id": "jd01#dead9948ab5b26a26be4c53b",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Writes production code in Go, Java or C++",
+   "type": "mixed",
+   "relevant": [
+    "c1-b02"
+   ]
+  },
+  {
+   "case_id": "r002",
+   "jd_id": "jd01",
+   "sector": "finance",
+   "chunk_id": "jd01#acf7aec3b98d54711777a595",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Built large-scale distributed systems",
+   "type": "semantic",
+   "relevant": [
+    "c1-b03",
+    "c3-b02"
+   ]
+  },
+  {
+   "case_id": "r003",
+   "jd_id": "jd01",
+   "sector": "finance",
+   "chunk_id": "jd01#fa731ab7c7ec0245cea007ed",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Collaborates across workstreams",
+   "type": "semantic",
+   "relevant": [
+    "c3-b09",
+    "c6-b01"
+   ]
+  },
+  {
+   "case_id": "r004",
+   "jd_id": "jd02",
+   "sector": "finance",
+   "chunk_id": "jd02#4404d84f39f4cd2d1c972777",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Strong coding skills in any language",
+   "type": "semantic",
+   "relevant": [
+    "c1-b02",
+    "c1-b05"
+   ]
+  },
+  {
+   "case_id": "r005",
+   "jd_id": "jd02",
+   "sector": "finance",
+   "chunk_id": "jd02#8e69729617b00a0b4f8384f5",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Collaborates across workstreams",
+   "type": "semantic",
+   "relevant": [
+    "c3-b09",
+    "c6-b01"
+   ]
+  },
+  {
+   "case_id": "r006",
+   "jd_id": "jd02",
+   "sector": "finance",
+   "chunk_id": "jd02#11f0d219329d5d13ad7401a6",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Works with high autonomy",
+   "type": "semantic",
+   "relevant": [
+    "g7-b02"
+   ]
+  },
+  {
+   "case_id": "r007",
+   "jd_id": "jd03",
+   "sector": "technology",
+   "chunk_id": "jd03#a4f9acde4d5f1064b9c3c53d",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Triages incoming support requests",
+   "type": "semantic",
+   "relevant": [
+    "c3-b04",
+    "c1-b09"
+   ]
+  },
+  {
+   "case_id": "r008",
+   "jd_id": "jd03",
+   "sector": "technology",
+   "chunk_id": "jd03#8ee5bc54326bf49ba3710f32",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "24/7 on-call for critical incidents",
+   "type": "mixed",
+   "relevant": [
+    "c1-b09",
+    "c3-b04"
+   ]
+  },
+  {
+   "case_id": "r009",
+   "jd_id": "jd03",
+   "sector": "technology",
+   "chunk_id": "jd03#bf511c0478f54f3baff5275e",
+   "clause_index": 17,
+   "is_required": true,
+   "label": "Programming or data engineering frameworks",
+   "type": "mixed",
+   "relevant": [
+    "c2-b05",
+    "c1-b05"
+   ]
+  },
+  {
+   "case_id": "r010",
+   "jd_id": "jd03",
+   "sector": "technology",
+   "chunk_id": "jd03#99d96b1f78191b85608ecae3",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Strong written and verbal communication",
+   "type": "semantic",
+   "relevant": [
+    "c2-b09"
+   ]
+  },
+  {
+   "case_id": "r011",
+   "jd_id": "jd04",
+   "sector": "technology",
+   "chunk_id": "jd04#29397a863731211a7f2c98d2",
+   "clause_index": 17,
+   "is_required": true,
+   "label": "Programs in Python, Java, C++ or TypeScript",
+   "type": "lexical",
+   "relevant": [
+    "c1-b02",
+    "c1-b05",
+    "g7-b01"
+   ]
+  },
+  {
+   "case_id": "r012",
+   "jd_id": "jd04",
+   "sector": "technology",
+   "chunk_id": "jd04#88b96c24e9f8e5827e84423c",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Solves problems with data structures and storage",
+   "type": "semantic",
+   "relevant": [
+    "c1-b08",
+    "c2-b05"
+   ]
+  },
+  {
+   "case_id": "r013",
+   "jd_id": "jd04",
+   "sector": "technology",
+   "chunk_id": "jd04#8e7f682272fc9fc0aae73c4f",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "Works with technical and non-technical people",
+   "type": "semantic",
+   "relevant": [
+    "c6-b03"
+   ]
+  },
+  {
+   "case_id": "r014",
+   "jd_id": "jd05",
+   "sector": "technology",
+   "chunk_id": "jd05#a38fb94b1ae058a0da0b8f95",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "React and TypeScript, full stack",
+   "type": "lexical",
+   "relevant": [
+    "g7-b01",
+    "g7-b05"
+   ]
+  },
+  {
+   "case_id": "r015",
+   "jd_id": "jd05",
+   "sector": "technology",
+   "chunk_id": "jd05#d186543d76c4eea97064e565",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Drives complex features end to end",
+   "type": "semantic",
+   "relevant": [
+    "g7-b02"
+   ]
+  },
+  {
+   "case_id": "r016",
+   "jd_id": "jd05",
+   "sector": "technology",
+   "chunk_id": "jd05#9eb6284568d0d1f0c9b3ae51",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Cares about UX, speed and polish",
+   "type": "semantic",
+   "relevant": [
+    "g7-b03",
+    "g7-b08"
+   ]
+  },
+  {
+   "case_id": "r017",
+   "jd_id": "jd05",
+   "sector": "technology",
+   "chunk_id": "jd05#ca0ed12e2c6758301922c971",
+   "clause_index": 12,
+   "is_required": true,
+   "label": "Thrives remote and async",
+   "type": "mixed",
+   "relevant": [
+    "g7-b04"
+   ]
+  },
+  {
+   "case_id": "r018",
+   "jd_id": "jd06",
+   "sector": "technology",
+   "chunk_id": "jd06#6a8552903dc28f0a4ae94b16",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "React and TypeScript, full stack",
+   "type": "lexical",
+   "relevant": [
+    "g7-b01",
+    "g7-b05"
+   ]
+  },
+  {
+   "case_id": "r019",
+   "jd_id": "jd06",
+   "sector": "technology",
+   "chunk_id": "jd06#e29f57cdd3aee59ea9cc3a76",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Drives complex features end to end",
+   "type": "semantic",
+   "relevant": [
+    "g7-b02"
+   ]
+  },
+  {
+   "case_id": "r020",
+   "jd_id": "jd06",
+   "sector": "technology",
+   "chunk_id": "jd06#f240023811c060b8dc73e472",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Cares about UX, speed and polish",
+   "type": "semantic",
+   "relevant": [
+    "g7-b03",
+    "g7-b08"
+   ]
+  },
+  {
+   "case_id": "r021",
+   "jd_id": "jd06",
+   "sector": "technology",
+   "chunk_id": "jd06#6bd6f1b1fd7a573c50ddcc64",
+   "clause_index": 12,
+   "is_required": true,
+   "label": "Thrives remote and async",
+   "type": "mixed",
+   "relevant": [
+    "g7-b04"
+   ]
+  },
+  {
+   "case_id": "r022",
+   "jd_id": "jd07",
+   "sector": "healthcare",
+   "chunk_id": "jd07#cc4a7a449b085ce4f80260d6",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Analyzes medical and pharmacy claims data",
+   "type": "mixed",
+   "relevant": [
+    "g8-b02"
+   ]
+  },
+  {
+   "case_id": "r023",
+   "jd_id": "jd07",
+   "sector": "healthcare",
+   "chunk_id": "jd07#84299ead5e3be6f83a17a30d",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Retrospective outcome studies",
+   "type": "lexical",
+   "relevant": [
+    "g8-b04"
+   ]
+  },
+  {
+   "case_id": "r024",
+   "jd_id": "jd07",
+   "sector": "healthcare",
+   "chunk_id": "jd07#b11adb51a1e8c0fc430a824f",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Presents at market finance reviews",
+   "type": "lexical",
+   "relevant": [
+    "g8-b07"
+   ]
+  },
+  {
+   "case_id": "r025",
+   "jd_id": "jd07",
+   "sector": "healthcare",
+   "chunk_id": "jd07#9f99f53c6a8329fc4a4ca9c4",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "STEM degree such as biostatistics",
+   "type": "mixed",
+   "relevant": [
+    "g8-b08"
+   ]
+  },
+  {
+   "case_id": "r026",
+   "jd_id": "jd08",
+   "sector": "healthcare",
+   "chunk_id": "jd08#7ab1b21b4ed7e1277e71e91b",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "SQL and Python for data analysis",
+   "type": "lexical",
+   "relevant": [
+    "g8-b02",
+    "g8-b01"
+   ]
+  },
+  {
+   "case_id": "r027",
+   "jd_id": "jd08",
+   "sector": "healthcare",
+   "chunk_id": "jd08#9039d37a946b6bcda5a7028a",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Statistical models and advanced analytics",
+   "type": "semantic",
+   "relevant": [
+    "g8-b01"
+   ]
+  },
+  {
+   "case_id": "r028",
+   "jd_id": "jd08",
+   "sector": "healthcare",
+   "chunk_id": "jd08#d16c5d2efdec3d9cf3a0de59",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Production data pipelines",
+   "type": "mixed",
+   "relevant": [
+    "g8-b03",
+    "g8-b05",
+    "c2-b05"
+   ]
+  },
+  {
+   "case_id": "r029",
+   "jd_id": "jd08",
+   "sector": "healthcare",
+   "chunk_id": "jd08#32e8637d493c947fbd83e7c9",
+   "clause_index": 15,
+   "is_required": false,
+   "label": "Automates spreadsheet-based processes",
+   "type": "lexical",
+   "relevant": [
+    "g8-b03"
+   ]
+  },
+  {
+   "case_id": "r030",
+   "jd_id": "jd09",
+   "sector": "healthcare",
+   "chunk_id": "jd09#9e1b623aa600f81cfa407b2f",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Coordinates care across settings",
+   "type": "mixed",
+   "relevant": [
+    "g10-b02"
+   ]
+  },
+  {
+   "case_id": "r031",
+   "jd_id": "jd09",
+   "sector": "healthcare",
+   "chunk_id": "jd09#13644eb8ea63642864d96609",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Addresses social determinants of health",
+   "type": "lexical",
+   "relevant": [
+    "g10-b03"
+   ]
+  },
+  {
+   "case_id": "r032",
+   "jd_id": "jd09",
+   "sector": "healthcare",
+   "chunk_id": "jd09#3b6283e1c335fe0bd0bba0f4",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Works with chronic condition patients",
+   "type": "semantic",
+   "relevant": [
+    "g10-b01"
+   ]
+  },
+  {
+   "case_id": "r033",
+   "jd_id": "jd09",
+   "sector": "healthcare",
+   "chunk_id": "jd09#e4c554ff34f5b505822eef8e",
+   "clause_index": 12,
+   "is_required": true,
+   "label": "Active RN license, compact OK",
+   "type": "lexical",
+   "relevant": [
+    "g10-b04",
+    "c4-b08"
+   ]
+  },
+  {
+   "case_id": "r034",
+   "jd_id": "jd10",
+   "sector": "healthcare",
+   "chunk_id": "jd10#f1c3d12ae1732df4eb31d7ca",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Hospital or care management clinical experience",
+   "type": "mixed",
+   "relevant": [
+    "g10-b05",
+    "c4-b01"
+   ]
+  },
+  {
+   "case_id": "r035",
+   "jd_id": "jd10",
+   "sector": "healthcare",
+   "chunk_id": "jd10#eaef44bee730dc265c73031d",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Works with chronic condition patients",
+   "type": "semantic",
+   "relevant": [
+    "g10-b01"
+   ]
+  },
+  {
+   "case_id": "r036",
+   "jd_id": "jd10",
+   "sector": "healthcare",
+   "chunk_id": "jd10#cdd2876f9c0f99115ef0c27c",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Care coordination and navigation",
+   "type": "mixed",
+   "relevant": [
+    "g10-b02"
+   ]
+  },
+  {
+   "case_id": "r037",
+   "jd_id": "jd10",
+   "sector": "healthcare",
+   "chunk_id": "jd10#6dd32b6860f8f03f2bf17346",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Active RN license, compact OK",
+   "type": "lexical",
+   "relevant": [
+    "g10-b04",
+    "c4-b08"
+   ]
+  },
+  {
+   "case_id": "r038",
+   "jd_id": "jd11",
+   "sector": "healthcare",
+   "chunk_id": "jd11#869e7f66c2db91c1d36d9728",
+   "clause_index": 17,
+   "is_required": true,
+   "label": "Venipuncture technique",
+   "type": "lexical",
+   "relevant": [
+    "g9-b01"
+   ]
+  },
+  {
+   "case_id": "r039",
+   "jd_id": "jd11",
+   "sector": "healthcare",
+   "chunk_id": "jd11#794705ed923b6c2f5e3a5438",
+   "clause_index": 18,
+   "is_required": true,
+   "label": "Customer service",
+   "type": "semantic",
+   "relevant": [
+    "g9-b03"
+   ]
+  },
+  {
+   "case_id": "r040",
+   "jd_id": "jd11",
+   "sector": "healthcare",
+   "chunk_id": "jd11#caeacefe76104c2094ec7d50",
+   "clause_index": 21,
+   "is_required": true,
+   "label": "Computer and typing proficiency",
+   "type": "mixed",
+   "relevant": [
+    "g9-b06"
+   ]
+  },
+  {
+   "case_id": "r041",
+   "jd_id": "jd11",
+   "sector": "healthcare",
+   "chunk_id": "jd11#a1f0958effe69a8f24e8f730",
+   "clause_index": 23,
+   "is_required": true,
+   "label": "Instills trust during collection",
+   "type": "semantic",
+   "relevant": [
+    "g9-b05"
+   ]
+  },
+  {
+   "case_id": "r042",
+   "jd_id": "jd12",
+   "sector": "healthcare",
+   "chunk_id": "jd12#cd239da892f404005580c46a",
+   "clause_index": 17,
+   "is_required": true,
+   "label": "Venipuncture technique",
+   "type": "lexical",
+   "relevant": [
+    "g9-b01"
+   ]
+  },
+  {
+   "case_id": "r043",
+   "jd_id": "jd12",
+   "sector": "healthcare",
+   "chunk_id": "jd12#b553bfcbd098edf917bae5f9",
+   "clause_index": 20,
+   "is_required": true,
+   "label": "High school diploma",
+   "type": "lexical",
+   "relevant": [
+    "g9-b07"
+   ]
+  },
+  {
+   "case_id": "r044",
+   "jd_id": "jd12",
+   "sector": "healthcare",
+   "chunk_id": "jd12#8f2013a26bb1ea9d3f3962ed",
+   "clause_index": 23,
+   "is_required": true,
+   "label": "Instills trust during collection",
+   "type": "semantic",
+   "relevant": [
+    "g9-b05"
+   ]
+  },
+  {
+   "case_id": "r045",
+   "jd_id": "jd12",
+   "sector": "healthcare",
+   "chunk_id": "jd12#a994546ab8b458adf612137a",
+   "clause_index": 24,
+   "is_required": true,
+   "label": "Steps up through change",
+   "type": "semantic",
+   "relevant": [
+    "g9-b08"
+   ]
+  },
+  {
+   "case_id": "r046",
+   "jd_id": "jd13",
+   "sector": "finance",
+   "chunk_id": "jd13#0876b8ab9139389871ca216d",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Data pipelines with Spark or Hadoop",
+   "type": "lexical",
+   "relevant": [
+    "c2-b05",
+    "g8-b05"
+   ]
+  },
+  {
+   "case_id": "r047",
+   "jd_id": "jd13",
+   "sector": "finance",
+   "chunk_id": "jd13#89d98888583f2d4c331dfe54",
+   "clause_index": 12,
+   "is_required": true,
+   "label": "Python expertise",
+   "type": "lexical",
+   "relevant": [
+    "c1-b05",
+    "g8-b01"
+   ]
+  },
+  {
+   "case_id": "r048",
+   "jd_id": "jd13",
+   "sector": "finance",
+   "chunk_id": "jd13#a20f0f16ec265d12c24e7203",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "Strong SQL",
+   "type": "mixed",
+   "relevant": [
+    "g8-b02",
+    "c1-b08"
+   ]
+  },
+  {
+   "case_id": "r049",
+   "jd_id": "jd13",
+   "sector": "finance",
+   "chunk_id": "jd13#f417281018b5efe57cdd8466",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Looker or Tableau visualization",
+   "type": "lexical",
+   "relevant": [
+    "g8-b06"
+   ]
+  },
+  {
+   "case_id": "r050",
+   "jd_id": "jd14",
+   "sector": "finance",
+   "chunk_id": "jd14#e64fa1cd1b84d5b72327cd36",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Operates large-scale distributed systems",
+   "type": "semantic",
+   "relevant": [
+    "c1-b03",
+    "c3-b02"
+   ]
+  },
+  {
+   "case_id": "r051",
+   "jd_id": "jd14",
+   "sector": "finance",
+   "chunk_id": "jd14#da0870ae82607aa05e03c0db",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Backend in Go, Python or Java",
+   "type": "lexical",
+   "relevant": [
+    "c1-b02",
+    "c1-b05"
+   ]
+  },
+  {
+   "case_id": "r052",
+   "jd_id": "jd14",
+   "sector": "finance",
+   "chunk_id": "jd14#fbf0a04e18b665b0c55841ce",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Leads initiatives across teams",
+   "type": "semantic",
+   "relevant": [
+    "c6-b09",
+    "c3-b09"
+   ]
+  },
+  {
+   "case_id": "r053",
+   "jd_id": "jd14",
+   "sector": "finance",
+   "chunk_id": "jd14#562b9c9f5f596aad0512f774",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "Mentors engineers",
+   "type": "lexical",
+   "relevant": [
+    "c1-b06"
+   ]
+  },
+  {
+   "case_id": "r054",
+   "jd_id": "jd15",
+   "sector": "finance",
+   "chunk_id": "jd15#94f8d178f524d4019590c46f",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Go experience",
+   "type": "lexical",
+   "relevant": [
+    "g16-b02"
+   ]
+  },
+  {
+   "case_id": "r055",
+   "jd_id": "jd15",
+   "sector": "finance",
+   "chunk_id": "jd15#3697deebd5496de8a5871214",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Rigorous testing",
+   "type": "semantic",
+   "relevant": [
+    "c1-b07"
+   ]
+  },
+  {
+   "case_id": "r056",
+   "jd_id": "jd15",
+   "sector": "finance",
+   "chunk_id": "jd15#ca3c696c16220ba9320000db",
+   "clause_index": 12,
+   "is_required": true,
+   "label": "AWS and cloud-native",
+   "type": "mixed",
+   "relevant": [
+    "c1-b05",
+    "c3-b03"
+   ]
+  },
+  {
+   "case_id": "r057",
+   "jd_id": "jd15",
+   "sector": "finance",
+   "chunk_id": "jd15#0cc388c8e0fed872d61ba04b",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "CI/CD environments",
+   "type": "mixed",
+   "relevant": [
+    "c1-b07"
+   ]
+  },
+  {
+   "case_id": "r058",
+   "jd_id": "jd16",
+   "sector": "finance",
+   "chunk_id": "jd16#8c5b27d5ed379ee7a637ff2f",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "React Native, React or TypeScript",
+   "type": "lexical",
+   "relevant": [
+    "g7-b05",
+    "g7-b01"
+   ]
+  },
+  {
+   "case_id": "r059",
+   "jd_id": "jd16",
+   "sector": "finance",
+   "chunk_id": "jd16#1e5b2bd8538e0b5877642451",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Backend services, APIs and databases",
+   "type": "mixed",
+   "relevant": [
+    "g7-b07",
+    "c1-b04"
+   ]
+  },
+  {
+   "case_id": "r060",
+   "jd_id": "jd16",
+   "sector": "finance",
+   "chunk_id": "jd16#d1c0304b7578a7ec28e0c193",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Runs and monitors production apps",
+   "type": "semantic",
+   "relevant": [
+    "c3-b05",
+    "c1-b09"
+   ]
+  },
+  {
+   "case_id": "r061",
+   "jd_id": "jd16",
+   "sector": "finance",
+   "chunk_id": "jd16#0b3744e9dde9b52cc22326d9",
+   "clause_index": 17,
+   "is_required": false,
+   "label": "Uses LLM APIs and prompts",
+   "type": "mixed",
+   "relevant": [
+    "g7-b06"
+   ]
+  },
+  {
+   "case_id": "r062",
+   "jd_id": "jd17",
+   "sector": "education",
+   "chunk_id": "jd17#2348e8259a4c2cb5eca51d93",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Hands-on technical SEO",
+   "type": "lexical",
+   "relevant": [
+    "g16-b01"
+   ]
+  },
+  {
+   "case_id": "r063",
+   "jd_id": "jd17",
+   "sector": "education",
+   "chunk_id": "jd17#3e664fff9815ce7b7e00f387",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Ships code in Go and React",
+   "type": "lexical",
+   "relevant": [
+    "g16-b02"
+   ]
+  },
+  {
+   "case_id": "r064",
+   "jd_id": "jd17",
+   "sector": "education",
+   "chunk_id": "jd17#689c4ce3ecff23f09420e51b",
+   "clause_index": 12,
+   "is_required": true,
+   "label": "Knows how AI search engines cite content",
+   "type": "mixed",
+   "relevant": [
+    "g16-b04"
+   ]
+  },
+  {
+   "case_id": "r065",
+   "jd_id": "jd17",
+   "sector": "education",
+   "chunk_id": "jd17#87d820a3f12b5c6cc0423060",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "Search Console, Analytics, Semrush, Ahrefs",
+   "type": "lexical",
+   "relevant": [
+    "g16-b03"
+   ]
+  },
+  {
+   "case_id": "r066",
+   "jd_id": "jd18",
+   "sector": "education",
+   "chunk_id": "jd18#bdb83c716d1a5720d46cb352",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "High school business teaching",
+   "type": "mixed",
+   "relevant": [
+    "g15-b01"
+   ]
+  },
+  {
+   "case_id": "r067",
+   "jd_id": "jd18",
+   "sector": "education",
+   "chunk_id": "jd18#d59be15c7c175f69714a8aec",
+   "clause_index": 16,
+   "is_required": true,
+   "label": "Knows AP course and exam design",
+   "type": "mixed",
+   "relevant": [
+    "g15-b02",
+    "g15-b03"
+   ]
+  },
+  {
+   "case_id": "r068",
+   "jd_id": "jd18",
+   "sector": "education",
+   "chunk_id": "jd18#ce6faa00a78cd8c0532fe151",
+   "clause_index": 18,
+   "is_required": true,
+   "label": "Knows where students get stuck",
+   "type": "semantic",
+   "relevant": [
+    "g15-b06"
+   ]
+  },
+  {
+   "case_id": "r069",
+   "jd_id": "jd18",
+   "sector": "education",
+   "chunk_id": "jd18#83e74b57aece1994c282b446",
+   "clause_index": 21,
+   "is_required": true,
+   "label": "Google Docs and Sheets",
+   "type": "lexical",
+   "relevant": [
+    "g15-b05"
+   ]
+  },
+  {
+   "case_id": "r070",
+   "jd_id": "jd19",
+   "sector": "logistics",
+   "chunk_id": "jd19#ad1e5b5cad6df0888f7d2c04",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Goes to warehouses and ports",
+   "type": "mixed",
+   "relevant": [
+    "g17-b03"
+   ]
+  },
+  {
+   "case_id": "r071",
+   "jd_id": "jd19",
+   "sector": "logistics",
+   "chunk_id": "jd19#50f68a87260cacf14b07fed3",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Runs an operating cadence",
+   "type": "mixed",
+   "relevant": [
+    "g17-b04"
+   ]
+  },
+  {
+   "case_id": "r072",
+   "jd_id": "jd19",
+   "sector": "logistics",
+   "chunk_id": "jd19#561167c2a771fb5af68934b2",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Consulting or banking background",
+   "type": "mixed",
+   "relevant": [
+    "g17-b01"
+   ]
+  },
+  {
+   "case_id": "r073",
+   "jd_id": "jd19",
+   "sector": "logistics",
+   "chunk_id": "jd19#f7448cbf5f364d18df704810",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Builds financial models from scratch",
+   "type": "mixed",
+   "relevant": [
+    "g17-b02",
+    "c5-b09"
+   ]
+  },
+  {
+   "case_id": "r074",
+   "jd_id": "jd20",
+   "sector": "logistics",
+   "chunk_id": "jd20#13c144f680df6b0efeea2c73",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Manages freight partner performance",
+   "type": "semantic",
+   "relevant": [
+    "g17-b07"
+   ]
+  },
+  {
+   "case_id": "r075",
+   "jd_id": "jd20",
+   "sector": "logistics",
+   "chunk_id": "jd20#eb603566bb406a507f06d446",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Partner review presentations",
+   "type": "semantic",
+   "relevant": [
+    "g17-b07"
+   ]
+  },
+  {
+   "case_id": "r076",
+   "jd_id": "jd20",
+   "sector": "logistics",
+   "chunk_id": "jd20#cead571961066f56540a701a",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Logistics or supply chain experience",
+   "type": "semantic",
+   "relevant": [
+    "g13-b07",
+    "g17-b03"
+   ]
+  },
+  {
+   "case_id": "r077",
+   "jd_id": "jd20",
+   "sector": "logistics",
+   "chunk_id": "jd20#a367baa360c73c398aa6c9e4",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Ocean export from East Asia",
+   "type": "lexical",
+   "relevant": [
+    "g13-b07"
+   ]
+  },
+  {
+   "case_id": "r078",
+   "jd_id": "jd21",
+   "sector": "logistics",
+   "chunk_id": "jd21#5230c7bdc70c014743d69fd9",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "LLM agents, RAG and evals",
+   "type": "mixed",
+   "relevant": [
+    "g7-b06"
+   ]
+  },
+  {
+   "case_id": "r079",
+   "jd_id": "jd21",
+   "sector": "logistics",
+   "chunk_id": "jd21#e446c232a42d5c8a8ae98979",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Full stack TypeScript",
+   "type": "mixed",
+   "relevant": [
+    "g7-b01"
+   ]
+  },
+  {
+   "case_id": "r080",
+   "jd_id": "jd21",
+   "sector": "logistics",
+   "chunk_id": "jd21#5540029ac0cac61b0431cd6f",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "Leads cross-team technical work",
+   "type": "semantic",
+   "relevant": [
+    "c6-b09",
+    "c3-b09"
+   ]
+  },
+  {
+   "case_id": "r081",
+   "jd_id": "jd22",
+   "sector": "hospitality",
+   "chunk_id": "jd22#d670f00fdf06be2c33fa286f",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "Meets the physical requirements",
+   "type": "semantic",
+   "relevant": [
+    "g11-b08"
+   ]
+  },
+  {
+   "case_id": "r082",
+   "jd_id": "jd22",
+   "sector": "hospitality",
+   "chunk_id": "jd22#e1b5992b5c9c90a4e3b36004",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Restaurant supervisory experience",
+   "type": "mixed",
+   "relevant": [
+    "g11-b02",
+    "g11-b01"
+   ]
+  },
+  {
+   "case_id": "r083",
+   "jd_id": "jd22",
+   "sector": "hospitality",
+   "chunk_id": "jd22#856ec2fc0edeee9e72dcd95d",
+   "clause_index": 15,
+   "is_required": true,
+   "label": "Manages 6+ team members per shift",
+   "type": "semantic",
+   "relevant": [
+    "g11-b02"
+   ]
+  },
+  {
+   "case_id": "r084",
+   "jd_id": "jd22",
+   "sector": "hospitality",
+   "chunk_id": "jd22#68fc3d825f5c4f0bf0700708",
+   "clause_index": 16,
+   "is_required": true,
+   "label": "Food handler or ServSafe",
+   "type": "lexical",
+   "relevant": [
+    "g11-b06"
+   ]
+  },
+  {
+   "case_id": "r085",
+   "jd_id": "jd23",
+   "sector": "hospitality",
+   "chunk_id": "jd23#08af1085ee78f3c3a7606c1c",
+   "clause_index": 18,
+   "is_required": true,
+   "label": "Food service management",
+   "type": "semantic",
+   "relevant": [
+    "g11-b01"
+   ]
+  },
+  {
+   "case_id": "r086",
+   "jd_id": "jd23",
+   "sector": "hospitality",
+   "chunk_id": "jd23#bf38bf916ae2d0da12663b51",
+   "clause_index": 19,
+   "is_required": true,
+   "label": "Hires, trains and motivates",
+   "type": "lexical",
+   "relevant": [
+    "g11-b03"
+   ]
+  },
+  {
+   "case_id": "r087",
+   "jd_id": "jd23",
+   "sector": "hospitality",
+   "chunk_id": "jd23#e588ad428de8c413434732b5",
+   "clause_index": 20,
+   "is_required": true,
+   "label": "Forecasts financials, labor, inventory",
+   "type": "mixed",
+   "relevant": [
+    "g11-b04",
+    "g11-b05"
+   ]
+  },
+  {
+   "case_id": "r088",
+   "jd_id": "jd23",
+   "sector": "hospitality",
+   "chunk_id": "jd23#9c1b91818030a25877ed5e28",
+   "clause_index": 21,
+   "is_required": true,
+   "label": "Optimizes processes under pressure",
+   "type": "semantic",
+   "relevant": [
+    "g11-b07"
+   ]
+  },
+  {
+   "case_id": "r089",
+   "jd_id": "jd24",
+   "sector": "media",
+   "chunk_id": "jd24#387fa7601ba4ec8f3c6a3de7",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Multimedia journalism and video editing",
+   "type": "mixed",
+   "relevant": [
+    "g12-b01"
+   ]
+  },
+  {
+   "case_id": "r090",
+   "jd_id": "jd24",
+   "sector": "media",
+   "chunk_id": "jd24#ab1778e7ef5d70547b39c3dc",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Original videos from mixed media",
+   "type": "mixed",
+   "relevant": [
+    "g12-b02"
+   ]
+  },
+  {
+   "case_id": "r091",
+   "jd_id": "jd24",
+   "sector": "media",
+   "chunk_id": "jd24#2200db46456554b8b9dd5fd2",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "News judgment and teamwork",
+   "type": "mixed",
+   "relevant": [
+    "g12-b07",
+    "g12-b04"
+   ]
+  },
+  {
+   "case_id": "r092",
+   "jd_id": "jd24",
+   "sector": "media",
+   "chunk_id": "jd24#e1a9eb6b91252805e1616b73",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Adobe Premiere",
+   "type": "lexical",
+   "relevant": [
+    "g12-b02",
+    "g12-b05"
+   ]
+  },
+  {
+   "case_id": "r093",
+   "jd_id": "jd25",
+   "sector": "media",
+   "chunk_id": "jd25#71cf9de5e6e87216262f6176",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Multimedia storytelling and production",
+   "type": "mixed",
+   "relevant": [
+    "g12-b01",
+    "g12-b03"
+   ]
+  },
+  {
+   "case_id": "r094",
+   "jd_id": "jd25",
+   "sector": "media",
+   "chunk_id": "jd25#00fb424966ae840dbb44e77e",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Original videos from mixed media",
+   "type": "mixed",
+   "relevant": [
+    "g12-b02"
+   ]
+  },
+  {
+   "case_id": "r095",
+   "jd_id": "jd25",
+   "sector": "media",
+   "chunk_id": "jd25#49d53c38d5cf720660865752",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Adobe Creative Cloud",
+   "type": "lexical",
+   "relevant": [
+    "g12-b05"
+   ]
+  },
+  {
+   "case_id": "r096",
+   "jd_id": "jd26",
+   "sector": "manufacturing",
+   "chunk_id": "jd26#6419c5ee47fa8ddf50f284ac",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Engineering degree, builds and tests hardware",
+   "type": "mixed",
+   "relevant": [
+    "g14-b07"
+   ]
+  },
+  {
+   "case_id": "r097",
+   "jd_id": "jd26",
+   "sector": "manufacturing",
+   "chunk_id": "jd26#13ae33396efe85af6817619b",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Root cause on non-conformances",
+   "type": "lexical",
+   "relevant": [
+    "g14-b05"
+   ]
+  },
+  {
+   "case_id": "r098",
+   "jd_id": "jd26",
+   "sector": "manufacturing",
+   "chunk_id": "jd26#25f2ad700dac375a088fdc4f",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Assembly, test and tolerance stack-up",
+   "type": "mixed",
+   "relevant": [
+    "g14-b06",
+    "g14-b04"
+   ]
+  },
+  {
+   "case_id": "r099",
+   "jd_id": "jd26",
+   "sector": "manufacturing",
+   "chunk_id": "jd26#36d6a3d40fcbd2f081e002d8",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "GD&T and CAD",
+   "type": "lexical",
+   "relevant": [
+    "g14-b06"
+   ]
+  },
+  {
+   "case_id": "r100",
+   "jd_id": "jd27",
+   "sector": "manufacturing",
+   "chunk_id": "jd27#6bdf2dae86d50653c7ff0b54",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Cleanroom and ESD procedures",
+   "type": "lexical",
+   "relevant": [
+    "g14-b01"
+   ]
+  },
+  {
+   "case_id": "r101",
+   "jd_id": "jd27",
+   "sector": "manufacturing",
+   "chunk_id": "jd27#b64f9a8fcc2d801363b35c3e",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Documents inspection records",
+   "type": "mixed",
+   "relevant": [
+    "g14-b04"
+   ]
+  },
+  {
+   "case_id": "r102",
+   "jd_id": "jd27",
+   "sector": "manufacturing",
+   "chunk_id": "jd27#bc56e25562f35d8f7f9c5257",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Hand tools",
+   "type": "lexical",
+   "relevant": [
+    "g14-b02"
+   ]
+  },
+  {
+   "case_id": "r103",
+   "jd_id": "jd27",
+   "sector": "manufacturing",
+   "chunk_id": "jd27#ff0025708491dcd4ddb738c2",
+   "clause_index": 11,
+   "is_required": false,
+   "label": "Reads drawings and schematics",
+   "type": "lexical",
+   "relevant": [
+    "g14-b03"
+   ]
+  },
+  {
+   "case_id": "r104",
+   "jd_id": "jd28",
+   "sector": "manufacturing",
+   "chunk_id": "jd28#5303d408ae9c45b60044647f",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Maintains multi-level BOMs",
+   "type": "mixed",
+   "relevant": [
+    "g13-b02"
+   ]
+  },
+  {
+   "case_id": "r105",
+   "jd_id": "jd28",
+   "sector": "manufacturing",
+   "chunk_id": "jd28#33592011c4f621cd10e6d7cd",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Stock levels and reorder points",
+   "type": "lexical",
+   "relevant": [
+    "g13-b03"
+   ]
+  },
+  {
+   "case_id": "r106",
+   "jd_id": "jd28",
+   "sector": "manufacturing",
+   "chunk_id": "jd28#0556e83544a2cd1ccff5f572",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Contract negotiation",
+   "type": "mixed",
+   "relevant": [
+    "g13-b04",
+    "c6-b06"
+   ]
+  },
+  {
+   "case_id": "r107",
+   "jd_id": "jd28",
+   "sector": "manufacturing",
+   "chunk_id": "jd28#68ea73266e173826782fce4f",
+   "clause_index": 18,
+   "is_required": true,
+   "label": "Master production scheduling",
+   "type": "lexical",
+   "relevant": [
+    "g13-b01"
+   ]
+  },
+  {
+   "case_id": "r108",
+   "jd_id": "jd29",
+   "sector": "government",
+   "chunk_id": "jd29#a1b417e4e82244801922e2c4",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Manages complex technical system development",
+   "type": "semantic",
+   "relevant": [
+    "c6-b09",
+    "c6-b01"
+   ]
+  },
+  {
+   "case_id": "r109",
+   "jd_id": "jd29",
+   "sector": "government",
+   "chunk_id": "jd29#a7d97d2e45047bcf81a62fe8",
+   "clause_index": 17,
+   "is_required": true,
+   "label": "Coordinates internal and external teams",
+   "type": "semantic",
+   "relevant": [
+    "c6-b01",
+    "c3-b09"
+   ]
+  },
+  {
+   "case_id": "r110",
+   "jd_id": "jd29",
+   "sector": "government",
+   "chunk_id": "jd29#c67dc10df109afb7122cd23b",
+   "clause_index": 18,
+   "is_required": true,
+   "label": "Presents complex information clearly",
+   "type": "semantic",
+   "relevant": [
+    "c2-b09",
+    "c6-b04"
+   ]
+  },
+  {
+   "case_id": "r111",
+   "jd_id": "jd30",
+   "sector": "government",
+   "chunk_id": "jd30#39005569ec9955bfc41f0996",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Manages complex technical system development",
+   "type": "semantic",
+   "relevant": [
+    "c6-b09",
+    "c6-b01"
+   ]
+  },
+  {
+   "case_id": "r112",
+   "jd_id": "jd30",
+   "sector": "government",
+   "chunk_id": "jd30#e9e8e81a36de687c2035917e",
+   "clause_index": 17,
+   "is_required": true,
+   "label": "Coordinates internal and external teams",
+   "type": "semantic",
+   "relevant": [
+    "c6-b01",
+    "c3-b09"
+   ]
+  },
+  {
+   "case_id": "r113",
+   "jd_id": "jd30",
+   "sector": "government",
+   "chunk_id": "jd30#63b27032405ab6fc88e2fd43",
+   "clause_index": 18,
+   "is_required": true,
+   "label": "Presents complex information clearly",
+   "type": "semantic",
+   "relevant": [
+    "c2-b09",
+    "c6-b04"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "case_id": "g01",
+   "jd_id": "jd29",
+   "chunk_id": "jd29#150fabc25335f858ede8dd72",
+   "clause_index": 12,
+   "label": "Top Secret clearance eligibility",
+   "expected_coverage": "missing"
+  },
+  {
+   "case_id": "g02",
+   "jd_id": "jd30",
+   "chunk_id": "jd30#6fabf51a11dc7a0455675ac3",
+   "clause_index": 12,
+   "label": "Top Secret clearance eligibility",
+   "expected_coverage": "missing"
+  },
+  {
+   "case_id": "g03",
+   "jd_id": "jd27",
+   "chunk_id": "jd27#a44b95093c013579f98a53c9",
+   "clause_index": 19,
+   "label": "US person for export rules",
+   "expected_coverage": "missing"
+  }
+ ],
+ "excludes": [
+  {
+   "case_id": "x01",
+   "candidate_id": "c1",
+   "exclusions": [
+    {
+     "skill": "PostgreSQL",
+     "aliases": [
+      "Postgres"
+     ]
+    }
+   ],
+   "jd_id": "jd13",
+   "chunk_id": "jd13#a20f0f16ec265d12c24e7203",
+   "label": "Strong SQL",
+   "texts": [
+    {
+     "text": "Migrated the trade-booking database to Postgres with zero downtime.",
+     "expect": [
+      "PostgreSQL"
+     ]
+    },
+    {
+     "text": "Wrote PostgreSQL window functions for P&L reports.",
+     "expect": [
+      "PostgreSQL"
+     ]
+    },
+    {
+     "text": "Tuned SQL queries for daily reporting.",
+     "expect": []
+    }
+   ]
+  },
+  {
+   "case_id": "x02",
+   "candidate_id": "c1",
+   "exclusions": [
+    {
+     "skill": "FIX",
+     "aliases": [
+      "FIX protocol"
+     ]
+    }
+   ],
+   "jd_id": "jd01",
+   "chunk_id": "jd01#dead9948ab5b26a26be4c53b",
+   "label": "Writes production code in Go, Java or C++",
+   "texts": [
+    {
+     "text": "Built FIX order-routing gateways in Java.",
+     "expect": [
+      "FIX"
+     ]
+    },
+    {
+     "text": "Fixed flaky integration tests and added a fix-forward runbook.",
+     "expect": []
+    }
+   ]
+  },
+  {
+   "case_id": "x03",
+   "candidate_id": "g9",
+   "exclusions": [
+    {
+     "skill": "Phlebotomy",
+     "aliases": [
+      "venipuncture",
+      "blood draws"
+     ]
+    }
+   ],
+   "jd_id": "jd11",
+   "chunk_id": "jd11#869e7f66c2db91c1d36d9728",
+   "label": "Venipuncture technique",
+   "texts": [
+    {
+     "text": "Performed venipuncture for pediatric patients.",
+     "expect": [
+      "Phlebotomy"
+     ]
+    },
+    {
+     "text": "Handled 30 blood draws a day.",
+     "expect": [
+      "Phlebotomy"
+     ]
+    },
+    {
+     "text": "Recorded vital signs and updated charts.",
+     "expect": []
+    }
+   ]
+  },
+  {
+   "case_id": "x04",
+   "candidate_id": "g12",
+   "exclusions": [
+    {
+     "skill": "Adobe Premiere",
+     "aliases": [
+      "Premiere Pro",
+      "Premiere"
+     ]
+    }
+   ],
+   "jd_id": "jd24",
+   "chunk_id": "jd24#e1a9eb6b91252805e1616b73",
+   "label": "Adobe Premiere",
+   "texts": [
+    {
+     "text": "Cut the documentary in Premiere Pro.",
+     "expect": [
+      "Adobe Premiere"
+     ]
+    },
+    {
+     "text": "Edited podcast audio in Audition.",
+     "expect": []
+    }
+   ]
+  },
+  {
+   "case_id": "x05",
+   "candidate_id": "g13",
+   "exclusions": [
+    {
+     "skill": "Contract negotiation",
+     "aliases": []
+    }
+   ],
+   "jd_id": "jd28",
+   "chunk_id": "jd28#0556e83544a2cd1ccff5f572",
+   "label": "Contract negotiation",
+   "texts": [
+    {
+     "text": "Led contract negotiation with 30 suppliers.",
+     "expect": [
+      "Contract negotiation"
+     ]
+    },
+    {
+     "text": "Negotiated contracts and pricing with suppliers.",
+     "expect": [
+      "Contract negotiation"
+     ],
+     "known_gap": "term matching misses inflected paraphrases; needs a semantic check"
+    }
+   ]
+  },
+  {
+   "case_id": "x06",
+   "candidate_id": "c6",
+   "exclusions": [
+    {
+     "skill": "Jira",
+     "aliases": []
+    }
+   ],
+   "jd_id": "jd29",
+   "chunk_id": "jd29#a7d97d2e45047bcf81a62fe8",
+   "label": "Coordinates internal and external teams",
+   "texts": [
+    {
+     "text": "Introduced Jira workflows for five teams.",
+     "expect": [
+      "Jira"
+     ]
+    },
+    {
+     "text": "Ran sprint rituals for five teams.",
+     "expect": []
+    }
+   ]
+  }
+ ],
+ "career_goals": [
+  {
+   "case_id": "cg1",
+   "candidate_id": "c1",
+   "career_goal": {
+    "id": "goal-c1",
+    "goal_mode": "concrete_role",
+    "target_title": "Senior Software Engineer",
+    "maps_to": [
+     {
+      "archetype_id": "ra_sr_swe",
+      "confidence": 0.9,
+      "fit_reason": "Already works as a senior backend engineer."
+     }
+    ]
+   },
+   "track": "Backend & Distributed Systems",
+   "on_track_jds": [
+    "jd01",
+    "jd02",
+    "jd04",
+    "jd05",
+    "jd06",
+    "jd13",
+    "jd14",
+    "jd15",
+    "jd16",
+    "jd21"
+   ]
+  },
+  {
+   "case_id": "cg2",
+   "candidate_id": "g10",
+   "career_goal": {
+    "id": "goal-g10",
+    "goal_mode": "directional",
+    "raw_intent": "Stay in nursing but move toward care management.",
+    "maps_to": [
+     {
+      "archetype_id": "ra_charge_rn",
+      "confidence": 0.6,
+      "fit_reason": "RN with care coordination experience."
+     }
+    ]
+   },
+   "track": "Clinical Nursing",
+   "on_track_jds": [
+    "jd09",
+    "jd10"
+   ]
+  },
+  {
+   "case_id": "cg3",
+   "candidate_id": "c6",
+   "career_goal": {
+    "id": "goal-c6",
+    "goal_mode": "concrete_role",
+    "target_title": "Senior Technical Program Manager",
+    "maps_to": [
+     {
+      "archetype_id": "ra_sr_tpm",
+      "confidence": 0.8,
+      "fit_reason": "Runs multi-team programs today."
+     }
+    ]
+   },
+   "track": "Program & Technical Leadership",
+   "on_track_jds": [
+    "jd29",
+    "jd30"
+   ]
+  },
+  {
+   "case_id": "cg4",
+   "candidate_id": "g13",
+   "career_goal": {
+    "id": "goal-g13",
+    "goal_mode": "outcome_driven",
+    "raw_intent": "Move from planning into running operations.",
+    "maps_to": [
+     {
+      "archetype_id": "ra_dc_sup",
+      "confidence": 0.5,
+      "fit_reason": "Planning background in manufacturing supply chains."
+     }
+    ]
+   },
+   "track": "Supply Chain Operations",
+   "on_track_jds": [
+    "jd20",
+    "jd28"
+   ]
+  },
+  {
+   "case_id": "cg5",
+   "candidate_id": "c5",
+   "career_goal": {
+    "id": "goal-c5",
+    "goal_mode": "exploring",
+    "maps_to": [
+     {
+      "archetype_id": "ra_fin_analyst",
+      "confidence": 0.7,
+      "fit_reason": "Accounting background."
+     }
+    ]
+   },
+   "track": "Corporate Finance",
+   "on_track_jds": []
+  }
+ ]
+}

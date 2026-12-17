@@ -56,7 +56,7 @@
   - Create `ontology/semantic_layer/semantic_models.yml` (`job_postings_sm`, `job_skill_demand_sm`, `match_runs_sm`) and `metrics.yaml` (`avg_match_score_by_track`, `top_missing_skills_30d`, `remote_hybrid_ratio`, `skill_market_unlock_rate`) sliced by `industry_sector` and `work_mode`.
   - **AC**: MetricFlow CLI compiles and queries deterministic metrics without synthetic joins.
 
-- [ ] **P2-6** | **Assemble 30-Case Golden Dataset & Baseline Eval** (`P1`, `3 pts`, Owner: `Jie + Gemini`, Deps: `P1-6, P2-3`)
+- [~] **P2-6** | **Assemble 30-Case Golden Dataset & Baseline Eval** (`P1`, `3 pts`, Owner: `Jie + Gemini`, Deps: `P1-6, P2-3`)
   - Curate `evals/golden_dataset/prod_cases.json` with 30 real JDs (including general-public non-tech roles), abstract `CareerGoal` test cases, verified bullet mappings, and adversarial `EXCLUDES` checks; run initial retrieval precision baseline.
   - **AC**: Dataset committed and baseline logged.
 
