@@ -3,12 +3,13 @@
 Dependencies:
     pip install google-api-python-client google-auth
 
-Auth options (pick one):
-    1. Set GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json
-    2. Set GOOGLE_SERVICE_ACCOUNT_JSON='{"type": "service_account", ...}' (for GitHub Actions)
+Auth options (pick one), in the gitignored `.env` / `.env.local` or the shell:
+    1. GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json
+       (a relative path or ~ is resolved against the repo root / home folder)
+    2. GOOGLE_SERVICE_ACCOUNT_JSON='{"type": "service_account", ...}' (for GitHub Actions)
 
 Usage:
-    python scripts/sync_tasks_to_sheet.py
+    uv run python scripts/sync_tasks_to_sheet.py
 """
 
 from __future__ import annotations
@@ -21,12 +22,16 @@ from pathlib import Path
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 
+from pipelines.envfile import REPO_ROOT, load_env_files
+
+load_env_files()  # .env, then .env.local; shell variables win
+
 SPREADSHEET_ID = os.getenv(
     "TRACKER_SPREADSHEET_ID",
     "19y75ZaNyHCE48NDKCba2HWHoxzi0oZ6tzD3vZIJ1djk",
 )
 SHEET_NAME = os.getenv("TRACKER_SHEET_NAME", "Phase 1 & 2 Backlog")
-TASKS_FILE = Path(os.getenv("TASKS_MD_PATH", "tasks.md"))
+TASKS_FILE = Path(os.getenv("TASKS_MD_PATH", REPO_ROOT / "tasks.md"))
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
 
 CHECKBOX_TO_STATUS = {
@@ -51,9 +56,10 @@ def get_credentials() -> service_account.Credentials:
         raise RuntimeError(
             "Set GOOGLE_APPLICATION_CREDENTIALS or GOOGLE_SERVICE_ACCOUNT_JSON."
         )
-    return service_account.Credentials.from_service_account_file(
-        creds_path, scopes=SCOPES
-    )
+    path = Path(creds_path).expanduser()
+    if not path.is_absolute():
+        path = REPO_ROOT / path
+    return service_account.Credentials.from_service_account_file(str(path), scopes=SCOPES)
 
 
 def parse_tasks_md(path: Path) -> dict[str, str]:
