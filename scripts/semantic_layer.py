@@ -8,6 +8,9 @@
 
 Loads `.env` / `.env.local` (Postgres credentials), points dbt at the profiles.yml in the
 project folder and runs the tool from there, so nobody needs to `cd` or export anything.
+Before `dbt build` / `dbt run` it applies the warehouse DDL (idempotent `CREATE ... IF NOT
+EXISTS`), so tables added since the database was created (e.g. `fact_match_runs`) exist
+before dbt builds views on them. Run `dbt build` before any `mf` command.
 """
 
 from __future__ import annotations
@@ -39,7 +42,23 @@ def main(argv: list[str]) -> int:
     env.setdefault("DBT_PROFILES_DIR", str(PROJECT_DIR))
     env.setdefault("DBT_PROJECT_DIR", str(PROJECT_DIR))
     env.setdefault("DBT_SEND_ANONYMOUS_USAGE_STATS", "false")  # no telemetry (mf reads this too)
+    if tool == "dbt" and args and args[0] in ("build", "run"):
+        ensure_warehouse_schema(env)
     return subprocess.call([exe, *args], cwd=PROJECT_DIR, env=env)
+
+
+def ensure_warehouse_schema(env: dict[str, str]) -> None:
+    """Create any missing warehouse tables, with the same connection settings as profiles.yml."""
+    import psycopg
+    from pipelines.warehouse import apply_schema
+
+    with psycopg.connect(
+        host=env.get("POSTGRES_HOST", "localhost"), port=int(env.get("POSTGRES_PORT", "5432")),
+        user=env.get("POSTGRES_USER", "coach"), password=env.get("POSTGRES_PASSWORD"),
+        dbname=env.get("POSTGRES_DB", "career_coach"), connect_timeout=10,
+    ) as conn:
+        apply_schema(conn)
+    print("Warehouse schema is up to date.", flush=True)
 
 
 if __name__ == "__main__":
