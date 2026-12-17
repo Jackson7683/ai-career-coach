@@ -1,4 +1,4 @@
-"""P2-6 golden dataset: 30 real public job descriptions, kept out of the public repo.
+"""P2-6 golden dataset: 100 real public job descriptions, kept out of the public repo.
 
 The repo holds pointers, not employer text (Jie, 2026-12-17):
 
@@ -61,17 +61,25 @@ def load_selection(path: Path = SELECTION) -> tuple[int, list[SelectionEntry], l
     return int(data["target"]), _entries(data["entries"]), _entries(data.get("reserve", []))
 
 
+def load_extension(path: Path = SELECTION) -> tuple[int, list[SelectionEntry], list[SelectionEntry]]:
+    """The second batch: (target total, entries, reserve). Existing pointers stay as they are."""
+    data = json.loads(path.read_text(encoding="utf-8"))["extension"]
+    return int(data["target"]), _entries(data["entries"]), _entries(data.get("reserve", []))
+
+
 def _job_id_order(posting: JobPosting) -> tuple[int, str]:
     sid = posting.source_job_id
     return (int(sid), "") if sid.isdigit() else (0, sid)
 
 
-def pick(entry: SelectionEntry, postings: list[JobPosting], taken: set[tuple[str, str]]) -> list[JobPosting]:
+def pick(entry: SelectionEntry, postings: list[JobPosting], taken: set[tuple[str, str]],
+         taken_titles: set[tuple[str, str]] | None = None) -> list[JobPosting]:
     """The entry's postings: matching title, not taken by an earlier entry, lowest job id first.
 
-    Several postings of one requisition (same title, other cities) count once.
+    Several postings of one requisition (same title, other cities) count once, also
+    across entries when `taken_titles` (board, casefolded title) is passed.
     """
-    out, titles = [], set()
+    out, titles = [], {t for b, t in (taken_titles or ()) if b == entry.board}
     for p in sorted(postings, key=_job_id_order):
         key = (entry.board, p.source_job_id)
         if key in taken or not entry.matches(p.title) or p.title.casefold().strip() in titles:
@@ -81,6 +89,8 @@ def pick(entry: SelectionEntry, postings: list[JobPosting], taken: set[tuple[str
         out.append(p)
         titles.add(p.title.casefold().strip())
         taken.add(key)
+        if taken_titles is not None:
+            taken_titles.add((entry.board, p.title.casefold().strip()))
         if len(out) == entry.count:
             break
     return out
@@ -109,13 +119,16 @@ def load_pointers(path: Path = POINTERS) -> list[dict[str, Any]]:
     return json.loads(path.read_text(encoding="utf-8"))["jds"]
 
 
-def save_pointers(pointers: list[dict[str, Any]], path: Path = POINTERS, *, selected_at: datetime) -> None:
-    doc = {
+def save_pointers(pointers: list[dict[str, Any]], path: Path = POINTERS, *, selected_at: datetime,
+                  extended_at: datetime | None = None) -> None:
+    doc: dict[str, Any] = {
         "_comment": "P2-6 golden JDs: pointers only, the text lives in the git-ignored .cache/jds/ "
                     "(scripts/fetch_golden_jds.py) or, for 5 of them, in samples/.",
         "selected_at": selected_at.isoformat(timespec="seconds"),
-        "jds": pointers,
     }
+    if extended_at is not None:
+        doc["extended_at"] = extended_at.isoformat(timespec="seconds")
+    doc["jds"] = pointers
     path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
