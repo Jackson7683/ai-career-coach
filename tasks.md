@@ -44,11 +44,11 @@
   - Author `ontology/cypher/seed_transferability.cql` with multi-sector `:Skill` nodes (`category`, `industry_sector`), `:Certification` gates (`RN`, `CPA`, `PMP`, `Series 7`), `:CareerDriver` nodes (`Public Visibility`, `IC Longevity`, `Low Burnout`, `People Management`, `High Equity Upside`), canonical `[:ALIAS_OF]` edges, `:RoleArchetype` ladders on `:CareerTrack` via `[:PART_OF_TRACK {rung}]`, and directed weighted `[:TRANSFERS_TO]` edges (e.g., `Sybase -> PostgreSQL 0.85`, `Vert.x -> Async Concurrency 0.90`).
   - **AC**: Multi-hop Cypher query returns expected transfer scores and certification/driver matches.
 
-- [~] **P2-3** | **Model Candidate Profile, Goals & `EXCLUDES` Edges** (`P0`, `3 pts`, Owner: `Jie + Gemini`, Deps: `P2-1, P2-2`)
+- [x] **P2-3** | **Model Candidate Profile, Goals & `EXCLUDES` Edges** (`P0`, `3 pts`, Owner: `Jie + Gemini`, Deps: `P2-1, P2-2`)
   - Load Jie's verified `Experience`/`ResumeBullet`s and encode hard `EXCLUDES` edges (e.g., `PostgreSQL`, `FIX protocol`, `Solidity`) + abstract `:CareerGoal` (`goal_mode`, `[:SEEKS_DRIVER]`, universal weights). Keep the inferred behavioral preference buffer separate from verified `Graph 3` facts.
   - **AC**: Query blocks all `EXCLUDES` skills 100% and isolates inferred signals from verified bullets.
 
-- [ ] **P2-4** | **Build `mcp-resume-parser` & `mcp-ats-scorer`** (`P1`, `5 pts`, Owner: `Claude Code`, Deps: `P2-1, P2-3`)
+- [~] **P2-4** | **Build `mcp-resume-parser` & `mcp-ats-scorer`** (`P1`, `5 pts`, Owner: `Claude Code`, Deps: `P2-1, P2-3`)
   - Create MCP servers to parse PDF/DOCX resumes into structured `Experience`/`Bullet` JSON and score ATS keyword coverage + section alignment.
   - **AC**: Outputs deterministic ATS + Skill-Graph match scores.
 

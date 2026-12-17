@@ -16,6 +16,8 @@ import job_fetcher  # noqa: F401
 import pipelines.transform  # noqa: F401
 import api.retrieval  # noqa: F401
 import evals  # noqa: F401
+import resume_parser  # noqa: F401
+import ats_scorer  # noqa: F401
 
 
 # --- Postgres -------------------------------------------------------------------

@@ -1024,6 +1024,22 @@ wheels = [
 name = "mcp-ats-scorer"
 version = "0.1.0"
 source = { editable = "mcp_servers/ats_scorer" }
+dependencies = [
+    { name = "api" },
+    { name = "mcp" },
+    { name = "mcp-resume-parser" },
+    { name = "pipelines" },
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "api", editable = "apps/api" },
+    { name = "mcp", specifier = ">=2.3" },
+    { name = "mcp-resume-parser", editable = "mcp_servers/resume_parser" },
+    { name = "pipelines", editable = "pipelines" },
+    { name = "pydantic", specifier = ">=2.11" },
+]
 
 [[package]]
 name = "mcp-job-fetcher"
@@ -1050,6 +1066,20 @@ requires-dist = [
 name = "mcp-resume-parser"
 version = "0.1.0"
 source = { editable = "mcp_servers/resume_parser" }
+dependencies = [
+    { name = "mcp" },
+    { name = "pipelines" },
+    { name = "pydantic" },
+    { name = "pypdf" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "mcp", specifier = ">=2.3" },
+    { name = "pipelines", editable = "pipelines" },
+    { name = "pydantic", specifier = ">=2.11" },
+    { name = "pypdf", specifier = ">=6.0" },
+]
 
 [[package]]
 name = "mcp-types"
