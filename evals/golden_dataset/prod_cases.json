@@ -1516,6 +1516,5099 @@
     "c2-b09",
     "c6-b04"
    ]
+  },
+  {
+   "case_id": "r114",
+   "jd_id": "jd31",
+   "sector": "finance",
+   "chunk_id": "jd31#10afa088a876ce6cb6ad9df0",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Derives insights and owns credit strategy end to end",
+   "type": "semantic",
+   "relevant": [
+    "g18-b01"
+   ]
+  },
+  {
+   "case_id": "r115",
+   "jd_id": "jd31",
+   "sector": "finance",
+   "chunk_id": "jd31#12f2dc5b087a462119d7f4ec",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Monitors portfolio against macro trends",
+   "type": "mixed",
+   "relevant": [
+    "g18-b02"
+   ]
+  },
+  {
+   "case_id": "r116",
+   "jd_id": "jd31",
+   "sector": "finance",
+   "chunk_id": "jd31#bfef9465213ddcd5b5da0fcf",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Builds models with engineering and ML teams",
+   "type": "mixed",
+   "relevant": [
+    "g18-b03"
+   ]
+  },
+  {
+   "case_id": "r117",
+   "jd_id": "jd31",
+   "sector": "finance",
+   "chunk_id": "jd31#3c8a934ad0eb5874c6184f75",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Interprets regulations with legal and compliance",
+   "type": "mixed",
+   "relevant": [
+    "g18-b04"
+   ]
+  },
+  {
+   "case_id": "r118",
+   "jd_id": "jd31",
+   "sector": "finance",
+   "chunk_id": "jd31#15b9b68064c985e06d12bc04",
+   "clause_index": 15,
+   "is_required": true,
+   "label": "SQL and Python",
+   "type": "lexical",
+   "relevant": [
+    "g18-b01",
+    "g8-b02",
+    "g8-b01"
+   ]
+  },
+  {
+   "case_id": "r119",
+   "jd_id": "jd31",
+   "sector": "finance",
+   "chunk_id": "jd31#4a993b725d78b81684df5696",
+   "clause_index": 16,
+   "is_required": true,
+   "label": "Data visualization and statistical modeling",
+   "type": "mixed",
+   "relevant": [
+    "g18-b05",
+    "g8-b06",
+    "g8-b01"
+   ]
+  },
+  {
+   "case_id": "r120",
+   "jd_id": "jd31",
+   "sector": "finance",
+   "chunk_id": "jd31#de4b5db831bdda58ea73f2b3",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Quantitative degree",
+   "type": "mixed",
+   "relevant": [
+    "g18-b06",
+    "g8-b08"
+   ]
+  },
+  {
+   "case_id": "r121",
+   "jd_id": "jd32",
+   "sector": "finance",
+   "chunk_id": "jd32#0d7058c70d34b94df441c5e3",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Applies Reg E, Reg Z and UDAAP",
+   "type": "lexical",
+   "relevant": [
+    "g19-b01",
+    "g19-b02"
+   ]
+  },
+  {
+   "case_id": "r122",
+   "jd_id": "jd32",
+   "sector": "finance",
+   "chunk_id": "jd32#3355e2063e63abc72e727982",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Reviews marketing, disclosures and UX",
+   "type": "mixed",
+   "relevant": [
+    "g19-b02"
+   ]
+  },
+  {
+   "case_id": "r123",
+   "jd_id": "jd32",
+   "sector": "finance",
+   "chunk_id": "jd32#fe0afb5621d442a6e2e9e606",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Root-cause analysis and remediation of compliance issues",
+   "type": "mixed",
+   "relevant": [
+    "g19-b03"
+   ]
+  },
+  {
+   "case_id": "r124",
+   "jd_id": "jd32",
+   "sector": "finance",
+   "chunk_id": "jd32#f6bdec141bd9da997e9a578e",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Supports regulatory exams",
+   "type": "mixed",
+   "relevant": [
+    "g19-b04"
+   ]
+  },
+  {
+   "case_id": "r125",
+   "jd_id": "jd32",
+   "sector": "finance",
+   "chunk_id": "jd32#f044671fc3163ab89a4471c3",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Keeps the risk assessment and control inventory",
+   "type": "lexical",
+   "relevant": [
+    "g19-b05"
+   ]
+  },
+  {
+   "case_id": "r126",
+   "jd_id": "jd32",
+   "sector": "finance",
+   "chunk_id": "jd32#c3cf2d5b4cf75545a5b39591",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Builds compliance training",
+   "type": "mixed",
+   "relevant": [
+    "g19-b06"
+   ]
+  },
+  {
+   "case_id": "r127",
+   "jd_id": "jd32",
+   "sector": "finance",
+   "chunk_id": "jd32#49edfa412ec0a5e8f77f8ff6",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "8+ years of compliance advisory in financial services",
+   "type": "mixed",
+   "relevant": [
+    "g19-b08"
+   ]
+  },
+  {
+   "case_id": "r128",
+   "jd_id": "jd33",
+   "sector": "finance",
+   "chunk_id": "jd33#14200c6b00d994ccd93959a3",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Drafts and negotiates vendor agreements and NDAs",
+   "type": "lexical",
+   "relevant": [
+    "g20-b01"
+   ]
+  },
+  {
+   "case_id": "r129",
+   "jd_id": "jd33",
+   "sector": "finance",
+   "chunk_id": "jd33#74078782d49dda1a7b84019b",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Triages legal requests",
+   "type": "mixed",
+   "relevant": [
+    "g20-b02"
+   ]
+  },
+  {
+   "case_id": "r130",
+   "jd_id": "jd33",
+   "sector": "finance",
+   "chunk_id": "jd33#4e676e74cc7bff479fc6d6e1",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Maintains templates and playbooks",
+   "type": "mixed",
+   "relevant": [
+    "g20-b03"
+   ]
+  },
+  {
+   "case_id": "r131",
+   "jd_id": "jd33",
+   "sector": "finance",
+   "chunk_id": "jd33#65dbf4fabcc41d38f3dc239e",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Improves process speed",
+   "type": "semantic",
+   "relevant": [
+    "g20-b06"
+   ]
+  },
+  {
+   "case_id": "r132",
+   "jd_id": "jd33",
+   "sector": "finance",
+   "chunk_id": "jd33#75c15f4ed1de763f83ee6727",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Works with procurement and financial systems",
+   "type": "mixed",
+   "relevant": [
+    "g20-b07"
+   ]
+  },
+  {
+   "case_id": "r133",
+   "jd_id": "jd33",
+   "sector": "finance",
+   "chunk_id": "jd33#83fc05bd3d0c0facd4fc4d2a",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Contract management or paralegal experience",
+   "type": "mixed",
+   "relevant": [
+    "g20-b05"
+   ]
+  },
+  {
+   "case_id": "r134",
+   "jd_id": "jd33",
+   "sector": "finance",
+   "chunk_id": "jd33#889d12ae1912fa354a046ad0",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Contract lifecycle platform such as Ironclad",
+   "type": "lexical",
+   "relevant": [
+    "g20-b04"
+   ]
+  },
+  {
+   "case_id": "r135",
+   "jd_id": "jd34",
+   "sector": "finance",
+   "chunk_id": "jd34#9589487688afd19de997d4fa",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Leads an SDR team to quota",
+   "type": "lexical",
+   "relevant": [
+    "g21-b01"
+   ]
+  },
+  {
+   "case_id": "r136",
+   "jd_id": "jd34",
+   "sector": "finance",
+   "chunk_id": "jd34#27519a92adb999d5a7a5ee4d",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Recruits and ramps SDRs",
+   "type": "mixed",
+   "relevant": [
+    "g21-b02"
+   ]
+  },
+  {
+   "case_id": "r137",
+   "jd_id": "jd34",
+   "sector": "finance",
+   "chunk_id": "jd34#de21e653d8fad6607c5dac28",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Coaches and develops reps",
+   "type": "semantic",
+   "relevant": [
+    "g21-b03"
+   ]
+  },
+  {
+   "case_id": "r138",
+   "jd_id": "jd34",
+   "sector": "finance",
+   "chunk_id": "jd34#e0703ff6da44d5e990804eb4",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Reports team performance to leadership",
+   "type": "semantic",
+   "relevant": [
+    "g21-b07"
+   ]
+  },
+  {
+   "case_id": "r139",
+   "jd_id": "jd34",
+   "sector": "finance",
+   "chunk_id": "jd34#07df103913c29baf156dba85",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Partners with marketing on lead scoring",
+   "type": "lexical",
+   "relevant": [
+    "g21-b04"
+   ]
+  },
+  {
+   "case_id": "r140",
+   "jd_id": "jd34",
+   "sector": "finance",
+   "chunk_id": "jd34#5da3eeda6141510b7af191f5",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Quota-carrying sales experience",
+   "type": "mixed",
+   "relevant": [
+    "g21-b05",
+    "g21-b08"
+   ]
+  },
+  {
+   "case_id": "r141",
+   "jd_id": "jd34",
+   "sector": "finance",
+   "chunk_id": "jd34#3c0a8c3e36fae949d3c4fd13",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "LinkedIn, Outreach, Sales Navigator, ZoomInfo, Salesforce",
+   "type": "lexical",
+   "relevant": [
+    "g21-b06"
+   ]
+  },
+  {
+   "case_id": "r142",
+   "jd_id": "jd35",
+   "sector": "finance",
+   "chunk_id": "jd35#9478784109ff63346500fa35",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Leads and coaches operations analysts",
+   "type": "semantic",
+   "relevant": [
+    "g22-b01",
+    "g22-b07"
+   ]
+  },
+  {
+   "case_id": "r143",
+   "jd_id": "jd35",
+   "sector": "finance",
+   "chunk_id": "jd35#b7bd0f06ae1f8370efa186cc",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Monitors Fedwire, SWIFT and ACH payments",
+   "type": "lexical",
+   "relevant": [
+    "g22-b01"
+   ]
+  },
+  {
+   "case_id": "r144",
+   "jd_id": "jd35",
+   "sector": "finance",
+   "chunk_id": "jd35#97bf6f549238deaf47479710",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Builds QA and escalation frameworks",
+   "type": "mixed",
+   "relevant": [
+    "g22-b02"
+   ]
+  },
+  {
+   "case_id": "r145",
+   "jd_id": "jd35",
+   "sector": "finance",
+   "chunk_id": "jd35#014d45b6641db9310f4a499e",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Works with compliance and partner banks",
+   "type": "mixed",
+   "relevant": [
+    "g22-b04"
+   ]
+  },
+  {
+   "case_id": "r146",
+   "jd_id": "jd35",
+   "sector": "finance",
+   "chunk_id": "jd35#ea4293de54b25e3166204b4d",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Turns frontline insight into leadership reporting",
+   "type": "semantic",
+   "relevant": [
+    "g22-b06"
+   ]
+  },
+  {
+   "case_id": "r147",
+   "jd_id": "jd35",
+   "sector": "finance",
+   "chunk_id": "jd35#47c2181508b572bf99592a19",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "5+ years in banking or payments operations",
+   "type": "mixed",
+   "relevant": [
+    "g22-b07"
+   ]
+  },
+  {
+   "case_id": "r148",
+   "jd_id": "jd35",
+   "sector": "finance",
+   "chunk_id": "jd35#4421561215ddbd9805591916",
+   "clause_index": 18,
+   "is_required": false,
+   "label": "AAP or FINRA credentials",
+   "type": "lexical",
+   "relevant": [
+    "g22-b05"
+   ]
+  },
+  {
+   "case_id": "r149",
+   "jd_id": "jd35",
+   "sector": "finance",
+   "chunk_id": "jd35#027d20be8622c9ae31dfb4fd",
+   "clause_index": 20,
+   "is_required": false,
+   "label": "Uses LLM tools to streamline operations workflows",
+   "type": "mixed",
+   "relevant": [
+    "g22-b03"
+   ]
+  },
+  {
+   "case_id": "r150",
+   "jd_id": "jd36",
+   "sector": "finance",
+   "chunk_id": "jd36#aaa20968f0365c4e6f9ac194",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Runs the compliance monitoring plan and thematic reviews",
+   "type": "mixed",
+   "relevant": [
+    "g19-b07"
+   ]
+  },
+  {
+   "case_id": "r151",
+   "jd_id": "jd36",
+   "sector": "finance",
+   "chunk_id": "jd36#8dd3ad5edc669fe4b50e9051",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Prepares material for inspections and regulator queries",
+   "type": "semantic",
+   "relevant": [
+    "g19-b04"
+   ]
+  },
+  {
+   "case_id": "r152",
+   "jd_id": "jd36",
+   "sector": "finance",
+   "chunk_id": "jd36#6ffb9248c51dd5cb392df40c",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Leads compliance monitoring and testing programs",
+   "type": "mixed",
+   "relevant": [
+    "g19-b07"
+   ]
+  },
+  {
+   "case_id": "r153",
+   "jd_id": "jd37",
+   "sector": "finance",
+   "chunk_id": "jd37#f1bd7ced785218736746c15d",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Owns product vision and roadmap",
+   "type": "semantic",
+   "relevant": [
+    "c6-b02"
+   ]
+  },
+  {
+   "case_id": "r154",
+   "jd_id": "jd37",
+   "sector": "finance",
+   "chunk_id": "jd37#eaac6304835894015161ad3a",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Partners with compliance, legal, engineering and data science",
+   "type": "semantic",
+   "relevant": [
+    "c6-b01"
+   ]
+  },
+  {
+   "case_id": "r155",
+   "jd_id": "jd37",
+   "sector": "finance",
+   "chunk_id": "jd37#81011d07bca50139fa149ca5",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Leads large cross-functional programs",
+   "type": "mixed",
+   "relevant": [
+    "c6-b01",
+    "c6-b09"
+   ]
+  },
+  {
+   "case_id": "r156",
+   "jd_id": "jd37",
+   "sector": "finance",
+   "chunk_id": "jd37#fb3ee96877701e678b526f86",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Sanctions and AML/BSA frameworks",
+   "type": "lexical",
+   "relevant": [
+    "g19-b09"
+   ]
+  },
+  {
+   "case_id": "r157",
+   "jd_id": "jd37",
+   "sector": "finance",
+   "chunk_id": "jd37#948d780d6674b4f10a6bfdac",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Executive alignment on trade-offs",
+   "type": "semantic",
+   "relevant": [
+    "c6-b04"
+   ]
+  },
+  {
+   "case_id": "r158",
+   "jd_id": "jd38",
+   "sector": "technology",
+   "chunk_id": "jd38#62c917e1885d7622c97ebef7",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Java and Go backends, TypeScript frontends",
+   "type": "lexical",
+   "relevant": [
+    "c1-b02",
+    "g7-b01"
+   ]
+  },
+  {
+   "case_id": "r159",
+   "jd_id": "jd38",
+   "sector": "technology",
+   "chunk_id": "jd38#f303abebb30d95d3165a68a6",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Cassandra, Spark, Elasticsearch, React",
+   "type": "lexical",
+   "relevant": [
+    "c2-b05",
+    "g7-b01"
+   ]
+  },
+  {
+   "case_id": "r160",
+   "jd_id": "jd38",
+   "sector": "technology",
+   "chunk_id": "jd38#5941b2f1aa8baf59a009d42d",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Collaborates with non-technical users",
+   "type": "semantic",
+   "relevant": [
+    "c6-b03"
+   ]
+  },
+  {
+   "case_id": "r161",
+   "jd_id": "jd38",
+   "sector": "technology",
+   "chunk_id": "jd38#62d0ccc7b812a84fabbb9fa5",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Data structures, storage and cloud infrastructure",
+   "type": "mixed",
+   "relevant": [
+    "c3-b03",
+    "c1-b08"
+   ]
+  },
+  {
+   "case_id": "r162",
+   "jd_id": "jd38",
+   "sector": "technology",
+   "chunk_id": "jd38#6f0b2a12b2495f3ee70ef0a0",
+   "clause_index": 15,
+   "is_required": true,
+   "label": "Codes in Java, C++, Python or JavaScript",
+   "type": "lexical",
+   "relevant": [
+    "c1-b02",
+    "c1-b05"
+   ]
+  },
+  {
+   "case_id": "r163",
+   "jd_id": "jd39",
+   "sector": "technology",
+   "chunk_id": "jd39#e4758ec180cf59529c476e71",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Spark and query execution engines",
+   "type": "lexical",
+   "relevant": [
+    "c2-b05"
+   ]
+  },
+  {
+   "case_id": "r164",
+   "jd_id": "jd39",
+   "sector": "technology",
+   "chunk_id": "jd39#034ceaadb3713d39ce1d1bcb",
+   "clause_index": 12,
+   "is_required": true,
+   "label": "Measures performance instead of guessing",
+   "type": "semantic",
+   "relevant": [
+    "c1-b04",
+    "g7-b03"
+   ]
+  },
+  {
+   "case_id": "r165",
+   "jd_id": "jd39",
+   "sector": "technology",
+   "chunk_id": "jd39#c3d9291dba0fb97f9b7cc482",
+   "clause_index": 16,
+   "is_required": true,
+   "label": "Java, Rust, Scala or C++",
+   "type": "lexical",
+   "relevant": [
+    "c1-b02"
+   ]
+  },
+  {
+   "case_id": "r166",
+   "jd_id": "jd39",
+   "sector": "technology",
+   "chunk_id": "jd39#b292e7c7aa12d903b86e057c",
+   "clause_index": 19,
+   "is_required": true,
+   "label": "Databases or distributed systems work",
+   "type": "mixed",
+   "relevant": [
+    "c1-b03",
+    "c1-b01"
+   ]
+  },
+  {
+   "case_id": "r167",
+   "jd_id": "jd40",
+   "sector": "technology",
+   "chunk_id": "jd40#04e4fd97ee3b92d31d837d7b",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Monitoring, alerting and configuration management",
+   "type": "mixed",
+   "relevant": [
+    "c3-b05"
+   ]
+  },
+  {
+   "case_id": "r168",
+   "jd_id": "jd40",
+   "sector": "technology",
+   "chunk_id": "jd40#2da16df262aa82e21aa31a14",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Deploys products and runs migrations",
+   "type": "mixed",
+   "relevant": [
+    "c3-b02",
+    "c1-b01"
+   ]
+  },
+  {
+   "case_id": "r169",
+   "jd_id": "jd40",
+   "sector": "technology",
+   "chunk_id": "jd40#e3a0f2baba23a571dc60050e",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Automates manual runbooks",
+   "type": "semantic",
+   "relevant": [
+    "c3-b06",
+    "c1-b09"
+   ]
+  },
+  {
+   "case_id": "r170",
+   "jd_id": "jd40",
+   "sector": "technology",
+   "chunk_id": "jd40#8a251b8d10456ca9890762f4",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Troubleshoots production issues",
+   "type": "semantic",
+   "relevant": [
+    "c3-b04",
+    "c1-b09"
+   ]
+  },
+  {
+   "case_id": "r171",
+   "jd_id": "jd40",
+   "sector": "technology",
+   "chunk_id": "jd40#c7e7d31e39667d69681648cd",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Load balancing and monitoring at scale",
+   "type": "mixed",
+   "relevant": [
+    "c3-b05",
+    "c3-b10"
+   ]
+  },
+  {
+   "case_id": "r172",
+   "jd_id": "jd40",
+   "sector": "technology",
+   "chunk_id": "jd40#82061dfc6ad32216dae63192",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Java, Python, Bash or Go",
+   "type": "lexical",
+   "relevant": [
+    "c1-b05",
+    "c3-b06"
+   ]
+  },
+  {
+   "case_id": "r173",
+   "jd_id": "jd41",
+   "sector": "technology",
+   "chunk_id": "jd41#16387b9e3c59f5fef4906b94",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Relationships with the largest APAC customers",
+   "type": "mixed",
+   "relevant": [
+    "g23-b01"
+   ]
+  },
+  {
+   "case_id": "r174",
+   "jd_id": "jd41",
+   "sector": "technology",
+   "chunk_id": "jd41#52256b9789faf60b8fbd0e6e",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Customer onboarding and training",
+   "type": "mixed",
+   "relevant": [
+    "g23-b02"
+   ]
+  },
+  {
+   "case_id": "r175",
+   "jd_id": "jd41",
+   "sector": "technology",
+   "chunk_id": "jd41#f8e72e6cd43773c1bab85232",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Voice of the customer inside the company",
+   "type": "semantic",
+   "relevant": [
+    "g23-b03"
+   ]
+  },
+  {
+   "case_id": "r176",
+   "jd_id": "jd41",
+   "sector": "technology",
+   "chunk_id": "jd41#b5b2f9d07a414aab01df7d55",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "5+ years in technical customer-facing roles",
+   "type": "mixed",
+   "relevant": [
+    "g23-b07"
+   ]
+  },
+  {
+   "case_id": "r177",
+   "jd_id": "jd41",
+   "sector": "technology",
+   "chunk_id": "jd41#521c52eec5a0e7db671d7128",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Works with product and engineering, developer tools",
+   "type": "mixed",
+   "relevant": [
+    "g23-b03",
+    "g23-b07"
+   ]
+  },
+  {
+   "case_id": "r178",
+   "jd_id": "jd42",
+   "sector": "technology",
+   "chunk_id": "jd42#30075a89cbd32264ab515d7c",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Resolves inbound customer issues",
+   "type": "semantic",
+   "relevant": [
+    "g23-b04"
+   ]
+  },
+  {
+   "case_id": "r179",
+   "jd_id": "jd42",
+   "sector": "technology",
+   "chunk_id": "jd42#f1096285307131c99d2e72a2",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Documents and reproduces bugs with engineering",
+   "type": "mixed",
+   "relevant": [
+    "g23-b04"
+   ]
+  },
+  {
+   "case_id": "r180",
+   "jd_id": "jd42",
+   "sector": "technology",
+   "chunk_id": "jd42#79fddad48dc400659cb11ae4",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Surfaces trends from customer feedback",
+   "type": "semantic",
+   "relevant": [
+    "g23-b06"
+   ]
+  },
+  {
+   "case_id": "r181",
+   "jd_id": "jd42",
+   "sector": "technology",
+   "chunk_id": "jd42#2aac2b881080025044317125",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Improves internal knowledge sharing",
+   "type": "mixed",
+   "relevant": [
+    "g23-b05"
+   ]
+  },
+  {
+   "case_id": "r182",
+   "jd_id": "jd42",
+   "sector": "technology",
+   "chunk_id": "jd42#fcb557dba3825843c2d79203",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Troubleshoots APIs and integrations",
+   "type": "lexical",
+   "relevant": [
+    "g23-b04"
+   ]
+  },
+  {
+   "case_id": "r183",
+   "jd_id": "jd43",
+   "sector": "technology",
+   "chunk_id": "jd43#570f9d767e38a5df1881bd88",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Backend services and APIs",
+   "type": "mixed",
+   "relevant": [
+    "c1-b05",
+    "g7-b07"
+   ]
+  },
+  {
+   "case_id": "r184",
+   "jd_id": "jd43",
+   "sector": "technology",
+   "chunk_id": "jd43#d0c0766b3c935c79e85971c1",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Improves performance and reliability",
+   "type": "semantic",
+   "relevant": [
+    "c1-b04"
+   ]
+  },
+  {
+   "case_id": "r185",
+   "jd_id": "jd43",
+   "sector": "technology",
+   "chunk_id": "jd43#a58b3c4d830133e2b2495c81",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Mentors junior engineers",
+   "type": "semantic",
+   "relevant": [
+    "c1-b06"
+   ]
+  },
+  {
+   "case_id": "r186",
+   "jd_id": "jd43",
+   "sector": "technology",
+   "chunk_id": "jd43#f68a8291faa6c7102e98c078",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Testing, code reviews and CI/CD",
+   "type": "lexical",
+   "relevant": [
+    "c1-b07"
+   ]
+  },
+  {
+   "case_id": "r187",
+   "jd_id": "jd43",
+   "sector": "technology",
+   "chunk_id": "jd43#6e10f2a2ade6f34f82edcde9",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Java or Kotlin",
+   "type": "lexical",
+   "relevant": [
+    "c1-b02"
+   ]
+  },
+  {
+   "case_id": "r188",
+   "jd_id": "jd43",
+   "sector": "technology",
+   "chunk_id": "jd43#7ba909fcd165b70a32effef6",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "AWS, Docker and Kubernetes",
+   "type": "lexical",
+   "relevant": [
+    "c1-b05",
+    "c3-b02"
+   ]
+  },
+  {
+   "case_id": "r189",
+   "jd_id": "jd43",
+   "sector": "technology",
+   "chunk_id": "jd43#00f95a7eea4fb640523204d0",
+   "clause_index": 16,
+   "is_required": true,
+   "label": "Kafka and event-driven architecture",
+   "type": "lexical",
+   "relevant": [
+    "c1-b03"
+   ]
+  },
+  {
+   "case_id": "r190",
+   "jd_id": "jd44",
+   "sector": "technology",
+   "chunk_id": "jd44#5d2bd59b428964a912b15188",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Object-oriented Java or Kotlin",
+   "type": "lexical",
+   "relevant": [
+    "c1-b02"
+   ]
+  },
+  {
+   "case_id": "r191",
+   "jd_id": "jd44",
+   "sector": "technology",
+   "chunk_id": "jd44#39107399677b6b08b9037ebf",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Scales distributed backend systems",
+   "type": "mixed",
+   "relevant": [
+    "c1-b03",
+    "c1-b04"
+   ]
+  },
+  {
+   "case_id": "r192",
+   "jd_id": "jd44",
+   "sector": "technology",
+   "chunk_id": "jd44#11452e4b47d6a23fdfdaa9a1",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Front-end applications",
+   "type": "mixed",
+   "relevant": [
+    "g7-b01"
+   ]
+  },
+  {
+   "case_id": "r193",
+   "jd_id": "jd44",
+   "sector": "technology",
+   "chunk_id": "jd44#6598a61ae08b7e1234607510",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Cross-team communication",
+   "type": "semantic",
+   "relevant": [
+    "c3-b09"
+   ]
+  },
+  {
+   "case_id": "r194",
+   "jd_id": "jd45",
+   "sector": "technology",
+   "chunk_id": "jd45#069ab5cd4638c0489a65a154",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Turns ambiguous goals into production software",
+   "type": "semantic",
+   "relevant": [
+    "g7-b02"
+   ]
+  },
+  {
+   "case_id": "r195",
+   "jd_id": "jd45",
+   "sector": "technology",
+   "chunk_id": "jd45#9f1cc787fcb3050f95e8c7a8",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Raises code quality and mentors",
+   "type": "semantic",
+   "relevant": [
+    "c1-b06"
+   ]
+  },
+  {
+   "case_id": "r196",
+   "jd_id": "jd45",
+   "sector": "technology",
+   "chunk_id": "jd45#3f9db829990ac1218b7020f1",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "TypeScript, REST, GraphQL and relational databases",
+   "type": "lexical",
+   "relevant": [
+    "g7-b01",
+    "g7-b07"
+   ]
+  },
+  {
+   "case_id": "r197",
+   "jd_id": "jd45",
+   "sector": "technology",
+   "chunk_id": "jd45#036e8d815a0068a807d4f2ae",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Customer empathy and thoughtful UX",
+   "type": "semantic",
+   "relevant": [
+    "g7-b08"
+   ]
+  },
+  {
+   "case_id": "r198",
+   "jd_id": "jd46",
+   "sector": "healthcare",
+   "chunk_id": "jd46#2aa56b618e916ce1bcefe04c",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Runs patching workflows",
+   "type": "mixed",
+   "relevant": [
+    "c3-b07"
+   ]
+  },
+  {
+   "case_id": "r199",
+   "jd_id": "jd46",
+   "sector": "healthcare",
+   "chunk_id": "jd46#d322f23f8104d00a8aa1af10",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Maintains CI/CD infrastructure",
+   "type": "lexical",
+   "relevant": [
+    "c1-b07"
+   ]
+  },
+  {
+   "case_id": "r200",
+   "jd_id": "jd46",
+   "sector": "healthcare",
+   "chunk_id": "jd46#61892cb15a618c53ca8b3491",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "On-call rotation",
+   "type": "mixed",
+   "relevant": [
+    "c1-b09",
+    "c3-b04"
+   ]
+  },
+  {
+   "case_id": "r201",
+   "jd_id": "jd46",
+   "sector": "healthcare",
+   "chunk_id": "jd46#a44ec27551f1a3a8b60ddff4",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Builds base container images",
+   "type": "mixed",
+   "relevant": [
+    "c3-b07"
+   ]
+  },
+  {
+   "case_id": "r202",
+   "jd_id": "jd46",
+   "sector": "healthcare",
+   "chunk_id": "jd46#6299eece9502561bf8961f46",
+   "clause_index": 12,
+   "is_required": true,
+   "label": "Writes automation to reduce manual work",
+   "type": "semantic",
+   "relevant": [
+    "c3-b06"
+   ]
+  },
+  {
+   "case_id": "r203",
+   "jd_id": "jd46",
+   "sector": "healthcare",
+   "chunk_id": "jd46#40594848788d83a2508aa479",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "Monitors health and responds to alerts",
+   "type": "mixed",
+   "relevant": [
+    "c3-b05"
+   ]
+  },
+  {
+   "case_id": "r204",
+   "jd_id": "jd46",
+   "sector": "healthcare",
+   "chunk_id": "jd46#57de33ccd5b99cf124b062b3",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Documents runbooks",
+   "type": "lexical",
+   "relevant": [
+    "c1-b09"
+   ]
+  },
+  {
+   "case_id": "r205",
+   "jd_id": "jd46",
+   "sector": "healthcare",
+   "chunk_id": "jd46#627c76ce31be3b0c596e25eb",
+   "clause_index": 20,
+   "is_required": true,
+   "label": "Terraform or similar IaC",
+   "type": "lexical",
+   "relevant": [
+    "c3-b03"
+   ]
+  },
+  {
+   "case_id": "r206",
+   "jd_id": "jd47",
+   "sector": "healthcare",
+   "chunk_id": "jd47#9a553129aac49a3f7b4f8f7f",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Orchestration, monitoring and data reliability",
+   "type": "mixed",
+   "relevant": [
+    "c2-b06",
+    "g8-b03"
+   ]
+  },
+  {
+   "case_id": "r207",
+   "jd_id": "jd47",
+   "sector": "healthcare",
+   "chunk_id": "jd47#e284abd12e898a1f54247726",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Optimizes warehouse performance and compute spend",
+   "type": "semantic",
+   "relevant": [
+    "c3-b08"
+   ]
+  },
+  {
+   "case_id": "r208",
+   "jd_id": "jd47",
+   "sector": "healthcare",
+   "chunk_id": "jd47#af668f9e9b5fb558c7957c63",
+   "clause_index": 12,
+   "is_required": true,
+   "label": "Mentors engineers",
+   "type": "semantic",
+   "relevant": [
+    "c1-b06"
+   ]
+  },
+  {
+   "case_id": "r209",
+   "jd_id": "jd47",
+   "sector": "healthcare",
+   "chunk_id": "jd47#ad520fbac0dcc0f0dd146e5a",
+   "clause_index": 15,
+   "is_required": true,
+   "label": "Expert SQL and Python",
+   "type": "lexical",
+   "relevant": [
+    "g8-b02",
+    "c1-b08"
+   ]
+  },
+  {
+   "case_id": "r210",
+   "jd_id": "jd47",
+   "sector": "healthcare",
+   "chunk_id": "jd47#6c080f4c896e239b16f14ab8",
+   "clause_index": 16,
+   "is_required": true,
+   "label": "Snowflake, BigQuery or Redshift",
+   "type": "lexical",
+   "relevant": [
+    "g8-b02"
+   ]
+  },
+  {
+   "case_id": "r211",
+   "jd_id": "jd47",
+   "sector": "healthcare",
+   "chunk_id": "jd47#4c2e5b984fe88bfabfa99b66",
+   "clause_index": 17,
+   "is_required": true,
+   "label": "dbt and Airflow",
+   "type": "lexical",
+   "relevant": [
+    "g8-b03",
+    "c2-b06"
+   ]
+  },
+  {
+   "case_id": "r212",
+   "jd_id": "jd48",
+   "sector": "healthcare",
+   "chunk_id": "jd48#fcbab4b7ae7512d04bb293a8",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Internal developer platform and paved roads",
+   "type": "semantic",
+   "relevant": [
+    "c3-b03"
+   ]
+  },
+  {
+   "case_id": "r213",
+   "jd_id": "jd48",
+   "sector": "healthcare",
+   "chunk_id": "jd48#18282b590a49555918567816",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Improves deployment safety and build times",
+   "type": "semantic",
+   "relevant": [
+    "c1-b07"
+   ]
+  },
+  {
+   "case_id": "r214",
+   "jd_id": "jd48",
+   "sector": "healthcare",
+   "chunk_id": "jd48#22ba16fd1585a0f24e5ec06e",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Mentors engineers",
+   "type": "semantic",
+   "relevant": [
+    "c1-b06"
+   ]
+  },
+  {
+   "case_id": "r215",
+   "jd_id": "jd48",
+   "sector": "healthcare",
+   "chunk_id": "jd48#5178710d012102af11edfe90",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Distributed systems on AWS",
+   "type": "mixed",
+   "relevant": [
+    "c1-b05",
+    "c3-b03"
+   ]
+  },
+  {
+   "case_id": "r216",
+   "jd_id": "jd48",
+   "sector": "healthcare",
+   "chunk_id": "jd48#9592679f1a8ba46a11eef288",
+   "clause_index": 23,
+   "is_required": true,
+   "label": "Uses generative AI tools in daily work",
+   "type": "mixed",
+   "relevant": [
+    "g7-b06",
+    "g22-b03"
+   ]
+  },
+  {
+   "case_id": "r217",
+   "jd_id": "jd49",
+   "sector": "healthcare",
+   "chunk_id": "jd49#c5605d468fee70640add8089",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Has shipped AI products and agents",
+   "type": "semantic",
+   "relevant": [
+    "g7-b06"
+   ]
+  },
+  {
+   "case_id": "r218",
+   "jd_id": "jd49",
+   "sector": "healthcare",
+   "chunk_id": "jd49#3e55f8d769452b6f2df5b66b",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Owns sprint shaping, prioritization and estimation",
+   "type": "mixed",
+   "relevant": [
+    "c6-b02",
+    "c6-b05"
+   ]
+  },
+  {
+   "case_id": "r219",
+   "jd_id": "jd49",
+   "sector": "healthcare",
+   "chunk_id": "jd49#2a9764cb4378ccc15dadb59f",
+   "clause_index": 21,
+   "is_required": true,
+   "label": "CI/CD, logging, monitoring and telemetry",
+   "type": "mixed",
+   "relevant": [
+    "c1-b07",
+    "c3-b05"
+   ]
+  },
+  {
+   "case_id": "r220",
+   "jd_id": "jd50",
+   "sector": "healthcare",
+   "chunk_id": "jd50#11396e1d2f6c9838d589a1ec",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Writes evaluation protocols and analysis plans",
+   "type": "mixed",
+   "relevant": [
+    "g24-b03"
+   ]
+  },
+  {
+   "case_id": "r221",
+   "jd_id": "jd50",
+   "sector": "healthcare",
+   "chunk_id": "jd50#cf2e868de3735e31da045e43",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Mixed-methods study design",
+   "type": "lexical",
+   "relevant": [
+    "g24-b05"
+   ]
+  },
+  {
+   "case_id": "r222",
+   "jd_id": "jd50",
+   "sector": "healthcare",
+   "chunk_id": "jd50#658bddef04a8b5812f2fa9ae",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Publishes peer-reviewed findings and white papers",
+   "type": "mixed",
+   "relevant": [
+    "g24-b04",
+    "g24-b07"
+   ]
+  },
+  {
+   "case_id": "r223",
+   "jd_id": "jd50",
+   "sector": "healthcare",
+   "chunk_id": "jd50#a89d5217efa08d30596b01e7",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Cost-effectiveness of digital health programs",
+   "type": "semantic",
+   "relevant": [
+    "g24-b02"
+   ]
+  },
+  {
+   "case_id": "r224",
+   "jd_id": "jd50",
+   "sector": "healthcare",
+   "chunk_id": "jd50#7b62e764f21dcb79e3c26ee0",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "PhD in epidemiology, biostatistics or similar",
+   "type": "mixed",
+   "relevant": [
+    "g24-b08"
+   ]
+  },
+  {
+   "case_id": "r225",
+   "jd_id": "jd50",
+   "sector": "healthcare",
+   "chunk_id": "jd50#724e9658bd21f25fc50961bb",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "R or Python for statistics",
+   "type": "lexical",
+   "relevant": [
+    "g24-b06",
+    "g8-b01"
+   ]
+  },
+  {
+   "case_id": "r226",
+   "jd_id": "jd50",
+   "sector": "healthcare",
+   "chunk_id": "jd50#49200a454302ad48377cadc1",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "Design and analysis of randomized controlled trials",
+   "type": "lexical",
+   "relevant": [
+    "g24-b01"
+   ]
+  },
+  {
+   "case_id": "r227",
+   "jd_id": "jd50",
+   "sector": "healthcare",
+   "chunk_id": "jd50#8051c6b73b3ae0bf57cd3669",
+   "clause_index": 15,
+   "is_required": true,
+   "label": "Healthcare claims and EHR data",
+   "type": "lexical",
+   "relevant": [
+    "g24-b06",
+    "g8-b02"
+   ]
+  },
+  {
+   "case_id": "r228",
+   "jd_id": "jd51",
+   "sector": "education",
+   "chunk_id": "jd51#a80e550657d71fdfa4cf86d0",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Designs playful learning experiences",
+   "type": "mixed",
+   "relevant": [
+    "g25-b01"
+   ]
+  },
+  {
+   "case_id": "r229",
+   "jd_id": "jd51",
+   "sector": "education",
+   "chunk_id": "jd51#db9d221858836df551c78b91",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Mentors other designers",
+   "type": "semantic",
+   "relevant": [
+    "g25-b04"
+   ]
+  },
+  {
+   "case_id": "r230",
+   "jd_id": "jd51",
+   "sector": "education",
+   "chunk_id": "jd51#d1f9414a941f74968ae3f162",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Extends the design language with artists",
+   "type": "mixed",
+   "relevant": [
+    "g25-b05"
+   ]
+  },
+  {
+   "case_id": "r231",
+   "jd_id": "jd51",
+   "sector": "education",
+   "chunk_id": "jd51#0317c9b10ced440a378d6601",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Partners with engineers and PMs on what to build",
+   "type": "semantic",
+   "relevant": [
+    "g25-b07"
+   ]
+  },
+  {
+   "case_id": "r232",
+   "jd_id": "jd51",
+   "sector": "education",
+   "chunk_id": "jd51#77bb33e26a1f4290fd3a4243",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Builds high-fidelity prototypes fast",
+   "type": "lexical",
+   "relevant": [
+    "g25-b02"
+   ]
+  },
+  {
+   "case_id": "r233",
+   "jd_id": "jd51",
+   "sector": "education",
+   "chunk_id": "jd51#da18d69501206999607c8e5e",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Uses AI and LLMs to explore ideas",
+   "type": "mixed",
+   "relevant": [
+    "g25-b06"
+   ]
+  },
+  {
+   "case_id": "r234",
+   "jd_id": "jd51",
+   "sector": "education",
+   "chunk_id": "jd51#c954563cb2099ff59762bde6",
+   "clause_index": 16,
+   "is_required": true,
+   "label": "Motion and animation for interfaces",
+   "type": "lexical",
+   "relevant": [
+    "g25-b03"
+   ]
+  },
+  {
+   "case_id": "r235",
+   "jd_id": "jd52",
+   "sector": "education",
+   "chunk_id": "jd52#6ab0394df51224c131af897d",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Builds and maintains backend services",
+   "type": "mixed",
+   "relevant": [
+    "c1-b05",
+    "g7-b07"
+   ]
+  },
+  {
+   "case_id": "r236",
+   "jd_id": "jd52",
+   "sector": "education",
+   "chunk_id": "jd52#d4cfefe9d8b16d56956700b7",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Java, Python or Kotlin",
+   "type": "lexical",
+   "relevant": [
+    "c1-b02",
+    "c1-b05"
+   ]
+  },
+  {
+   "case_id": "r237",
+   "jd_id": "jd52",
+   "sector": "education",
+   "chunk_id": "jd52#dcc3a5cf8a19550d154e9bf2",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "High-traffic APIs on public cloud",
+   "type": "mixed",
+   "relevant": [
+    "c1-b04",
+    "c1-b05"
+   ]
+  },
+  {
+   "case_id": "r238",
+   "jd_id": "jd52",
+   "sector": "education",
+   "chunk_id": "jd52#7d79fa7ceac356eae3a5eec9",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "OpenTelemetry, Grafana, Prometheus",
+   "type": "lexical",
+   "relevant": [
+    "c3-b05"
+   ]
+  },
+  {
+   "case_id": "r239",
+   "jd_id": "jd53",
+   "sector": "education",
+   "chunk_id": "jd53#66ddab74ce80e6cb16bd7469",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "LLM-powered product features",
+   "type": "mixed",
+   "relevant": [
+    "g7-b06"
+   ]
+  },
+  {
+   "case_id": "r240",
+   "jd_id": "jd54",
+   "sector": "education",
+   "chunk_id": "jd54#77d337e29fc18d2096ca3299",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Publishes content and builds landing pages",
+   "type": "mixed",
+   "relevant": [
+    "g26-b01"
+   ]
+  },
+  {
+   "case_id": "r241",
+   "jd_id": "jd54",
+   "sector": "education",
+   "chunk_id": "jd54#e0d604c70122b2fcb26cbffb",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "SEO and AEO strategy",
+   "type": "lexical",
+   "relevant": [
+    "g26-b08",
+    "g16-b01",
+    "g16-b04"
+   ]
+  },
+  {
+   "case_id": "r242",
+   "jd_id": "jd54",
+   "sector": "education",
+   "chunk_id": "jd54#e6179d63da2a9801f5b6893d",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Manages web agencies from scoping to deployment",
+   "type": "mixed",
+   "relevant": [
+    "g26-b07"
+   ]
+  },
+  {
+   "case_id": "r243",
+   "jd_id": "jd54",
+   "sector": "education",
+   "chunk_id": "jd54#3dcd836d5192897af1856439",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Paid campaigns on LinkedIn and Google",
+   "type": "lexical",
+   "relevant": [
+    "g26-b02"
+   ]
+  },
+  {
+   "case_id": "r244",
+   "jd_id": "jd54",
+   "sector": "education",
+   "chunk_id": "jd54#0bb01614321d3dfd36b3704f",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Digital ABM program with a media agency",
+   "type": "lexical",
+   "relevant": [
+    "g26-b05"
+   ]
+  },
+  {
+   "case_id": "r245",
+   "jd_id": "jd54",
+   "sector": "education",
+   "chunk_id": "jd54#8c0c3a9794cd66fcf4fc0a1b",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "A/B tests in VWO for conversion",
+   "type": "lexical",
+   "relevant": [
+    "g26-b03"
+   ]
+  },
+  {
+   "case_id": "r246",
+   "jd_id": "jd54",
+   "sector": "education",
+   "chunk_id": "jd54#7b7f244bfa9ad1334b6f9ccb",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Reports performance with Salesforce and analytics",
+   "type": "mixed",
+   "relevant": [
+    "g26-b06"
+   ]
+  },
+  {
+   "case_id": "r247",
+   "jd_id": "jd54",
+   "sector": "education",
+   "chunk_id": "jd54#fe3168dc0891d2237fd794c2",
+   "clause_index": 15,
+   "is_required": true,
+   "label": "Front-end edits and tag manager pixels",
+   "type": "lexical",
+   "relevant": [
+    "g26-b04"
+   ]
+  },
+  {
+   "case_id": "r248",
+   "jd_id": "jd54",
+   "sector": "education",
+   "chunk_id": "jd54#2316f07de0e93550b7400b2b",
+   "clause_index": 16,
+   "is_required": true,
+   "label": "Headless CMS workflows",
+   "type": "lexical",
+   "relevant": [
+    "g26-b01"
+   ]
+  },
+  {
+   "case_id": "r249",
+   "jd_id": "jd55",
+   "sector": "education",
+   "chunk_id": "jd55#06552b41728c1d11d91a6a60",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Owns renewals for a revenue portfolio",
+   "type": "mixed",
+   "relevant": [
+    "g27-b05",
+    "g27-b06"
+   ]
+  },
+  {
+   "case_id": "r250",
+   "jd_id": "jd55",
+   "sector": "education",
+   "chunk_id": "jd55#423d500fe9ae21782ae4c857",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Expands revenue through upsells",
+   "type": "mixed",
+   "relevant": [
+    "g27-b05"
+   ]
+  },
+  {
+   "case_id": "r251",
+   "jd_id": "jd55",
+   "sector": "education",
+   "chunk_id": "jd55#2f3de2873071480fc5b9da16",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Leads account planning with executives",
+   "type": "semantic",
+   "relevant": [
+    "g27-b05"
+   ]
+  },
+  {
+   "case_id": "r252",
+   "jd_id": "jd55",
+   "sector": "education",
+   "chunk_id": "jd55#eadbe0852b6e0fab2ab42dee",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Champions the customer voice internally",
+   "type": "semantic",
+   "relevant": [
+    "g23-b03"
+   ]
+  },
+  {
+   "case_id": "r253",
+   "jd_id": "jd55",
+   "sector": "education",
+   "chunk_id": "jd55#8c7927a1107d6bbcf2e1067e",
+   "clause_index": 15,
+   "is_required": true,
+   "label": "Account management or enterprise sales experience",
+   "type": "mixed",
+   "relevant": [
+    "g27-b01",
+    "g21-b08",
+    "g23-b01"
+   ]
+  },
+  {
+   "case_id": "r254",
+   "jd_id": "jd55",
+   "sector": "education",
+   "chunk_id": "jd55#c0ad2459cf22d91cd663d28c",
+   "clause_index": 17,
+   "is_required": true,
+   "label": "Manages budgets and profitability",
+   "type": "semantic",
+   "relevant": [
+    "g27-b06"
+   ]
+  },
+  {
+   "case_id": "r255",
+   "jd_id": "jd56",
+   "sector": "logistics",
+   "chunk_id": "jd56#ca995657b61c5a5e328c2c7e",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Finds good-fit clients with an SDR team",
+   "type": "mixed",
+   "relevant": [
+    "g27-b02"
+   ]
+  },
+  {
+   "case_id": "r256",
+   "jd_id": "jd56",
+   "sector": "logistics",
+   "chunk_id": "jd56#cb2554cc3d4500c21c8a2699",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Consults on clients' supply chain needs",
+   "type": "mixed",
+   "relevant": [
+    "g27-b03"
+   ]
+  },
+  {
+   "case_id": "r257",
+   "jd_id": "jd56",
+   "sector": "logistics",
+   "chunk_id": "jd56#f9243e9d2de5c229e02048d9",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Leads customer onboarding",
+   "type": "mixed",
+   "relevant": [
+    "g27-b04"
+   ]
+  },
+  {
+   "case_id": "r258",
+   "jd_id": "jd56",
+   "sector": "logistics",
+   "chunk_id": "jd56#b111ec7c9ef3ef93f048d3f2",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Freight forwarding sales experience",
+   "type": "lexical",
+   "relevant": [
+    "g27-b01"
+   ]
+  },
+  {
+   "case_id": "r259",
+   "jd_id": "jd56",
+   "sector": "logistics",
+   "chunk_id": "jd56#869acf1fcb05108b768da6c8",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Cold-calls prospects",
+   "type": "lexical",
+   "relevant": [
+    "g27-b02",
+    "g21-b03"
+   ]
+  },
+  {
+   "case_id": "r260",
+   "jd_id": "jd56",
+   "sector": "logistics",
+   "chunk_id": "jd56#d33492f02c4606ee0abda7d8",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "Fluent English and Italian",
+   "type": "lexical",
+   "relevant": [
+    "g27-b08"
+   ]
+  },
+  {
+   "case_id": "r261",
+   "jd_id": "jd57",
+   "sector": "logistics",
+   "chunk_id": "jd57#1a0fe630db7f32b1a54280f1",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Makes sure shipments move on time",
+   "type": "semantic",
+   "relevant": [
+    "g28-b01"
+   ]
+  },
+  {
+   "case_id": "r262",
+   "jd_id": "jd57",
+   "sector": "logistics",
+   "chunk_id": "jd57#87aad04ffb47322327e8f289",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Follows and builds SOPs",
+   "type": "lexical",
+   "relevant": [
+    "g28-b04"
+   ]
+  },
+  {
+   "case_id": "r263",
+   "jd_id": "jd57",
+   "sector": "logistics",
+   "chunk_id": "jd57#0f4a96ab8de06b606488f098",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Handles internal and external escalations",
+   "type": "mixed",
+   "relevant": [
+    "g28-b03"
+   ]
+  },
+  {
+   "case_id": "r264",
+   "jd_id": "jd57",
+   "sector": "logistics",
+   "chunk_id": "jd57#4f7edf3964bce00224e313c8",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Moves import and export freight end to end",
+   "type": "mixed",
+   "relevant": [
+    "g28-b01"
+   ]
+  },
+  {
+   "case_id": "r265",
+   "jd_id": "jd57",
+   "sector": "logistics",
+   "chunk_id": "jd57#67a923400152ef3b7769245e",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Logistics or supply chain degree",
+   "type": "mixed",
+   "relevant": [
+    "g28-b06"
+   ]
+  },
+  {
+   "case_id": "r266",
+   "jd_id": "jd57",
+   "sector": "logistics",
+   "chunk_id": "jd57#c39a94c5ad7bf0643eee0a01",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Ocean freight operations experience",
+   "type": "lexical",
+   "relevant": [
+    "g28-b01",
+    "g13-b07"
+   ]
+  },
+  {
+   "case_id": "r267",
+   "jd_id": "jd57",
+   "sector": "logistics",
+   "chunk_id": "jd57#e183554fe9e362fea6702891",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Port and terminal software",
+   "type": "mixed",
+   "relevant": [
+    "g28-b05"
+   ]
+  },
+  {
+   "case_id": "r268",
+   "jd_id": "jd57",
+   "sector": "logistics",
+   "chunk_id": "jd57#0cb8270ba3470810700744d3",
+   "clause_index": 21,
+   "is_required": true,
+   "label": "Compliance-first attitude",
+   "type": "lexical",
+   "relevant": [
+    "g28-b07"
+   ]
+  },
+  {
+   "case_id": "r269",
+   "jd_id": "jd58",
+   "sector": "logistics",
+   "chunk_id": "jd58#d5fd24e3dace0bc8046a0885",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Navigates customs regulations",
+   "type": "mixed",
+   "relevant": [
+    "g28-b02",
+    "g13-b07"
+   ]
+  },
+  {
+   "case_id": "r270",
+   "jd_id": "jd58",
+   "sector": "logistics",
+   "chunk_id": "jd58#31349a9a4d98acf554fa3268",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Manages documents for customs clearance",
+   "type": "mixed",
+   "relevant": [
+    "g28-b02"
+   ]
+  },
+  {
+   "case_id": "r271",
+   "jd_id": "jd58",
+   "sector": "logistics",
+   "chunk_id": "jd58#aca442acfa8f0fc85ff0c59e",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Follows and improves SOPs",
+   "type": "mixed",
+   "relevant": [
+    "g28-b04"
+   ]
+  },
+  {
+   "case_id": "r272",
+   "jd_id": "jd58",
+   "sector": "logistics",
+   "chunk_id": "jd58#92b6012fcc12e205ae9a68d6",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Business or supply chain degree",
+   "type": "mixed",
+   "relevant": [
+    "g28-b06"
+   ]
+  },
+  {
+   "case_id": "r273",
+   "jd_id": "jd58",
+   "sector": "logistics",
+   "chunk_id": "jd58#a43a8cf9f209dd1ee7c5864d",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Compliance-first mindset",
+   "type": "lexical",
+   "relevant": [
+    "g28-b07"
+   ]
+  },
+  {
+   "case_id": "r274",
+   "jd_id": "jd59",
+   "sector": "logistics",
+   "chunk_id": "jd59#5c4936f58813744d6662769e",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Closes new customers and upsells existing ones",
+   "type": "mixed",
+   "relevant": [
+    "g27-b01",
+    "g27-b05"
+   ]
+  },
+  {
+   "case_id": "r275",
+   "jd_id": "jd59",
+   "sector": "logistics",
+   "chunk_id": "jd59#07f1512bcf103eac22bd46e4",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Consults on supply chain needs",
+   "type": "mixed",
+   "relevant": [
+    "g27-b03"
+   ]
+  },
+  {
+   "case_id": "r276",
+   "jd_id": "jd59",
+   "sector": "logistics",
+   "chunk_id": "jd59#2ee30cd591adb98a7f98b423",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Runs monthly and quarterly business reviews",
+   "type": "mixed",
+   "relevant": [
+    "g27-b05",
+    "g17-b07"
+   ]
+  },
+  {
+   "case_id": "r277",
+   "jd_id": "jd59",
+   "sector": "logistics",
+   "chunk_id": "jd59#51e32c50758badb52662f929",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Leads onboarding with internal teams",
+   "type": "mixed",
+   "relevant": [
+    "g27-b04"
+   ]
+  },
+  {
+   "case_id": "r278",
+   "jd_id": "jd59",
+   "sector": "logistics",
+   "chunk_id": "jd59#111e688152db45a8fa30916e",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "5+ years in freight forwarding or logistics",
+   "type": "mixed",
+   "relevant": [
+    "g27-b01",
+    "g17-b01"
+   ]
+  },
+  {
+   "case_id": "r279",
+   "jd_id": "jd59",
+   "sector": "logistics",
+   "chunk_id": "jd59#1169a292137385f16fde0ea0",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Full-cycle quota-carrying sales",
+   "type": "mixed",
+   "relevant": [
+    "g27-b01",
+    "g21-b05"
+   ]
+  },
+  {
+   "case_id": "r280",
+   "jd_id": "jd60",
+   "sector": "logistics",
+   "chunk_id": "jd60#f90f6711311c338f7957ced3",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Owns deals from prospecting to close",
+   "type": "mixed",
+   "relevant": [
+    "g21-b08",
+    "g27-b01"
+   ]
+  },
+  {
+   "case_id": "r281",
+   "jd_id": "jd60",
+   "sector": "logistics",
+   "chunk_id": "jd60#0af5cd2a5873c492f2b5a1c3",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Strategic outbound prospecting",
+   "type": "mixed",
+   "relevant": [
+    "g21-b03",
+    "g27-b02"
+   ]
+  },
+  {
+   "case_id": "r282",
+   "jd_id": "jd60",
+   "sector": "logistics",
+   "chunk_id": "jd60#49556cac53df7ffc25b87071",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Salesforce and pipeline methodology",
+   "type": "lexical",
+   "relevant": [
+    "g27-b07",
+    "g21-b06"
+   ]
+  },
+  {
+   "case_id": "r283",
+   "jd_id": "jd61",
+   "sector": "logistics",
+   "chunk_id": "jd61#c15d9c11752684f1fa5964c5",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Generates pipeline through outbound prospecting",
+   "type": "mixed",
+   "relevant": [
+    "g27-b02",
+    "g21-b06"
+   ]
+  },
+  {
+   "case_id": "r284",
+   "jd_id": "jd61",
+   "sector": "logistics",
+   "chunk_id": "jd61#7b3eb87088ac6ac4663d9870",
+   "clause_index": 12,
+   "is_required": true,
+   "label": "Consistent quota achievement",
+   "type": "mixed",
+   "relevant": [
+    "g27-b01",
+    "g21-b01"
+   ]
+  },
+  {
+   "case_id": "r285",
+   "jd_id": "jd61",
+   "sector": "logistics",
+   "chunk_id": "jd61#8223a210bf885c66b8900d89",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "High-volume cold calling",
+   "type": "lexical",
+   "relevant": [
+    "g27-b02",
+    "g21-b03"
+   ]
+  },
+  {
+   "case_id": "r286",
+   "jd_id": "jd61",
+   "sector": "logistics",
+   "chunk_id": "jd61#f17fbe4fc10d60ee569b7efe",
+   "clause_index": 17,
+   "is_required": true,
+   "label": "Salesforce familiarity",
+   "type": "lexical",
+   "relevant": [
+    "g27-b07",
+    "g21-b06"
+   ]
+  },
+  {
+   "case_id": "r287",
+   "jd_id": "jd62",
+   "sector": "logistics",
+   "chunk_id": "jd62#1f0cde7c8c87013e72f2ba1d",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Refines request intake and prioritization",
+   "type": "mixed",
+   "relevant": [
+    "g29-b05"
+   ]
+  },
+  {
+   "case_id": "r288",
+   "jd_id": "jd62",
+   "sector": "logistics",
+   "chunk_id": "jd62#49c16cb74ea691632a0d9409",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Fixes reps' day-to-day pain points",
+   "type": "semantic",
+   "relevant": [
+    "g29-b03"
+   ]
+  },
+  {
+   "case_id": "r289",
+   "jd_id": "jd62",
+   "sector": "logistics",
+   "chunk_id": "jd62#cda1af30e1a38db0ab5d8a6e",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "6-8 years in sales operations",
+   "type": "lexical",
+   "relevant": [
+    "g29-b01"
+   ]
+  },
+  {
+   "case_id": "r290",
+   "jd_id": "jd62",
+   "sector": "logistics",
+   "chunk_id": "jd62#16a81c7b367b2e89f1ec0e4f",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Salesforce and sales tech stack",
+   "type": "lexical",
+   "relevant": [
+    "g29-b02"
+   ]
+  },
+  {
+   "case_id": "r291",
+   "jd_id": "jd62",
+   "sector": "logistics",
+   "chunk_id": "jd62#63691cf5d251f29a2af52cb0",
+   "clause_index": 16,
+   "is_required": true,
+   "label": "Lead-to-cash systems and processes",
+   "type": "lexical",
+   "relevant": [
+    "g29-b04"
+   ]
+  },
+  {
+   "case_id": "r292",
+   "jd_id": "jd62",
+   "sector": "logistics",
+   "chunk_id": "jd62#2e819c48f4445d4c255055e5",
+   "clause_index": 18,
+   "is_required": true,
+   "label": "Rolls out new workflows to large sales teams",
+   "type": "mixed",
+   "relevant": [
+    "g29-b03"
+   ]
+  },
+  {
+   "case_id": "r293",
+   "jd_id": "jd62",
+   "sector": "logistics",
+   "chunk_id": "jd62#92ba4c375a988d26701c9f48",
+   "clause_index": 22,
+   "is_required": true,
+   "label": "Salesforce CPQ",
+   "type": "lexical",
+   "relevant": [
+    "g29-b02"
+   ]
+  },
+  {
+   "case_id": "r294",
+   "jd_id": "jd62",
+   "sector": "logistics",
+   "chunk_id": "jd62#5996415910a70bb88053d061",
+   "clause_index": 21,
+   "is_required": true,
+   "label": "Six Sigma practices",
+   "type": "lexical",
+   "relevant": [
+    "g29-b07"
+   ]
+  },
+  {
+   "case_id": "r295",
+   "jd_id": "jd63",
+   "sector": "hospitality",
+   "chunk_id": "jd63#0438c063cd4c5b59909d9f72",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Multi-state sales and use tax compliance",
+   "type": "lexical",
+   "relevant": [
+    "g30-b01"
+   ]
+  },
+  {
+   "case_id": "r296",
+   "jd_id": "jd63",
+   "sector": "hospitality",
+   "chunk_id": "jd63#cadf7a92f9a1f1d4c79596f7",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Income tax returns and tax provision",
+   "type": "mixed",
+   "relevant": [
+    "g30-b02"
+   ]
+  },
+  {
+   "case_id": "r297",
+   "jd_id": "jd63",
+   "sector": "hospitality",
+   "chunk_id": "jd63#8f0f267296691a74f4c519e7",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Manages tax audits",
+   "type": "mixed",
+   "relevant": [
+    "g30-b03"
+   ]
+  },
+  {
+   "case_id": "r298",
+   "jd_id": "jd63",
+   "sector": "hospitality",
+   "chunk_id": "jd63#d071f57d8c01899b2d3eb99d",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Updates tax engine rules for delivery partners",
+   "type": "mixed",
+   "relevant": [
+    "g30-b04"
+   ]
+  },
+  {
+   "case_id": "r299",
+   "jd_id": "jd63",
+   "sector": "hospitality",
+   "chunk_id": "jd63#1424d423cfea775110aef008",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Monthly reconciliations and accruals",
+   "type": "mixed",
+   "relevant": [
+    "g30-b05",
+    "c5-b02"
+   ]
+  },
+  {
+   "case_id": "r300",
+   "jd_id": "jd63",
+   "sector": "hospitality",
+   "chunk_id": "jd63#1f53862c08467b9a1028bf61",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Accounting degree, CPA or Master's in Tax",
+   "type": "lexical",
+   "relevant": [
+    "g30-b06",
+    "c5-b10"
+   ]
+  },
+  {
+   "case_id": "r301",
+   "jd_id": "jd63",
+   "sector": "hospitality",
+   "chunk_id": "jd63#d34bee58ecd07b2c9273a4de",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "ASC 740 and multi-state sales tax",
+   "type": "lexical",
+   "relevant": [
+    "g30-b02",
+    "g30-b01"
+   ]
+  },
+  {
+   "case_id": "r302",
+   "jd_id": "jd63",
+   "sector": "hospitality",
+   "chunk_id": "jd63#006cd17bd32a7d4fe2f855db",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "Avalara or Vertex",
+   "type": "lexical",
+   "relevant": [
+    "g30-b04"
+   ]
+  },
+  {
+   "case_id": "r303",
+   "jd_id": "jd64",
+   "sector": "hospitality",
+   "chunk_id": "jd64#020fce15504ffaa957292847",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Owns the loss prevention program to reduce shrink",
+   "type": "lexical",
+   "relevant": [
+    "g31-b01"
+   ]
+  },
+  {
+   "case_id": "r304",
+   "jd_id": "jd64",
+   "sector": "hospitality",
+   "chunk_id": "jd64#3b9a6254124a09fc358c57f0",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Investigates theft and fraud",
+   "type": "mixed",
+   "relevant": [
+    "g31-b02"
+   ]
+  },
+  {
+   "case_id": "r305",
+   "jd_id": "jd64",
+   "sector": "hospitality",
+   "chunk_id": "jd64#927c22903d992af38eab4030",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Physical security standards",
+   "type": "mixed",
+   "relevant": [
+    "g31-b03"
+   ]
+  },
+  {
+   "case_id": "r306",
+   "jd_id": "jd64",
+   "sector": "hospitality",
+   "chunk_id": "jd64#d74ed4adf67691345a69b7fb",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Crisis response and business continuity plans",
+   "type": "lexical",
+   "relevant": [
+    "g31-b04"
+   ]
+  },
+  {
+   "case_id": "r307",
+   "jd_id": "jd64",
+   "sector": "hospitality",
+   "chunk_id": "jd64#c09b671efdc9fc2f8e32ec23",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Incident reporting and trend dashboards",
+   "type": "mixed",
+   "relevant": [
+    "g31-b06"
+   ]
+  },
+  {
+   "case_id": "r308",
+   "jd_id": "jd64",
+   "sector": "hospitality",
+   "chunk_id": "jd64#6fe8070281f69f91bc0fc0c7",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Camera and exception-based reporting systems",
+   "type": "lexical",
+   "relevant": [
+    "g31-b02"
+   ]
+  },
+  {
+   "case_id": "r309",
+   "jd_id": "jd64",
+   "sector": "hospitality",
+   "chunk_id": "jd64#87a03e9bb27ffa7984d398cb",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Manages security and guard vendors",
+   "type": "mixed",
+   "relevant": [
+    "g31-b05"
+   ]
+  },
+  {
+   "case_id": "r310",
+   "jd_id": "jd64",
+   "sector": "hospitality",
+   "chunk_id": "jd64#eb40560650fc871ac36234df",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "CPP or similar certification",
+   "type": "lexical",
+   "relevant": [
+    "g31-b07"
+   ]
+  },
+  {
+   "case_id": "r311",
+   "jd_id": "jd65",
+   "sector": "hospitality",
+   "chunk_id": "jd65#103be160c7dbcb690a28ccee",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Owns a consumer loyalty program",
+   "type": "mixed",
+   "relevant": [
+    "g32-b01"
+   ]
+  },
+  {
+   "case_id": "r312",
+   "jd_id": "jd65",
+   "sector": "hospitality",
+   "chunk_id": "jd65#3a3b6000103d4a3df1ff8416",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Manages and develops a team",
+   "type": "semantic",
+   "relevant": [
+    "g32-b02"
+   ]
+  },
+  {
+   "case_id": "r313",
+   "jd_id": "jd65",
+   "sector": "hospitality",
+   "chunk_id": "jd65#efb7b5efe39376c1b7e91644",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "SQL, BI and experimentation",
+   "type": "mixed",
+   "relevant": [
+    "g32-b03"
+   ]
+  },
+  {
+   "case_id": "r314",
+   "jd_id": "jd65",
+   "sector": "hospitality",
+   "chunk_id": "jd65#a3b27a52d5f1717942c17f68",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Program economics and P&L impact",
+   "type": "mixed",
+   "relevant": [
+    "g32-b04"
+   ]
+  },
+  {
+   "case_id": "r315",
+   "jd_id": "jd65",
+   "sector": "hospitality",
+   "chunk_id": "jd65#b1df772f9add7a64bb0d39b1",
+   "clause_index": 8,
+   "is_required": false,
+   "label": "Braze, Hightouch or similar CRM platforms",
+   "type": "lexical",
+   "relevant": [
+    "g32-b05"
+   ]
+  },
+  {
+   "case_id": "r316",
+   "jd_id": "jd65",
+   "sector": "hospitality",
+   "chunk_id": "jd65#f336e28e778b6fb591009af5",
+   "clause_index": 9,
+   "is_required": false,
+   "label": "Snowflake and the modern data stack",
+   "type": "lexical",
+   "relevant": [
+    "g32-b05"
+   ]
+  },
+  {
+   "case_id": "r317",
+   "jd_id": "jd65",
+   "sector": "hospitality",
+   "chunk_id": "jd65#f7ef2d05c59272e2b238da19",
+   "clause_index": 10,
+   "is_required": false,
+   "label": "Next best offer decisioning",
+   "type": "lexical",
+   "relevant": [
+    "g32-b06"
+   ]
+  },
+  {
+   "case_id": "r318",
+   "jd_id": "jd66",
+   "sector": "hospitality",
+   "chunk_id": "jd66#e3d8089447f534f29c67523c",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Makes coffee and serves customers warmly",
+   "type": "semantic",
+   "relevant": [
+    "g33-b01"
+   ]
+  },
+  {
+   "case_id": "r319",
+   "jd_id": "jd66",
+   "sector": "hospitality",
+   "chunk_id": "jd66#a513ab39321740e6bc87a692",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Helps train new employees",
+   "type": "mixed",
+   "relevant": [
+    "g33-b03"
+   ]
+  },
+  {
+   "case_id": "r320",
+   "jd_id": "jd66",
+   "sector": "hospitality",
+   "chunk_id": "jd66#be215a05ea35f67fab9ce12d",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Opens and closes as key holder",
+   "type": "lexical",
+   "relevant": [
+    "g33-b02"
+   ]
+  },
+  {
+   "case_id": "r321",
+   "jd_id": "jd66",
+   "sector": "hospitality",
+   "chunk_id": "jd66#e9b4452c0a5f3d446358c1d2",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Handles minor customer issues",
+   "type": "semantic",
+   "relevant": [
+    "g33-b04"
+   ]
+  },
+  {
+   "case_id": "r322",
+   "jd_id": "jd66",
+   "sector": "hospitality",
+   "chunk_id": "jd66#6e28656e2e026f82241b6afc",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Runs local initiatives with marketing",
+   "type": "mixed",
+   "relevant": [
+    "g33-b05"
+   ]
+  },
+  {
+   "case_id": "r323",
+   "jd_id": "jd66",
+   "sector": "hospitality",
+   "chunk_id": "jd66#bd4595770695918ca9331516",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Customer service or hospitality experience",
+   "type": "semantic",
+   "relevant": [
+    "g33-b01",
+    "g34-b07"
+   ]
+  },
+  {
+   "case_id": "r324",
+   "jd_id": "jd67",
+   "sector": "hospitality",
+   "chunk_id": "jd67#379ee8f34167c7a6d79098ae",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Makes coffee and serves customers warmly",
+   "type": "semantic",
+   "relevant": [
+    "g33-b01"
+   ]
+  },
+  {
+   "case_id": "r325",
+   "jd_id": "jd67",
+   "sector": "hospitality",
+   "chunk_id": "jd67#b7304145187c1bd738ce5acc",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Helps train new employees",
+   "type": "mixed",
+   "relevant": [
+    "g33-b03"
+   ]
+  },
+  {
+   "case_id": "r326",
+   "jd_id": "jd67",
+   "sector": "hospitality",
+   "chunk_id": "jd67#8f723239985a878c231e5f70",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Opens and closes as key holder",
+   "type": "lexical",
+   "relevant": [
+    "g33-b02"
+   ]
+  },
+  {
+   "case_id": "r327",
+   "jd_id": "jd67",
+   "sector": "hospitality",
+   "chunk_id": "jd67#2cf27d95b20055658fc61d2e",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Handles minor customer issues",
+   "type": "semantic",
+   "relevant": [
+    "g33-b04"
+   ]
+  },
+  {
+   "case_id": "r328",
+   "jd_id": "jd68",
+   "sector": "hospitality",
+   "chunk_id": "jd68#a039a939b6b983af58d6044a",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Welcoming customer service",
+   "type": "semantic",
+   "relevant": [
+    "g33-b04",
+    "g33-b01"
+   ]
+  },
+  {
+   "case_id": "r329",
+   "jd_id": "jd68",
+   "sector": "hospitality",
+   "chunk_id": "jd68#1f9cec8b7ad6f1a8471853a3",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Works premium coffee equipment",
+   "type": "mixed",
+   "relevant": [
+    "g33-b01"
+   ]
+  },
+  {
+   "case_id": "r330",
+   "jd_id": "jd68",
+   "sector": "hospitality",
+   "chunk_id": "jd68#bf892556c0f31bac49caeda5",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Avoids food and beverage waste",
+   "type": "mixed",
+   "relevant": [
+    "g33-b07",
+    "g11-b05"
+   ]
+  },
+  {
+   "case_id": "r331",
+   "jd_id": "jd68",
+   "sector": "hospitality",
+   "chunk_id": "jd68#15357f78ae6c7b4af98bc2d1",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Health, safety and food safety standards",
+   "type": "mixed",
+   "relevant": [
+    "g33-b06",
+    "g11-b06"
+   ]
+  },
+  {
+   "case_id": "r332",
+   "jd_id": "jd68",
+   "sector": "hospitality",
+   "chunk_id": "jd68#978f013cff8444e616ccc296",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Weekend and holiday availability",
+   "type": "mixed",
+   "relevant": [
+    "g33-b08",
+    "g14-b08"
+   ]
+  },
+  {
+   "case_id": "r333",
+   "jd_id": "jd69",
+   "sector": "hospitality",
+   "chunk_id": "jd69#4c4716ed60b7440e6e817d65",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Owns assigned cases to resolution",
+   "type": "mixed",
+   "relevant": [
+    "g34-b02"
+   ]
+  },
+  {
+   "case_id": "r334",
+   "jd_id": "jd69",
+   "sector": "hospitality",
+   "chunk_id": "jd69#0bb58c602a49f1c22223ac50",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Handles larger case volume without losing quality",
+   "type": "mixed",
+   "relevant": [
+    "g34-b04"
+   ]
+  },
+  {
+   "case_id": "r335",
+   "jd_id": "jd69",
+   "sector": "hospitality",
+   "chunk_id": "jd69#1d835321b84f192bb96d03ce",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Documents best practices",
+   "type": "semantic",
+   "relevant": [
+    "g34-b05"
+   ]
+  },
+  {
+   "case_id": "r336",
+   "jd_id": "jd69",
+   "sector": "hospitality",
+   "chunk_id": "jd69#b0b152a422724e483801157a",
+   "clause_index": 15,
+   "is_required": true,
+   "label": "Supports less experienced teammates",
+   "type": "semantic",
+   "relevant": [
+    "g34-b05"
+   ]
+  },
+  {
+   "case_id": "r337",
+   "jd_id": "jd69",
+   "sector": "hospitality",
+   "chunk_id": "jd69#1b510314b509326a7c29ef38",
+   "clause_index": 20,
+   "is_required": true,
+   "label": "On-call for evening and weekend emergencies",
+   "type": "mixed",
+   "relevant": [
+    "g34-b03"
+   ]
+  },
+  {
+   "case_id": "r338",
+   "jd_id": "jd69",
+   "sector": "hospitality",
+   "chunk_id": "jd69#7aa2c4ae6cb993bf3572cb38",
+   "clause_index": 21,
+   "is_required": true,
+   "label": "Customer service experience, ideally hospitality",
+   "type": "mixed",
+   "relevant": [
+    "g34-b07",
+    "g34-b01"
+   ]
+  },
+  {
+   "case_id": "r339",
+   "jd_id": "jd69",
+   "sector": "hospitality",
+   "chunk_id": "jd69#2e46a5308d4692e412cdb1d4",
+   "clause_index": 34,
+   "is_required": true,
+   "label": "Familiar with CRM systems",
+   "type": "lexical",
+   "relevant": [
+    "g34-b08"
+   ]
+  },
+  {
+   "case_id": "r340",
+   "jd_id": "jd70",
+   "sector": "hospitality",
+   "chunk_id": "jd70#9d001a2d7b758e72b881a83d",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Owns assigned cases to resolution (French text)",
+   "type": "semantic",
+   "relevant": [
+    "g34-b02"
+   ]
+  },
+  {
+   "case_id": "r341",
+   "jd_id": "jd70",
+   "sector": "hospitality",
+   "chunk_id": "jd70#4e93e03c677df3339adf8836",
+   "clause_index": 16,
+   "is_required": true,
+   "label": "On-call for evening and weekend emergencies (French text)",
+   "type": "semantic",
+   "relevant": [
+    "g34-b03"
+   ]
+  },
+  {
+   "case_id": "r342",
+   "jd_id": "jd70",
+   "sector": "hospitality",
+   "chunk_id": "jd70#6fbc631b4cb6187d205ab29b",
+   "clause_index": 17,
+   "is_required": true,
+   "label": "Customer service experience, ideally hospitality (French text)",
+   "type": "semantic",
+   "relevant": [
+    "g34-b07",
+    "g34-b01"
+   ]
+  },
+  {
+   "case_id": "r343",
+   "jd_id": "jd70",
+   "sector": "hospitality",
+   "chunk_id": "jd70#66f5cb329db2f5900160b96b",
+   "clause_index": 27,
+   "is_required": true,
+   "label": "Familiar with CRM systems (French text)",
+   "type": "semantic",
+   "relevant": [
+    "g34-b08"
+   ]
+  },
+  {
+   "case_id": "r344",
+   "jd_id": "jd71",
+   "sector": "media",
+   "chunk_id": "jd71#50bb7236ea36f8a4d09618e2",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Edits scripts",
+   "type": "mixed",
+   "relevant": [
+    "g35-b02"
+   ]
+  },
+  {
+   "case_id": "r345",
+   "jd_id": "jd71",
+   "sector": "media",
+   "chunk_id": "jd71#2d4e3cd13e8a8d487b6697e2",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Gives notes at edit and rough-cut stages",
+   "type": "lexical",
+   "relevant": [
+    "g35-b02"
+   ]
+  },
+  {
+   "case_id": "r346",
+   "jd_id": "jd71",
+   "sector": "media",
+   "chunk_id": "jd71#25c2367376d0f39e8218652c",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Experiments with new video formats",
+   "type": "mixed",
+   "relevant": [
+    "g35-b04"
+   ]
+  },
+  {
+   "case_id": "r347",
+   "jd_id": "jd71",
+   "sector": "media",
+   "chunk_id": "jd71#167854cd66532b695fbcd324",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Manages a team of journalists and editors",
+   "type": "mixed",
+   "relevant": [
+    "g35-b01"
+   ]
+  },
+  {
+   "case_id": "r348",
+   "jd_id": "jd71",
+   "sector": "media",
+   "chunk_id": "jd71#8e1c715b3e03ef5e9e39cffd",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "8+ years producing digital news video",
+   "type": "mixed",
+   "relevant": [
+    "g35-b03",
+    "g12-b01"
+   ]
+  },
+  {
+   "case_id": "r349",
+   "jd_id": "jd71",
+   "sector": "media",
+   "chunk_id": "jd71#1fe44c7bc3452e82f7fde9e3",
+   "clause_index": 15,
+   "is_required": true,
+   "label": "Hands-on editing, shooting and field producing",
+   "type": "mixed",
+   "relevant": [
+    "g35-b03",
+    "g12-b01"
+   ]
+  },
+  {
+   "case_id": "r350",
+   "jd_id": "jd72",
+   "sector": "media",
+   "chunk_id": "jd72#e5e11a8937a5b229dc504638",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Builds new video formats",
+   "type": "semantic",
+   "relevant": [
+    "g35-b04"
+   ]
+  },
+  {
+   "case_id": "r351",
+   "jd_id": "jd72",
+   "sector": "media",
+   "chunk_id": "jd72#5d32e64af63eb12f035aa14d",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Manages video journalists",
+   "type": "mixed",
+   "relevant": [
+    "g35-b01"
+   ]
+  },
+  {
+   "case_id": "r352",
+   "jd_id": "jd72",
+   "sector": "media",
+   "chunk_id": "jd72#129ae9d466b4ee18d65da368",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Works closely with coverage desks",
+   "type": "semantic",
+   "relevant": [
+    "g12-b04"
+   ]
+  },
+  {
+   "case_id": "r353",
+   "jd_id": "jd72",
+   "sector": "media",
+   "chunk_id": "jd72#7886960f50fc1d6b65567f99",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Breaking news coverage",
+   "type": "mixed",
+   "relevant": [
+    "g12-b07"
+   ]
+  },
+  {
+   "case_id": "r354",
+   "jd_id": "jd72",
+   "sector": "media",
+   "chunk_id": "jd72#70d487cf12f58167e57d7a99",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Original footage, motion graphics and archival",
+   "type": "mixed",
+   "relevant": [
+    "g12-b02"
+   ]
+  },
+  {
+   "case_id": "r355",
+   "jd_id": "jd73",
+   "sector": "media",
+   "chunk_id": "jd73#d72a365141a07614e95f2c30",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Finds new platforms to distribute journalism",
+   "type": "semantic",
+   "relevant": [
+    "g16-b04"
+   ]
+  },
+  {
+   "case_id": "r356",
+   "jd_id": "jd73",
+   "sector": "media",
+   "chunk_id": "jd73#76815f2db9bbe15160e442b5",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Reports how the outlet appears in AI queries",
+   "type": "mixed",
+   "relevant": [
+    "g16-b04"
+   ]
+  },
+  {
+   "case_id": "r357",
+   "jd_id": "jd73",
+   "sector": "media",
+   "chunk_id": "jd73#dc4d8ec2e8cb23e1bfd3bf66",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Knows search and AI discovery",
+   "type": "mixed",
+   "relevant": [
+    "g16-b01",
+    "g16-b04"
+   ]
+  },
+  {
+   "case_id": "r358",
+   "jd_id": "jd74",
+   "sector": "media",
+   "chunk_id": "jd74#bcbccc4792338b063b315b9b",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Edits templated social cutdowns",
+   "type": "mixed",
+   "relevant": [
+    "g36-b06"
+   ]
+  },
+  {
+   "case_id": "r359",
+   "jd_id": "jd74",
+   "sector": "media",
+   "chunk_id": "jd74#526667ebda5f911ce2cffbca",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Preps and organizes footage for editors",
+   "type": "mixed",
+   "relevant": [
+    "g36-b06"
+   ]
+  },
+  {
+   "case_id": "r360",
+   "jd_id": "jd74",
+   "sector": "media",
+   "chunk_id": "jd74#06a2c491bbcb9f17dfc57460",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "Works in Adobe Premiere",
+   "type": "lexical",
+   "relevant": [
+    "g12-b02",
+    "g36-b02"
+   ]
+  },
+  {
+   "case_id": "r361",
+   "jd_id": "jd74",
+   "sector": "media",
+   "chunk_id": "jd74#6b1d1da902c2343ee24499d3",
+   "clause_index": 17,
+   "is_required": true,
+   "label": "Shares cuts on Frame.io and addresses notes",
+   "type": "lexical",
+   "relevant": [
+    "g36-b07"
+   ]
+  },
+  {
+   "case_id": "r362",
+   "jd_id": "jd74",
+   "sector": "media",
+   "chunk_id": "jd74#5088f7eb7092d9ddf7f41bfe",
+   "clause_index": 20,
+   "is_required": true,
+   "label": "2-3 years editing digital or social content",
+   "type": "mixed",
+   "relevant": [
+    "g36-b02",
+    "g12-b02"
+   ]
+  },
+  {
+   "case_id": "r363",
+   "jd_id": "jd75",
+   "sector": "media",
+   "chunk_id": "jd75#5172e8dcc4b0ce4eecb51270",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Directs studio and remote recording sessions",
+   "type": "mixed",
+   "relevant": [
+    "g35-b05"
+   ]
+  },
+  {
+   "case_id": "r364",
+   "jd_id": "jd75",
+   "sector": "media",
+   "chunk_id": "jd75#6c9e374dfb3a3407ebb47a1f",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Assembly edits and rough cuts",
+   "type": "mixed",
+   "relevant": [
+    "g35-b02"
+   ]
+  },
+  {
+   "case_id": "r365",
+   "jd_id": "jd75",
+   "sector": "media",
+   "chunk_id": "jd75#8dcca8aceec4e6feebbc8809",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Clips soundbites for social growth",
+   "type": "mixed",
+   "relevant": [
+    "g36-b01"
+   ]
+  },
+  {
+   "case_id": "r366",
+   "jd_id": "jd75",
+   "sector": "media",
+   "chunk_id": "jd75#82a05e976ce05f0a9b3b615d",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Video podcast or digital video journalism experience",
+   "type": "mixed",
+   "relevant": [
+    "g12-b03",
+    "g12-b01"
+   ]
+  },
+  {
+   "case_id": "r367",
+   "jd_id": "jd75",
+   "sector": "media",
+   "chunk_id": "jd75#6823bb412cce45ab3fd254ca",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "YouTube packaging and retention",
+   "type": "mixed",
+   "relevant": [
+    "g35-b07"
+   ]
+  },
+  {
+   "case_id": "r368",
+   "jd_id": "jd76",
+   "sector": "media",
+   "chunk_id": "jd76#cd2b278007be5e6a81d57a50",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Gives notes and signs off episodes",
+   "type": "semantic",
+   "relevant": [
+    "g35-b02"
+   ]
+  },
+  {
+   "case_id": "r369",
+   "jd_id": "jd76",
+   "sector": "media",
+   "chunk_id": "jd76#1ff859f66870a4bfd766e5fe",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Guest strategy and booking",
+   "type": "mixed",
+   "relevant": [
+    "g35-b05"
+   ]
+  },
+  {
+   "case_id": "r370",
+   "jd_id": "jd76",
+   "sector": "media",
+   "chunk_id": "jd76#103303fd2f62df3f2e887469",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Works with standards editors on fact-checking",
+   "type": "lexical",
+   "relevant": [
+    "g35-b08"
+   ]
+  },
+  {
+   "case_id": "r371",
+   "jd_id": "jd76",
+   "sector": "media",
+   "chunk_id": "jd76#2d7e09ab50f192f75eebf869",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Manages producers and video staff",
+   "type": "mixed",
+   "relevant": [
+    "g35-b01"
+   ]
+  },
+  {
+   "case_id": "r372",
+   "jd_id": "jd76",
+   "sector": "media",
+   "chunk_id": "jd76#08c693e4b979fa8f39e343a3",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Manages show budget and freelancer spend",
+   "type": "lexical",
+   "relevant": [
+    "g35-b06"
+   ]
+  },
+  {
+   "case_id": "r373",
+   "jd_id": "jd76",
+   "sector": "media",
+   "chunk_id": "jd76#5c8a988f73d47ce9c4159181",
+   "clause_index": 20,
+   "is_required": true,
+   "label": "YouTube and short-form publishing",
+   "type": "mixed",
+   "relevant": [
+    "g35-b07",
+    "g36-b01"
+   ]
+  },
+  {
+   "case_id": "r374",
+   "jd_id": "jd77",
+   "sector": "media",
+   "chunk_id": "jd77#14778a3d318d793267068116",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Finds viral videos across TikTok, Reels and Shorts",
+   "type": "mixed",
+   "relevant": [
+    "g36-b01"
+   ]
+  },
+  {
+   "case_id": "r375",
+   "jd_id": "jd77",
+   "sector": "media",
+   "chunk_id": "jd77#4f3338a982e8ab701652f01e",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Jumps on trends within hours",
+   "type": "lexical",
+   "relevant": [
+    "g36-b03"
+   ]
+  },
+  {
+   "case_id": "r376",
+   "jd_id": "jd77",
+   "sector": "media",
+   "chunk_id": "jd77#d358d789e2526fa8fbf4585c",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Revives library clips when they trend",
+   "type": "semantic",
+   "relevant": [
+    "g36-b03"
+   ]
+  },
+  {
+   "case_id": "r377",
+   "jd_id": "jd77",
+   "sector": "media",
+   "chunk_id": "jd77#fa04b6936610bdcb69849336",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Writes hooks, captions and on-screen text",
+   "type": "mixed",
+   "relevant": [
+    "g36-b02"
+   ]
+  },
+  {
+   "case_id": "r378",
+   "jd_id": "jd77",
+   "sector": "media",
+   "chunk_id": "jd77#97e0f3ecfa1bb17f7cf8518b",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Secures permissions and credits creators",
+   "type": "lexical",
+   "relevant": [
+    "g36-b04"
+   ]
+  },
+  {
+   "case_id": "r379",
+   "jd_id": "jd77",
+   "sector": "media",
+   "chunk_id": "jd77#b82e1de225a4911eaef7368e",
+   "clause_index": 16,
+   "is_required": true,
+   "label": "Edits in CapCut or Premiere Pro",
+   "type": "lexical",
+   "relevant": [
+    "g36-b02"
+   ]
+  },
+  {
+   "case_id": "r380",
+   "jd_id": "jd77",
+   "sector": "media",
+   "chunk_id": "jd77#674b672161bf4ed9a0219c99",
+   "clause_index": 19,
+   "is_required": true,
+   "label": "Reads watch time and completion analytics",
+   "type": "lexical",
+   "relevant": [
+    "g36-b05"
+   ]
+  },
+  {
+   "case_id": "r381",
+   "jd_id": "jd78",
+   "sector": "media",
+   "chunk_id": "jd78#1ed253ba876595c3b291224f",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Finds viral videos across TikTok, Reels and Shorts",
+   "type": "mixed",
+   "relevant": [
+    "g36-b01"
+   ]
+  },
+  {
+   "case_id": "r382",
+   "jd_id": "jd78",
+   "sector": "media",
+   "chunk_id": "jd78#91fc2714d9501ac3eaed33ba",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Secures permissions and credits creators",
+   "type": "lexical",
+   "relevant": [
+    "g36-b04"
+   ]
+  },
+  {
+   "case_id": "r383",
+   "jd_id": "jd78",
+   "sector": "media",
+   "chunk_id": "jd78#061efef1afc4a4f422b1b600",
+   "clause_index": 16,
+   "is_required": true,
+   "label": "Edits in CapCut or Premiere Pro",
+   "type": "lexical",
+   "relevant": [
+    "g36-b02"
+   ]
+  },
+  {
+   "case_id": "r384",
+   "jd_id": "jd79",
+   "sector": "media",
+   "chunk_id": "jd79#b8b34568c01211abd0baa19a",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Directs talent during shoots",
+   "type": "semantic",
+   "relevant": [
+    "g35-b05"
+   ]
+  },
+  {
+   "case_id": "r385",
+   "jd_id": "jd79",
+   "sector": "media",
+   "chunk_id": "jd79#9b5f5076cbcdf3ea9525690e",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Uses YouTube analytics for creative decisions",
+   "type": "mixed",
+   "relevant": [
+    "g35-b07"
+   ]
+  },
+  {
+   "case_id": "r386",
+   "jd_id": "jd79",
+   "sector": "media",
+   "chunk_id": "jd79#1a1c4dea5c21fc14e3365ec1",
+   "clause_index": 17,
+   "is_required": true,
+   "label": "Manages last-minute guest bookings",
+   "type": "mixed",
+   "relevant": [
+    "g35-b05"
+   ]
+  },
+  {
+   "case_id": "r387",
+   "jd_id": "jd80",
+   "sector": "manufacturing",
+   "chunk_id": "jd80#75211de77114d4d6d1cf2c0d",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Wires instrumentation and data acquisition",
+   "type": "lexical",
+   "relevant": [
+    "g37-b01"
+   ]
+  },
+  {
+   "case_id": "r388",
+   "jd_id": "jd80",
+   "sector": "manufacturing",
+   "chunk_id": "jd80#9c4b1c86996c1a7bd466e916",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Continuity checks with measuring instruments",
+   "type": "lexical",
+   "relevant": [
+    "g37-b02"
+   ]
+  },
+  {
+   "case_id": "r389",
+   "jd_id": "jd80",
+   "sector": "manufacturing",
+   "chunk_id": "jd80#3039bacc21029f218c6d2daf",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Writes work instructions",
+   "type": "mixed",
+   "relevant": [
+    "g37-b07",
+    "g14-b03"
+   ]
+  },
+  {
+   "case_id": "r390",
+   "jd_id": "jd80",
+   "sector": "manufacturing",
+   "chunk_id": "jd80#b37dd4af8668da06a34e40e7",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Installs conduit and cable tray",
+   "type": "lexical",
+   "relevant": [
+    "g37-b05"
+   ]
+  },
+  {
+   "case_id": "r391",
+   "jd_id": "jd80",
+   "sector": "manufacturing",
+   "chunk_id": "jd80#bd90e6dbc743ad5399d31f2e",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Builds Mil-C cable assemblies",
+   "type": "lexical",
+   "relevant": [
+    "g37-b02",
+    "g14-b01"
+   ]
+  },
+  {
+   "case_id": "r392",
+   "jd_id": "jd80",
+   "sector": "manufacturing",
+   "chunk_id": "jd80#60b264ba7e447dc8bc02baf7",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Troubleshoots 480VAC power equipment",
+   "type": "lexical",
+   "relevant": [
+    "g37-b05"
+   ]
+  },
+  {
+   "case_id": "r393",
+   "jd_id": "jd80",
+   "sector": "manufacturing",
+   "chunk_id": "jd80#e03bd938670e9e754e8b4e74",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "PLC-based manufacturing hardware",
+   "type": "lexical",
+   "relevant": [
+    "g37-b03"
+   ]
+  },
+  {
+   "case_id": "r394",
+   "jd_id": "jd80",
+   "sector": "manufacturing",
+   "chunk_id": "jd80#0c59a3b1f1b9622fb931dc38",
+   "clause_index": 30,
+   "is_required": true,
+   "label": "Works nights and weekends for launches",
+   "type": "mixed",
+   "relevant": [
+    "g37-b08",
+    "g14-b08"
+   ]
+  },
+  {
+   "case_id": "r395",
+   "jd_id": "jd81",
+   "sector": "manufacturing",
+   "chunk_id": "jd81#5ee67a467f09ad4ad50c9c03",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Commissions electromechanical production systems",
+   "type": "mixed",
+   "relevant": [
+    "g37-b06"
+   ]
+  },
+  {
+   "case_id": "r396",
+   "jd_id": "jd81",
+   "sector": "manufacturing",
+   "chunk_id": "jd81#5eda98c997afe7e9aa47b0b8",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Reads and redlines schematics",
+   "type": "mixed",
+   "relevant": [
+    "g37-b04",
+    "g14-b03"
+   ]
+  },
+  {
+   "case_id": "r397",
+   "jd_id": "jd81",
+   "sector": "manufacturing",
+   "chunk_id": "jd81#769c251f5ce97b42f927d49d",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Builds control panels to NFPA 79 and UL 508A",
+   "type": "lexical",
+   "relevant": [
+    "g37-b04"
+   ]
+  },
+  {
+   "case_id": "r398",
+   "jd_id": "jd81",
+   "sector": "manufacturing",
+   "chunk_id": "jd81#78e81ef8e43f73154c6e8601",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "PLC and HMI applications",
+   "type": "lexical",
+   "relevant": [
+    "g37-b03"
+   ]
+  },
+  {
+   "case_id": "r399",
+   "jd_id": "jd81",
+   "sector": "manufacturing",
+   "chunk_id": "jd81#abc0507c89e6b09b7b6d9d5f",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "5S principles",
+   "type": "lexical",
+   "relevant": [
+    "g37-b07"
+   ]
+  },
+  {
+   "case_id": "r400",
+   "jd_id": "jd81",
+   "sector": "manufacturing",
+   "chunk_id": "jd81#64df7da8c503476487a1b5cd",
+   "clause_index": 15,
+   "is_required": false,
+   "label": "Ladder logic programming",
+   "type": "lexical",
+   "relevant": [
+    "g37-b03"
+   ]
+  },
+  {
+   "case_id": "r401",
+   "jd_id": "jd81",
+   "sector": "manufacturing",
+   "chunk_id": "jd81#4ee4d89d3dd202d14f31df98",
+   "clause_index": 16,
+   "is_required": false,
+   "label": "EPLAN schematics",
+   "type": "lexical",
+   "relevant": [
+    "g37-b04"
+   ]
+  },
+  {
+   "case_id": "r402",
+   "jd_id": "jd81",
+   "sector": "manufacturing",
+   "chunk_id": "jd81#ec8cac5b0502b7990891813d",
+   "clause_index": 21,
+   "is_required": true,
+   "label": "Forklift certification",
+   "type": "lexical",
+   "relevant": [
+    "g37-b08"
+   ]
+  },
+  {
+   "case_id": "r403",
+   "jd_id": "jd82",
+   "sector": "manufacturing",
+   "chunk_id": "jd82#93dca3074e65c7a23f95ee80",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Thermal, humidity, salt fog and vibration tests",
+   "type": "lexical",
+   "relevant": [
+    "g38-b01"
+   ]
+  },
+  {
+   "case_id": "r404",
+   "jd_id": "jd82",
+   "sector": "manufacturing",
+   "chunk_id": "jd82#abfc542a647d1110fd5ec0ca",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Root-causes fleet returns",
+   "type": "mixed",
+   "relevant": [
+    "g38-b02",
+    "g14-b05"
+   ]
+  },
+  {
+   "case_id": "r405",
+   "jd_id": "jd82",
+   "sector": "manufacturing",
+   "chunk_id": "jd82#cbd51e27d06e1d2b013b49a1",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Improves the lab and returns process",
+   "type": "semantic",
+   "relevant": [
+    "g38-b04"
+   ]
+  },
+  {
+   "case_id": "r406",
+   "jd_id": "jd82",
+   "sector": "manufacturing",
+   "chunk_id": "jd82#7772e74f3b247ce448582ead",
+   "clause_index": 5,
+   "is_required": false,
+   "label": "Quality experience in manufacturing",
+   "type": "mixed",
+   "relevant": [
+    "g38-b05"
+   ]
+  },
+  {
+   "case_id": "r407",
+   "jd_id": "jd82",
+   "sector": "manufacturing",
+   "chunk_id": "jd82#9675c6e2bae035c12d8cc353",
+   "clause_index": 7,
+   "is_required": false,
+   "label": "Troubleshoots electronics and RF hardware",
+   "type": "mixed",
+   "relevant": [
+    "g38-b03"
+   ]
+  },
+  {
+   "case_id": "r408",
+   "jd_id": "jd83",
+   "sector": "manufacturing",
+   "chunk_id": "jd83#799e758692c415939e598881",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Structural assembly in aerospace",
+   "type": "mixed",
+   "relevant": [
+    "g14-b02",
+    "g14-b07"
+   ]
+  },
+  {
+   "case_id": "r409",
+   "jd_id": "jd83",
+   "sector": "manufacturing",
+   "chunk_id": "jd83#5472b86b62555725d623d25a",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Hand and inspection tools",
+   "type": "mixed",
+   "relevant": [
+    "g14-b02"
+   ]
+  },
+  {
+   "case_id": "r410",
+   "jd_id": "jd83",
+   "sector": "manufacturing",
+   "chunk_id": "jd83#6003e6b68053e2c3cba8b466",
+   "clause_index": 5,
+   "is_required": false,
+   "label": "Reads drawings and blueprints",
+   "type": "mixed",
+   "relevant": [
+    "g14-b03",
+    "g39-b03"
+   ]
+  },
+  {
+   "case_id": "r411",
+   "jd_id": "jd84",
+   "sector": "manufacturing",
+   "chunk_id": "jd84#ffc4ba2e4050372a84d913b1",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Structural assembly in aerospace",
+   "type": "mixed",
+   "relevant": [
+    "g14-b02",
+    "g14-b07"
+   ]
+  },
+  {
+   "case_id": "r412",
+   "jd_id": "jd84",
+   "sector": "manufacturing",
+   "chunk_id": "jd84#6faf5921b80e9dbbdae73c2a",
+   "clause_index": 5,
+   "is_required": false,
+   "label": "Reads drawings and blueprints",
+   "type": "mixed",
+   "relevant": [
+    "g14-b03",
+    "g39-b03"
+   ]
+  },
+  {
+   "case_id": "r413",
+   "jd_id": "jd85",
+   "sector": "manufacturing",
+   "chunk_id": "jd85#3a437fbddf6565d90d869b44",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Prototypes new mechanisms",
+   "type": "mixed",
+   "relevant": [
+    "g39-b05"
+   ]
+  },
+  {
+   "case_id": "r414",
+   "jd_id": "jd85",
+   "sector": "manufacturing",
+   "chunk_id": "jd85#20f2381979385554034dee76",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Part design, materials and manufacturing techniques",
+   "type": "semantic",
+   "relevant": [
+    "g39-b01"
+   ]
+  },
+  {
+   "case_id": "r415",
+   "jd_id": "jd85",
+   "sector": "manufacturing",
+   "chunk_id": "jd85#d1c29c809de1c93c841954ce",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Works with vendors and suppliers worldwide",
+   "type": "mixed",
+   "relevant": [
+    "g39-b04"
+   ]
+  },
+  {
+   "case_id": "r416",
+   "jd_id": "jd85",
+   "sector": "manufacturing",
+   "chunk_id": "jd85#a9a4b84109f2a8566b7a36f7",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "Full product development cycle",
+   "type": "mixed",
+   "relevant": [
+    "g39-b07"
+   ]
+  },
+  {
+   "case_id": "r417",
+   "jd_id": "jd85",
+   "sector": "manufacturing",
+   "chunk_id": "jd85#feda7b878a12a036d443829e",
+   "clause_index": 18,
+   "is_required": false,
+   "label": "Python programming",
+   "type": "lexical",
+   "relevant": [
+    "g39-b06"
+   ]
+  },
+  {
+   "case_id": "r418",
+   "jd_id": "jd85",
+   "sector": "manufacturing",
+   "chunk_id": "jd85#cecb66f088199983b173c630",
+   "clause_index": 20,
+   "is_required": false,
+   "label": "Tooling for sheet metal and injection molding",
+   "type": "lexical",
+   "relevant": [
+    "g39-b01"
+   ]
+  },
+  {
+   "case_id": "r419",
+   "jd_id": "jd86",
+   "sector": "manufacturing",
+   "chunk_id": "jd86#dcd79b0d8d0f3160c9ee0e2f",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Takes designs from concept to production",
+   "type": "semantic",
+   "relevant": [
+    "g40-b01"
+   ]
+  },
+  {
+   "case_id": "r420",
+   "jd_id": "jd86",
+   "sector": "manufacturing",
+   "chunk_id": "jd86#0d481396d530f6c245cbbd7a",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Wi-Fi, Bluetooth and Ethernet connectivity",
+   "type": "lexical",
+   "relevant": [
+    "g40-b07",
+    "g40-b05"
+   ]
+  },
+  {
+   "case_id": "r421",
+   "jd_id": "jd86",
+   "sector": "manufacturing",
+   "chunk_id": "jd86#81f518dfb0ea6ab15858d736",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Writes code to test designs",
+   "type": "mixed",
+   "relevant": [
+    "g40-b03"
+   ]
+  },
+  {
+   "case_id": "r422",
+   "jd_id": "jd86",
+   "sector": "manufacturing",
+   "chunk_id": "jd86#6df1920f32c37ebde4f370e1",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Prototypes, debugs and reworks boards",
+   "type": "mixed",
+   "relevant": [
+    "g40-b02"
+   ]
+  },
+  {
+   "case_id": "r423",
+   "jd_id": "jd86",
+   "sector": "manufacturing",
+   "chunk_id": "jd86#ef4a2a4f2b94a0b0affccf01",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Embedded microcontroller firmware",
+   "type": "lexical",
+   "relevant": [
+    "g40-b03"
+   ]
+  },
+  {
+   "case_id": "r424",
+   "jd_id": "jd86",
+   "sector": "manufacturing",
+   "chunk_id": "jd86#f2b7a631d1b66277ea7b1b83",
+   "clause_index": 11,
+   "is_required": true,
+   "label": "Consumer electronics certifications",
+   "type": "mixed",
+   "relevant": [
+    "g40-b07"
+   ]
+  },
+  {
+   "case_id": "r425",
+   "jd_id": "jd87",
+   "sector": "manufacturing",
+   "chunk_id": "jd87#09085d52150bb7fc94189822",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Negotiates cost with suppliers",
+   "type": "mixed",
+   "relevant": [
+    "g13-b04"
+   ]
+  },
+  {
+   "case_id": "r426",
+   "jd_id": "jd87",
+   "sector": "manufacturing",
+   "chunk_id": "jd87#b0d98a0a93d78d73013d09a5",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Keeps the material pipeline flowing with contract manufacturers",
+   "type": "semantic",
+   "relevant": [
+    "g13-b02",
+    "g39-b04"
+   ]
+  },
+  {
+   "case_id": "r427",
+   "jd_id": "jd87",
+   "sector": "manufacturing",
+   "chunk_id": "jd87#4a394bda8fd4feceb0aaea2c",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Finds cost reduction opportunities",
+   "type": "semantic",
+   "relevant": [
+    "g13-b08"
+   ]
+  },
+  {
+   "case_id": "r428",
+   "jd_id": "jd87",
+   "sector": "manufacturing",
+   "chunk_id": "jd87#9a53e83fdb161b34711dd773",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "Reads specs, drawings and GD&T",
+   "type": "lexical",
+   "relevant": [
+    "g14-b06",
+    "g39-b03"
+   ]
+  },
+  {
+   "case_id": "r429",
+   "jd_id": "jd88",
+   "sector": "government",
+   "chunk_id": "jd88#9e40393f5a82aff5721e6cd8",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Plans and runs system-level test and evaluation",
+   "type": "mixed",
+   "relevant": [
+    "g41-b01"
+   ]
+  },
+  {
+   "case_id": "r430",
+   "jd_id": "jd88",
+   "sector": "government",
+   "chunk_id": "jd88#adfac9ffc9c0faef91955306",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Collects and analyzes test data",
+   "type": "mixed",
+   "relevant": [
+    "g41-b03"
+   ]
+  },
+  {
+   "case_id": "r431",
+   "jd_id": "jd88",
+   "sector": "government",
+   "chunk_id": "jd88#8baaead0216214714f7d4cb8",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Writes test plans and test cards",
+   "type": "lexical",
+   "relevant": [
+    "g41-b02"
+   ]
+  },
+  {
+   "case_id": "r432",
+   "jd_id": "jd88",
+   "sector": "government",
+   "chunk_id": "jd88#825c4efdfe38dd5fe1d60b1c",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Ground and flight tests at test ranges",
+   "type": "lexical",
+   "relevant": [
+    "g41-b01"
+   ]
+  },
+  {
+   "case_id": "r433",
+   "jd_id": "jd88",
+   "sector": "government",
+   "chunk_id": "jd88#a5c26e08e2e1017f697ea016",
+   "clause_index": 12,
+   "is_required": true,
+   "label": "Integrates suspension and release equipment",
+   "type": "mixed",
+   "relevant": [
+    "g41-b04"
+   ]
+  },
+  {
+   "case_id": "r434",
+   "jd_id": "jd88",
+   "sector": "government",
+   "chunk_id": "jd88#6ae2584cea8aa2d7ae97cda5",
+   "clause_index": 25,
+   "is_required": false,
+   "label": "Linux and command line",
+   "type": "lexical",
+   "relevant": [
+    "g41-b05"
+   ]
+  },
+  {
+   "case_id": "r435",
+   "jd_id": "jd89",
+   "sector": "government",
+   "chunk_id": "jd89#13ce3cbf2f52f3f540fc18fa",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Collects and analyzes test data",
+   "type": "mixed",
+   "relevant": [
+    "g41-b03"
+   ]
+  },
+  {
+   "case_id": "r436",
+   "jd_id": "jd89",
+   "sector": "government",
+   "chunk_id": "jd89#ffd1374023559b93fde18e81",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Develops requirements with program management",
+   "type": "semantic",
+   "relevant": [
+    "g41-b02"
+   ]
+  },
+  {
+   "case_id": "r437",
+   "jd_id": "jd89",
+   "sector": "government",
+   "chunk_id": "jd89#1161f335e40ac9459ad837c8",
+   "clause_index": 24,
+   "is_required": false,
+   "label": "Linux and command line",
+   "type": "lexical",
+   "relevant": [
+    "g41-b05"
+   ]
+  },
+  {
+   "case_id": "r438",
+   "jd_id": "jd90",
+   "sector": "government",
+   "chunk_id": "jd90#31942b01cdcc9a613fc0223f",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Remediates design and implementation weaknesses",
+   "type": "semantic",
+   "relevant": [
+    "g42-b01"
+   ]
+  },
+  {
+   "case_id": "r439",
+   "jd_id": "jd90",
+   "sector": "government",
+   "chunk_id": "jd90#f182041939f6cecaf6e7cd32",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Embedded system security software",
+   "type": "mixed",
+   "relevant": [
+    "g42-b02"
+   ]
+  },
+  {
+   "case_id": "r440",
+   "jd_id": "jd90",
+   "sector": "government",
+   "chunk_id": "jd90#3cbd0cc4dbe5d02f90129265",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "C/C++, Rust or Python",
+   "type": "lexical",
+   "relevant": [
+    "g42-b02"
+   ]
+  },
+  {
+   "case_id": "r441",
+   "jd_id": "jd90",
+   "sector": "government",
+   "chunk_id": "jd90#449accf636911bd846d4ecef",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Assesses firmware and embedded security",
+   "type": "lexical",
+   "relevant": [
+    "g42-b01"
+   ]
+  },
+  {
+   "case_id": "r442",
+   "jd_id": "jd90",
+   "sector": "government",
+   "chunk_id": "jd90#a1424ed58362d074760c86c6",
+   "clause_index": 9,
+   "is_required": true,
+   "label": "Anti-tamper and reverse engineering",
+   "type": "lexical",
+   "relevant": [
+    "g42-b04"
+   ]
+  },
+  {
+   "case_id": "r443",
+   "jd_id": "jd90",
+   "sector": "government",
+   "chunk_id": "jd90#5e8cea022872062307accb79",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Secure SDLC",
+   "type": "lexical",
+   "relevant": [
+    "g42-b03"
+   ]
+  },
+  {
+   "case_id": "r444",
+   "jd_id": "jd90",
+   "sector": "government",
+   "chunk_id": "jd90#643238d6621ccab413c399ed",
+   "clause_index": 18,
+   "is_required": false,
+   "label": "Incident response in cloud and embedded systems",
+   "type": "mixed",
+   "relevant": [
+    "g42-b05",
+    "c3-b04"
+   ]
+  },
+  {
+   "case_id": "r445",
+   "jd_id": "jd91",
+   "sector": "government",
+   "chunk_id": "jd91#d1e067083be18d0c8255135a",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Builds production data pipelines",
+   "type": "mixed",
+   "relevant": [
+    "c2-b05",
+    "c2-b10"
+   ]
+  },
+  {
+   "case_id": "r446",
+   "jd_id": "jd91",
+   "sector": "government",
+   "chunk_id": "jd91#e6d3d8938162086f694127be",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "ETL workflows with Airflow",
+   "type": "lexical",
+   "relevant": [
+    "c2-b06",
+    "g8-b03"
+   ]
+  },
+  {
+   "case_id": "r447",
+   "jd_id": "jd91",
+   "sector": "government",
+   "chunk_id": "jd91#400f83c6267b1f0f660cdf07",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Docker and Kubernetes workloads",
+   "type": "lexical",
+   "relevant": [
+    "c3-b02"
+   ]
+  },
+  {
+   "case_id": "r448",
+   "jd_id": "jd91",
+   "sector": "government",
+   "chunk_id": "jd91#552fa256d8e6c6639015b82f",
+   "clause_index": 19,
+   "is_required": true,
+   "label": "Python, C or C++",
+   "type": "lexical",
+   "relevant": [
+    "c1-b05",
+    "g42-b02"
+   ]
+  },
+  {
+   "case_id": "r449",
+   "jd_id": "jd92",
+   "sector": "government",
+   "chunk_id": "jd92#dccbb99f43b01c5fb740b4fb",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "PCB design for DC, RF and mixed signal",
+   "type": "mixed",
+   "relevant": [
+    "g40-b01"
+   ]
+  },
+  {
+   "case_id": "r450",
+   "jd_id": "jd92",
+   "sector": "government",
+   "chunk_id": "jd92#546cee58ca1f441a15648ab4",
+   "clause_index": 13,
+   "is_required": true,
+   "label": "Owns circuit designs from concept to delivery",
+   "type": "semantic",
+   "relevant": [
+    "g40-b01"
+   ]
+  },
+  {
+   "case_id": "r451",
+   "jd_id": "jd92",
+   "sector": "government",
+   "chunk_id": "jd92#183e1878f7419d457207b880",
+   "clause_index": 15,
+   "is_required": true,
+   "label": "Diagnoses issues in electronic systems",
+   "type": "semantic",
+   "relevant": [
+    "g40-b02",
+    "g38-b03"
+   ]
+  },
+  {
+   "case_id": "r452",
+   "jd_id": "jd92",
+   "sector": "government",
+   "chunk_id": "jd92#f9a347168c887463161eddde",
+   "clause_index": 20,
+   "is_required": true,
+   "label": "Altium Designer",
+   "type": "lexical",
+   "relevant": [
+    "g40-b01"
+   ]
+  },
+  {
+   "case_id": "r453",
+   "jd_id": "jd92",
+   "sector": "government",
+   "chunk_id": "jd92#637c120666f62821648f7ebd",
+   "clause_index": 21,
+   "is_required": true,
+   "label": "Lab measurement and debugging",
+   "type": "mixed",
+   "relevant": [
+    "g40-b02"
+   ]
+  },
+  {
+   "case_id": "r454",
+   "jd_id": "jd93",
+   "sector": "government",
+   "chunk_id": "jd93#e7a567f2c3f6b132be097102",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Thermal and structural analysis",
+   "type": "mixed",
+   "relevant": [
+    "g39-b02"
+   ]
+  },
+  {
+   "case_id": "r455",
+   "jd_id": "jd93",
+   "sector": "government",
+   "chunk_id": "jd93#92e7d0e9c38bc662f703c8a7",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "CAD models and manufacturing drawings",
+   "type": "lexical",
+   "relevant": [
+    "g39-b03"
+   ]
+  },
+  {
+   "case_id": "r456",
+   "jd_id": "jd93",
+   "sector": "government",
+   "chunk_id": "jd93#98de19005dd5adea0fb8ca00",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Environmental testing",
+   "type": "mixed",
+   "relevant": [
+    "g38-b01"
+   ]
+  },
+  {
+   "case_id": "r457",
+   "jd_id": "jd93",
+   "sector": "government",
+   "chunk_id": "jd93#61f1fa431847a27d95a435d9",
+   "clause_index": 5,
+   "is_required": true,
+   "label": "Finite element analysis",
+   "type": "lexical",
+   "relevant": [
+    "g39-b02"
+   ]
+  },
+  {
+   "case_id": "r458",
+   "jd_id": "jd93",
+   "sector": "government",
+   "chunk_id": "jd93#817b2b1972f19ae284d85c19",
+   "clause_index": 15,
+   "is_required": true,
+   "label": "Applies GD&T",
+   "type": "lexical",
+   "relevant": [
+    "g39-b03",
+    "g14-b06"
+   ]
+  },
+  {
+   "case_id": "r459",
+   "jd_id": "jd93",
+   "sector": "government",
+   "chunk_id": "jd93#4fdd4a77ed693fa13d4b84bf",
+   "clause_index": 18,
+   "is_required": true,
+   "label": "Hands-on build and test",
+   "type": "semantic",
+   "relevant": [
+    "g39-b05"
+   ]
+  },
+  {
+   "case_id": "r460",
+   "jd_id": "jd94",
+   "sector": "government",
+   "chunk_id": "jd94#21b56bfbe5e45e77b8210c38",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Leads a team of IMS schedulers",
+   "type": "mixed",
+   "relevant": [
+    "g43-b02"
+   ]
+  },
+  {
+   "case_id": "r461",
+   "jd_id": "jd94",
+   "sector": "government",
+   "chunk_id": "jd94#64d0d0b5b0162d1741f0a789",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Owns the program IMS end to end",
+   "type": "mixed",
+   "relevant": [
+    "g43-b01"
+   ]
+  },
+  {
+   "case_id": "r462",
+   "jd_id": "jd94",
+   "sector": "government",
+   "chunk_id": "jd94#04dab5f532d4125dd5b6a314",
+   "clause_index": 19,
+   "is_required": true,
+   "label": "Ties milestones to CLINs and delivery dates",
+   "type": "mixed",
+   "relevant": [
+    "g43-b04"
+   ]
+  },
+  {
+   "case_id": "r463",
+   "jd_id": "jd94",
+   "sector": "government",
+   "chunk_id": "jd94#4e956386e5b6fd4a60dd979b",
+   "clause_index": 22,
+   "is_required": true,
+   "label": "Loads constrained resources like berths and docks",
+   "type": "mixed",
+   "relevant": [
+    "g43-b05"
+   ]
+  },
+  {
+   "case_id": "r464",
+   "jd_id": "jd94",
+   "sector": "government",
+   "chunk_id": "jd94#722c2d602b2fa9040f01e5a9",
+   "clause_index": 26,
+   "is_required": true,
+   "label": "Critical path and float analysis",
+   "type": "lexical",
+   "relevant": [
+    "g43-b03"
+   ]
+  },
+  {
+   "case_id": "r465",
+   "jd_id": "jd94",
+   "sector": "government",
+   "chunk_id": "jd94#b0a5aa4bf22767d706b98a37",
+   "clause_index": 30,
+   "is_required": true,
+   "label": "Earned value management",
+   "type": "lexical",
+   "relevant": [
+    "g43-b04"
+   ]
+  },
+  {
+   "case_id": "r466",
+   "jd_id": "jd94",
+   "sector": "government",
+   "chunk_id": "jd94#546dd53c013fd4dd1d0b9191",
+   "clause_index": 33,
+   "is_required": true,
+   "label": "Shipbuilding scheduling experience",
+   "type": "mixed",
+   "relevant": [
+    "g43-b06"
+   ]
+  },
+  {
+   "case_id": "r467",
+   "jd_id": "jd94",
+   "sector": "government",
+   "chunk_id": "jd94#eb0adc059343bfc58ef6816b",
+   "clause_index": 34,
+   "is_required": true,
+   "label": "Primavera P6 or MS Project",
+   "type": "lexical",
+   "relevant": [
+    "g43-b01"
+   ]
+  },
+  {
+   "case_id": "r468",
+   "jd_id": "jd94",
+   "sector": "government",
+   "chunk_id": "jd94#dfe74f783cf8200ab5ff6bda",
+   "clause_index": 38,
+   "is_required": true,
+   "label": "Resource-loaded scheduling and leveling",
+   "type": "lexical",
+   "relevant": [
+    "g43-b01",
+    "g43-b05"
+   ]
+  },
+  {
+   "case_id": "r469",
+   "jd_id": "jd94",
+   "sector": "government",
+   "chunk_id": "jd94#df7cf308a8fdc935c5db53f3",
+   "clause_index": 39,
+   "is_required": true,
+   "label": "Manages and develops people",
+   "type": "semantic",
+   "relevant": [
+    "g43-b02"
+   ]
+  },
+  {
+   "case_id": "r470",
+   "jd_id": "jd95",
+   "sector": "government",
+   "chunk_id": "jd95#37dc940d90d40d05c566816f",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Power distribution, battery and motor electronics",
+   "type": "mixed",
+   "relevant": [
+    "g40-b04"
+   ]
+  },
+  {
+   "case_id": "r471",
+   "jd_id": "jd95",
+   "sector": "government",
+   "chunk_id": "jd95#8450b600bd1eda5871f07c6a",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Schematics, PCB layouts and ICDs",
+   "type": "mixed",
+   "relevant": [
+    "g40-b01",
+    "g40-b06"
+   ]
+  },
+  {
+   "case_id": "r472",
+   "jd_id": "jd95",
+   "sector": "government",
+   "chunk_id": "jd95#68cad17bfee0ddecf8e61d54",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Sonar, acoustic modem and INS interfaces",
+   "type": "lexical",
+   "relevant": [
+    "g40-b05"
+   ]
+  },
+  {
+   "case_id": "r473",
+   "jd_id": "jd95",
+   "sector": "government",
+   "chunk_id": "jd95#e3251ef299652a3f34e6039d",
+   "clause_index": 12,
+   "is_required": true,
+   "label": "Electrical systems for UUVs",
+   "type": "mixed",
+   "relevant": [
+    "g40-b01"
+   ]
+  },
+  {
+   "case_id": "r474",
+   "jd_id": "jd95",
+   "sector": "government",
+   "chunk_id": "jd95#e83a8b7387333ddc6ae1d632",
+   "clause_index": 14,
+   "is_required": true,
+   "label": "Ethernet, RS-485 and CAN interfaces",
+   "type": "lexical",
+   "relevant": [
+    "g40-b05",
+    "g40-b03"
+   ]
+  },
+  {
+   "case_id": "r475",
+   "jd_id": "jd95",
+   "sector": "government",
+   "chunk_id": "jd95#cff2946bd5098a766b3c545a",
+   "clause_index": 15,
+   "is_required": true,
+   "label": "Battery systems and power budgets",
+   "type": "lexical",
+   "relevant": [
+    "g40-b04"
+   ]
+  },
+  {
+   "case_id": "r476",
+   "jd_id": "jd95",
+   "sector": "government",
+   "chunk_id": "jd95#e58af41d2697698f662f5e0d",
+   "clause_index": 17,
+   "is_required": true,
+   "label": "Engineering documentation and test procedures",
+   "type": "mixed",
+   "relevant": [
+    "g40-b06"
+   ]
+  },
+  {
+   "case_id": "r477",
+   "jd_id": "jd96",
+   "sector": "government",
+   "chunk_id": "jd96#d6f8d472c232ed3fd78b4ee0",
+   "clause_index": 3,
+   "is_required": true,
+   "label": "Risk and opportunity management",
+   "type": "mixed",
+   "relevant": [
+    "c6-b04"
+   ]
+  },
+  {
+   "case_id": "r478",
+   "jd_id": "jd96",
+   "sector": "government",
+   "chunk_id": "jd96#f492249bb1387433918c6155",
+   "clause_index": 4,
+   "is_required": true,
+   "label": "Reports program health to leadership",
+   "type": "semantic",
+   "relevant": [
+    "c6-b04"
+   ]
+  },
+  {
+   "case_id": "r479",
+   "jd_id": "jd96",
+   "sector": "government",
+   "chunk_id": "jd96#774cf66ad89d9743a52b8bdd",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "Monitors build sequencing and production milestones",
+   "type": "mixed",
+   "relevant": [
+    "g43-b03",
+    "g13-b01"
+   ]
+  },
+  {
+   "case_id": "r480",
+   "jd_id": "jd96",
+   "sector": "government",
+   "chunk_id": "jd96#d1e8e65ebba1f67731a5807c",
+   "clause_index": 18,
+   "is_required": true,
+   "label": "Synchronizes a cross-functional program team",
+   "type": "semantic",
+   "relevant": [
+    "c6-b01"
+   ]
+  },
+  {
+   "case_id": "r481",
+   "jd_id": "jd96",
+   "sector": "government",
+   "chunk_id": "jd96#03b421db5dd7dc86fa44a4a8",
+   "clause_index": 25,
+   "is_required": true,
+   "label": "Owns cost, schedule and scope",
+   "type": "semantic",
+   "relevant": [
+    "c6-b01",
+    "c6-b04"
+   ]
+  },
+  {
+   "case_id": "r482",
+   "jd_id": "jd97",
+   "sector": "healthcare",
+   "chunk_id": "jd97#badac1bad8835fff2941012b",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Drives complex cross-functional initiatives",
+   "type": "semantic",
+   "relevant": [
+    "c6-b01",
+    "c6-b09"
+   ]
+  },
+  {
+   "case_id": "r483",
+   "jd_id": "jd97",
+   "sector": "healthcare",
+   "chunk_id": "jd97#59e714be4e4657bb839dcd88",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Resource trade-offs with engineering leadership",
+   "type": "semantic",
+   "relevant": [
+    "c6-b02"
+   ]
+  },
+  {
+   "case_id": "r484",
+   "jd_id": "jd97",
+   "sector": "healthcare",
+   "chunk_id": "jd97#05e943a1d012a283d6c2140b",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "7+ years of product management",
+   "type": "mixed",
+   "relevant": [
+    "c6-b02",
+    "c6-b03"
+   ]
+  },
+  {
+   "case_id": "r485",
+   "jd_id": "jd97",
+   "sector": "healthcare",
+   "chunk_id": "jd97#66b0c6ab12ce4414860b7a60",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Rigorous prioritization",
+   "type": "mixed",
+   "relevant": [
+    "c6-b02"
+   ]
+  },
+  {
+   "case_id": "r486",
+   "jd_id": "jd97",
+   "sector": "healthcare",
+   "chunk_id": "jd97#3b7b21a3de8fac365023fe32",
+   "clause_index": 17,
+   "is_required": false,
+   "label": "Uses data to find opportunities",
+   "type": "semantic",
+   "relevant": [
+    "c6-b08"
+   ]
+  },
+  {
+   "case_id": "r487",
+   "jd_id": "jd98",
+   "sector": "healthcare",
+   "chunk_id": "jd98#4966226cb4e4e2f2d84fd3ca",
+   "clause_index": 8,
+   "is_required": true,
+   "label": "Financial modeling and valuation",
+   "type": "mixed",
+   "relevant": [
+    "g17-b02"
+   ]
+  },
+  {
+   "case_id": "r488",
+   "jd_id": "jd98",
+   "sector": "healthcare",
+   "chunk_id": "jd98#ad6127deedb4520a5860ff11",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Turns complex financials into clear messages",
+   "type": "semantic",
+   "relevant": [
+    "g17-b05"
+   ]
+  },
+  {
+   "case_id": "r489",
+   "jd_id": "jd99",
+   "sector": "healthcare",
+   "chunk_id": "jd99#6433ee3ee4fa9954d472fd24",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Comprehensive outpatient primary care",
+   "type": "lexical",
+   "relevant": [
+    "g44-b01"
+   ]
+  },
+  {
+   "case_id": "r490",
+   "jd_id": "jd99",
+   "sector": "healthcare",
+   "chunk_id": "jd99#8b30a2c5e9af6b140f113adf",
+   "clause_index": 1,
+   "is_required": true,
+   "label": "Works with the care team and coaches",
+   "type": "mixed",
+   "relevant": [
+    "g44-b02"
+   ]
+  },
+  {
+   "case_id": "r491",
+   "jd_id": "jd99",
+   "sector": "healthcare",
+   "chunk_id": "jd99#bccde6ba25d5565175722eed",
+   "clause_index": 2,
+   "is_required": true,
+   "label": "Plans care in the EHR",
+   "type": "mixed",
+   "relevant": [
+    "g44-b03",
+    "c4-b03"
+   ]
+  },
+  {
+   "case_id": "r492",
+   "jd_id": "jd99",
+   "sector": "healthcare",
+   "chunk_id": "jd99#2a2b48bc22946b1c07fb4964",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "2+ years of primary care",
+   "type": "lexical",
+   "relevant": [
+    "g44-b05"
+   ]
+  },
+  {
+   "case_id": "r493",
+   "jd_id": "jd99",
+   "sector": "healthcare",
+   "chunk_id": "jd99#b6b710ed3760682ac417f821",
+   "clause_index": 7,
+   "is_required": true,
+   "label": "Arizona licensure",
+   "type": "lexical",
+   "relevant": [
+    "g44-b04"
+   ]
+  },
+  {
+   "case_id": "r494",
+   "jd_id": "jd99",
+   "sector": "healthcare",
+   "chunk_id": "jd99#f1559ad8dd3cafaf9463c5b2",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Board certified in internal or family medicine",
+   "type": "lexical",
+   "relevant": [
+    "g44-b04"
+   ]
+  },
+  {
+   "case_id": "r495",
+   "jd_id": "jd100",
+   "sector": "healthcare",
+   "chunk_id": "jd100#006ca5808fc79ce3d391ec42",
+   "clause_index": 0,
+   "is_required": true,
+   "label": "Comprehensive outpatient primary care",
+   "type": "lexical",
+   "relevant": [
+    "g44-b01"
+   ]
+  },
+  {
+   "case_id": "r496",
+   "jd_id": "jd100",
+   "sector": "healthcare",
+   "chunk_id": "jd100#04bbee7b0c6be96f889d1028",
+   "clause_index": 6,
+   "is_required": true,
+   "label": "2+ years of primary care",
+   "type": "lexical",
+   "relevant": [
+    "g44-b05"
+   ]
+  },
+  {
+   "case_id": "r497",
+   "jd_id": "jd100",
+   "sector": "healthcare",
+   "chunk_id": "jd100#e09825cde9c2cd5a68593903",
+   "clause_index": 10,
+   "is_required": true,
+   "label": "Board certified in internal or family medicine",
+   "type": "lexical",
+   "relevant": [
+    "g44-b04"
+   ]
   }
  ],
  "gaps": [
@@ -1541,6 +6634,78 @@
    "chunk_id": "jd27#a44b95093c013579f98a53c9",
    "clause_index": 19,
    "label": "US person for export rules",
+   "expected_coverage": "missing"
+  },
+  {
+   "case_id": "g04",
+   "jd_id": "jd36",
+   "chunk_id": "jd36#bdf37c2711bb9d5bbf592ebe",
+   "clause_index": 6,
+   "label": "EU regulations such as MiCA and PSD2",
+   "expected_coverage": "missing"
+  },
+  {
+   "case_id": "g05",
+   "jd_id": "jd38",
+   "chunk_id": "jd38#d441c3718f91fb6108a1d29e",
+   "clause_index": 12,
+   "label": "US security clearance",
+   "expected_coverage": "missing"
+  },
+  {
+   "case_id": "g06",
+   "jd_id": "jd44",
+   "chunk_id": "jd44#75ad51e758dc4610fc5fa327",
+   "clause_index": 4,
+   "label": "Android apps in Kotlin",
+   "expected_coverage": "missing"
+  },
+  {
+   "case_id": "g07",
+   "jd_id": "jd53",
+   "chunk_id": "jd53#364d2ca97fac4d99387f7847",
+   "clause_index": 7,
+   "label": "Has led a 100+ engineer consumer product organization",
+   "expected_coverage": "missing"
+  },
+  {
+   "case_id": "g08",
+   "jd_id": "jd57",
+   "chunk_id": "jd57#318d292f995be8865692d6a3",
+   "clause_index": 11,
+   "label": "Fluent Polish",
+   "expected_coverage": "missing"
+  },
+  {
+   "case_id": "g09",
+   "jd_id": "jd79",
+   "chunk_id": "jd79#3850b1fc6d475afe97b675ae",
+   "clause_index": 21,
+   "label": "Network of talent agency contacts",
+   "expected_coverage": "missing"
+  },
+  {
+   "case_id": "g10",
+   "jd_id": "jd87",
+   "chunk_id": "jd87#a0b15afa424be8c075856d98",
+   "clause_index": 8,
+   "label": "Fluent Chinese and English",
+   "expected_coverage": "missing"
+  },
+  {
+   "case_id": "g11",
+   "jd_id": "jd88",
+   "chunk_id": "jd88#66c25464d8e67c3aa7d27e43",
+   "clause_index": 21,
+   "label": "Top Secret clearance",
+   "expected_coverage": "missing"
+  },
+  {
+   "case_id": "g12",
+   "jd_id": "jd98",
+   "chunk_id": "jd98#c8250e3283535e0b4f483809",
+   "clause_index": 6,
+   "label": "Investor relations or equity research experience",
    "expected_coverage": "missing"
   }
  ],
@@ -1719,6 +6884,135 @@
      "expect": []
     }
    ]
+  },
+  {
+   "case_id": "x07",
+   "candidate_id": "g19",
+   "exclusions": [
+    {
+     "skill": "Anti-money laundering",
+     "aliases": [
+      "AML",
+      "BSA"
+     ]
+    }
+   ],
+   "jd_id": "jd37",
+   "chunk_id": "jd37#fb3ee96877701e678b526f86",
+   "label": "Sanctions and AML/BSA frameworks",
+   "texts": [
+    {
+     "text": "Updated AML procedures for the card program.",
+     "expect": [
+      "Anti-money laundering"
+     ]
+    },
+    {
+     "text": "Trained analysts on anti-money laundering rules.",
+     "expect": [
+      "Anti-money laundering"
+     ]
+    },
+    {
+     "text": "Reviewed marketing disclosures for UDAAP risk.",
+     "expect": []
+    }
+   ]
+  },
+  {
+   "case_id": "x08",
+   "candidate_id": "g37",
+   "exclusions": [
+    {
+     "skill": "PLC programming",
+     "aliases": [
+      "PLC",
+      "ladder logic"
+     ]
+    }
+   ],
+   "jd_id": "jd81",
+   "chunk_id": "jd81#78e81ef8e43f73154c6e8601",
+   "label": "PLC and HMI applications",
+   "texts": [
+    {
+     "text": "Programmed the PLC for the press cell.",
+     "expect": [
+      "PLC programming"
+     ]
+    },
+    {
+     "text": "Wrote ladder logic for conveyors.",
+     "expect": [
+      "PLC programming"
+     ]
+    },
+    {
+     "text": "Built control panels to UL 508A.",
+     "expect": []
+    }
+   ]
+  },
+  {
+   "case_id": "x09",
+   "candidate_id": "g40",
+   "exclusions": [
+    {
+     "skill": "Altium",
+     "aliases": [
+      "Altium Designer"
+     ]
+    }
+   ],
+   "jd_id": "jd92",
+   "chunk_id": "jd92#f9a347168c887463161eddde",
+   "label": "Altium Designer",
+   "texts": [
+    {
+     "text": "Laid out four-layer boards in Altium Designer.",
+     "expect": [
+      "Altium"
+     ]
+    },
+    {
+     "text": "Laid out four-layer boards in KiCad.",
+     "expect": []
+    }
+   ]
+  },
+  {
+   "case_id": "x10",
+   "candidate_id": "g34",
+   "exclusions": [
+    {
+     "skill": "Customer service",
+     "aliases": [
+      "customer support"
+     ]
+    }
+   ],
+   "jd_id": "jd70",
+   "chunk_id": "jd70#6fbc631b4cb6187d205ab29b",
+   "label": "Customer service experience, ideally hospitality (French text)",
+   "texts": [
+    {
+     "text": "Led customer support for a rental platform.",
+     "expect": [
+      "Customer service"
+     ]
+    },
+    {
+     "text": "Quatre ans en service client pour une plateforme de location.",
+     "expect": [
+      "Customer service"
+     ],
+     "known_gap": "term matching is English-only; a French resume line is not flagged"
+    },
+    {
+     "text": "Wrote help articles for new hires.",
+     "expect": []
+    }
+   ]
   }
  ],
  "career_goals": [
@@ -1748,7 +7042,17 @@
     "jd14",
     "jd15",
     "jd16",
-    "jd21"
+    "jd21",
+    "jd38",
+    "jd39",
+    "jd40",
+    "jd43",
+    "jd44",
+    "jd45",
+    "jd46",
+    "jd47",
+    "jd48",
+    "jd52"
    ]
   },
   {
@@ -1790,7 +7094,10 @@
    "track": "Program & Technical Leadership",
    "on_track_jds": [
     "jd29",
-    "jd30"
+    "jd30",
+    "jd49",
+    "jd53",
+    "jd96"
    ]
   },
   {
@@ -1811,7 +7118,10 @@
    "track": "Supply Chain Operations",
    "on_track_jds": [
     "jd20",
-    "jd28"
+    "jd28",
+    "jd57",
+    "jd58",
+    "jd87"
    ]
   },
   {
@@ -1829,7 +7139,10 @@
     ]
    },
    "track": "Corporate Finance",
-   "on_track_jds": []
+   "on_track_jds": [
+    "jd63",
+    "jd98"
+   ]
   }
  ]
 }
