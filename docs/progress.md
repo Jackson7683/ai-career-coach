@@ -117,3 +117,9 @@ Newest entry at the bottom. Append one entry each time you finish a piece of wor
 - **Next:** RRF with equal weights lets BM25 drag dense down on every clause type; try weighting the dense channel or dense-only retrieval and re-run this baseline. Findings: the French Airbnb posting (jd70) and near-duplicate postings (jd66/67, jd77/78, jd99/100) are kept on purpose (cross-language and duplicate handling); `best_track` still misses non-tech titles and maps "Senior ... Manager" titles in marketing or loss prevention to the program track.
 - **Open decisions:** Gemini reviews the labels (owner Jie + Gemini). Sheet sync not run from the cloud.
 
+### 2026-12-17 — Claude (claude.ai project thread)
+- **Changed:** reranker re-test on `feature/p2-6-rerank-golden-eval` (Jie asked to turn it on and test again). `scripts/run_golden_baseline.py --rerank --write` now saves `baseline_<provider>_rerank.json` beside the plain baseline. Jie ran it on the Mac (Gemini embeddings + bge-reranker-large, 497 cases, 100 JDs).
+- **Result:** the reranker makes retrieval worse on every clause type. precision@3: hybrid+rerank 0.596 vs hybrid 0.755 vs dense 0.837 (lexical 0.732 / 0.885 / 0.903, mixed 0.650 / 0.796 / 0.872, semantic 0.294 / 0.487 / 0.675). Same picture as P1-6 on 10 JDs, now on 497 cases.
+- **Decided:** the reranker stays off by default (`RERANKER_PROVIDER` unset).
+- **Next:** options to beat dense alone: weight the dense channel in RRF or use dense only; try a different cross-encoder (`bge-reranker-v2-m3`) or Gemini as a judge on the top 10.
+

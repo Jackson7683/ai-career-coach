@@ -2,9 +2,9 @@
 
     uv run python scripts/run_golden_baseline.py               # embedder from env (Gemini with a key, else hashing)
     uv run python scripts/run_golden_baseline.py --rerank      # add the bge reranker (needs api[rerank] + model files)
-    uv run python scripts/run_golden_baseline.py --write       # also save evals/golden_dataset/baseline_<provider>.json
+    uv run python scripts/run_golden_baseline.py --write       # also save evals/golden_dataset/baseline_<provider>[_rerank].json
 
-Uses the 30 cached JDs (`scripts/fetch_golden_jds.py`) and falls back to the 5
+Uses the 100 cached JDs (`scripts/fetch_golden_jds.py`) and falls back to the 5
 committed samples for any that aren't cached.
 """
 
@@ -38,7 +38,8 @@ def main() -> int:
     print(json.dumps({k: v for k, v in report.items() if k != "career_goals"}, indent=1)[:6000])
     print(json.dumps(report["career_goals"]["by_case"], indent=1))
     if args.write:
-        name = "baseline_" + ("gemini" if "gemini" in embedder.model else "hashing") + ".json"
+        name = ("baseline_" + ("gemini" if "gemini" in embedder.model else "hashing")
+                + ("_rerank" if reranker is not None else "") + ".json")  # never overwrite the plain baseline
         (ROOT / name).write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
         print(f"wrote {ROOT / name}")
     ex = report["excludes"]
