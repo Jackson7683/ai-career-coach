@@ -1,5 +1,5 @@
 {
- "_comment": "Fictional candidates for the P2-6 golden dataset: c1-c6 reuse the P1-6 bench pool, g7-g17 are new. No real people.",
+ "_comment": "Fictional candidates for the P2-6 golden dataset: c1-c6 reuse the P1-6 bench pool, g7-g44 are new. No real people.",
  "candidates": [
   {
    "candidate_id": "c1",
@@ -720,6 +720,990 @@
     {
      "bullet_id": "g17-b07",
      "text": "Built carrier and partner performance scorecards and ran quarterly business reviews with them."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g18",
+   "resume_version_id": "g18-v1",
+   "company": "Paylane Credit",
+   "title": "Credit Risk Analyst",
+   "bullets": [
+    {
+     "bullet_id": "g18-b01",
+     "text": "Built credit underwriting strategy for a buy-now-pay-later portfolio in SQL and Python, lifting approvals 6% at flat loss rates."
+    },
+    {
+     "bullet_id": "g18-b02",
+     "text": "Monitored portfolio delinquency against macroeconomic indicators and tightened credit cut-offs during rate hikes."
+    },
+    {
+     "bullet_id": "g18-b03",
+     "text": "Partnered with machine learning engineers to ship a gradient-boosted fraud score into the checkout decision flow."
+    },
+    {
+     "bullet_id": "g18-b04",
+     "text": "Worked with Legal and Compliance to interpret fair lending rules and adverse action requirements for new credit policies."
+    },
+    {
+     "bullet_id": "g18-b05",
+     "text": "Built Tableau dashboards for monthly portfolio reviews with the CFO."
+    },
+    {
+     "bullet_id": "g18-b06",
+     "text": "Holds a BS in Economics."
+    },
+    {
+     "bullet_id": "g18-b07",
+     "text": "Automated weekly analyses with notebooks and AI-assisted SQL templates shared across the analytics team."
+    },
+    {
+     "bullet_id": "g18-b08",
+     "text": "Ran A/B tests on checkout flows and measured conversion lift with significance tests."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g19",
+   "resume_version_id": "g19-v1",
+   "company": "Harborline Bank",
+   "title": "Compliance Manager",
+   "bullets": [
+    {
+     "bullet_id": "g19-b01",
+     "text": "Advised product teams on Reg E and Reg Z requirements for a new debit and credit card launch."
+    },
+    {
+     "bullet_id": "g19-b02",
+     "text": "Reviewed marketing copy, disclosures and app screens for UDAAP risk before release."
+    },
+    {
+     "bullet_id": "g19-b03",
+     "text": "Led root-cause analysis and remediation of dispute-handling errors found in a regulatory exam."
+    },
+    {
+     "bullet_id": "g19-b04",
+     "text": "Prepared evidence and responses for OCC and CFPB examinations."
+    },
+    {
+     "bullet_id": "g19-b05",
+     "text": "Maintained the compliance risk assessment and control inventory for card and deposit products."
+    },
+    {
+     "bullet_id": "g19-b06",
+     "text": "Wrote and delivered compliance training for 200 operations and product staff."
+    },
+    {
+     "bullet_id": "g19-b07",
+     "text": "Ran thematic monitoring reviews on complaint handling and disclosure accuracy."
+    },
+    {
+     "bullet_id": "g19-b08",
+     "text": "Has 9 years of compliance advisory experience at banks and fintechs; BA in Political Science."
+    },
+    {
+     "bullet_id": "g19-b09",
+     "text": "Kept AML/BSA and sanctions screening procedures current and trained analysts on them."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g20",
+   "resume_version_id": "g20-v1",
+   "company": "Bramble Software",
+   "title": "Contracts Specialist",
+   "bullets": [
+    {
+     "bullet_id": "g20-b01",
+     "text": "Drafted and negotiated vendor agreements, NDAs and amendments for a 900-person software company."
+    },
+    {
+     "bullet_id": "g20-b02",
+     "text": "Triaged 40 legal intake requests a week and routed complex matters to counsel."
+    },
+    {
+     "bullet_id": "g20-b03",
+     "text": "Rebuilt the contract template library and negotiation playbook."
+    },
+    {
+     "bullet_id": "g20-b04",
+     "text": "Ran contracts through Ironclad, from intake to signature and renewal tracking."
+    },
+    {
+     "bullet_id": "g20-b05",
+     "text": "Worked as a litigation paralegal for 3 years before moving to commercial contracts."
+    },
+    {
+     "bullet_id": "g20-b06",
+     "text": "Cut average contract turnaround from 12 to 5 days by adding approval workflows."
+    },
+    {
+     "bullet_id": "g20-b07",
+     "text": "Partnered with procurement and finance systems on a new purchase-request flow."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g21",
+   "resume_version_id": "g21-v1",
+   "company": "Cloudmint",
+   "title": "Sales Development Manager",
+   "bullets": [
+    {
+     "bullet_id": "g21-b01",
+     "text": "Managed a team of 9 SDRs that hit quota in 7 of 8 quarters."
+    },
+    {
+     "bullet_id": "g21-b02",
+     "text": "Hired, onboarded and ramped 15 SDRs, cutting time to first booked meeting to 3 weeks."
+    },
+    {
+     "bullet_id": "g21-b03",
+     "text": "Coached reps weekly on cold calling, email sequences and objection handling."
+    },
+    {
+     "bullet_id": "g21-b04",
+     "text": "Partnered with marketing on lead scoring and multi-touch outbound campaigns."
+    },
+    {
+     "bullet_id": "g21-b05",
+     "text": "Carried a quota as an SDR and then as a full-cycle account executive for 3 years."
+    },
+    {
+     "bullet_id": "g21-b06",
+     "text": "Prospected in Salesforce, Outreach, LinkedIn Sales Navigator and ZoomInfo."
+    },
+    {
+     "bullet_id": "g21-b07",
+     "text": "Reported team pipeline and conversion metrics to the VP of Sales each week."
+    },
+    {
+     "bullet_id": "g21-b08",
+     "text": "Closed mid-market SaaS deals worth $40K to $250K a year as an account executive."
+    },
+    {
+     "bullet_id": "g21-b09",
+     "text": "Built territory plans for state and local government accounts."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g22",
+   "resume_version_id": "g22-v1",
+   "company": "Ridgeway Payments",
+   "title": "Payment Operations Lead",
+   "bullets": [
+    {
+     "bullet_id": "g22-b01",
+     "text": "Led a team of 7 payment operations analysts monitoring wire, ACH and SWIFT exceptions."
+    },
+    {
+     "bullet_id": "g22-b02",
+     "text": "Built escalation and quality assurance procedures for payment investigations."
+    },
+    {
+     "bullet_id": "g22-b03",
+     "text": "Automated exception triage with SQL alerts and an LLM-drafted SOP library."
+    },
+    {
+     "bullet_id": "g22-b04",
+     "text": "Coordinated with partner banks and compliance on returned and recalled payments."
+    },
+    {
+     "bullet_id": "g22-b05",
+     "text": "Holds the Accredited ACH Professional (AAP) credential."
+    },
+    {
+     "bullet_id": "g22-b06",
+     "text": "Wrote monthly reports to leadership on loss trends and their root causes."
+    },
+    {
+     "bullet_id": "g22-b07",
+     "text": "Has 6 years in banking operations, including 3 managing people."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g23",
+   "resume_version_id": "g23-v1",
+   "company": "Tidepool Software",
+   "title": "Customer Success Manager",
+   "bullets": [
+    {
+     "bullet_id": "g23-b01",
+     "text": "Managed 35 enterprise SaaS accounts in Asia-Pacific with $6M in annual recurring revenue."
+    },
+    {
+     "bullet_id": "g23-b02",
+     "text": "Ran onboarding and admin training for new customers moving from spreadsheets and Jira."
+    },
+    {
+     "bullet_id": "g23-b03",
+     "text": "Advocated for customer feature requests in monthly reviews with product and engineering."
+    },
+    {
+     "bullet_id": "g23-b04",
+     "text": "Answered support tickets on API and integration setup and reproduced bugs for engineers."
+    },
+    {
+     "bullet_id": "g23-b05",
+     "text": "Wrote help-center articles and an internal knowledge base used by 12 support agents."
+    },
+    {
+     "bullet_id": "g23-b06",
+     "text": "Spotted a rise in sync-related tickets from support trends and led the fix with engineering."
+    },
+    {
+     "bullet_id": "g23-b07",
+     "text": "Worked 6 years in customer-facing roles at developer-tool startups."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g24",
+   "resume_version_id": "g24-v1",
+   "company": "Bluewater Digital Health",
+   "title": "Health Outcomes Researcher",
+   "bullets": [
+    {
+     "bullet_id": "g24-b01",
+     "text": "Designed and analyzed a randomized controlled trial of a digital diabetes prevention program with 1,200 participants."
+    },
+    {
+     "bullet_id": "g24-b02",
+     "text": "Ran claims-based cost and utilization analyses showing a $1,100 per-member annual saving."
+    },
+    {
+     "bullet_id": "g24-b03",
+     "text": "Wrote evaluation protocols and statistical analysis plans before each study began."
+    },
+    {
+     "bullet_id": "g24-b04",
+     "text": "Published 6 peer-reviewed papers and conference abstracts on hypertension and diabetes outcomes."
+    },
+    {
+     "bullet_id": "g24-b05",
+     "text": "Analyzed survey, interview and app-engagement data together in mixed-methods studies."
+    },
+    {
+     "bullet_id": "g24-b06",
+     "text": "Cleaned and modeled EHR and claims data in SQL and R from extraction to interpretation."
+    },
+    {
+     "bullet_id": "g24-b07",
+     "text": "Turned study results into customer-facing white papers with the commercial team."
+    },
+    {
+     "bullet_id": "g24-b08",
+     "text": "Holds a PhD in Epidemiology."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g25",
+   "resume_version_id": "g25-v1",
+   "company": "Sprout Learning",
+   "title": "Senior Product Designer",
+   "bullets": [
+    {
+     "bullet_id": "g25-b01",
+     "text": "Designed playful lesson flows for a consumer language-learning app with 8 million monthly users."
+    },
+    {
+     "bullet_id": "g25-b02",
+     "text": "Built high-fidelity interactive prototypes in Figma and ProtoPie within a day of a kickoff."
+    },
+    {
+     "bullet_id": "g25-b03",
+     "text": "Designed motion and micro-animations for streaks, rewards and lesson completion."
+    },
+    {
+     "bullet_id": "g25-b04",
+     "text": "Led design for a 12-person product squad and mentored two junior designers."
+    },
+    {
+     "bullet_id": "g25-b05",
+     "text": "Extended the brand's illustration and component library with artists and other designers."
+    },
+    {
+     "bullet_id": "g25-b06",
+     "text": "Used generative AI tools to explore early concepts and generate copy variations."
+    },
+    {
+     "bullet_id": "g25-b07",
+     "text": "Partnered with engineers and product managers to scope features and trade-offs."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g26",
+   "resume_version_id": "g26-v1",
+   "company": "Brightpath HR",
+   "title": "Digital Marketing Manager",
+   "bullets": [
+    {
+     "bullet_id": "g26-b01",
+     "text": "Managed the corporate website in a headless CMS, publishing landing pages and content weekly."
+    },
+    {
+     "bullet_id": "g26-b02",
+     "text": "Ran LinkedIn Ads and Google Ads campaigns with a $1.2M annual budget, pacing spend and optimizing cost per lead."
+    },
+    {
+     "bullet_id": "g26-b03",
+     "text": "Ran A/B tests in VWO and Optimizely that lifted demo-request conversion by 22%."
+    },
+    {
+     "bullet_id": "g26-b04",
+     "text": "Edited HTML and CSS and deployed tracking pixels with Google Tag Manager."
+    },
+    {
+     "bullet_id": "g26-b05",
+     "text": "Built account-based marketing campaigns with our media agency for 300 target accounts."
+    },
+    {
+     "bullet_id": "g26-b06",
+     "text": "Reported campaign and web performance to pipeline in Salesforce and HubSpot dashboards."
+    },
+    {
+     "bullet_id": "g26-b07",
+     "text": "Managed web development agencies from scoping through QA and launch."
+    },
+    {
+     "bullet_id": "g26-b08",
+     "text": "Owned SEO for the marketing site, fixing technical issues and optimizing content for search and AI answers."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g27",
+   "resume_version_id": "g27-v1",
+   "company": "Northstar Forwarding",
+   "title": "Freight Account Executive",
+   "bullets": [
+    {
+     "bullet_id": "g27-b01",
+     "text": "Sold ocean and air freight forwarding services to mid-market importers for 4 years, closing 140% of quota."
+    },
+    {
+     "bullet_id": "g27-b02",
+     "text": "Prospected new accounts by cold calling and LinkedIn alongside an SDR."
+    },
+    {
+     "bullet_id": "g27-b03",
+     "text": "Ran discovery on customers' supply chain pain points and built door-to-door shipping proposals."
+    },
+    {
+     "bullet_id": "g27-b04",
+     "text": "Led onboarding of new customers with operations, customs and trucking teams."
+    },
+    {
+     "bullet_id": "g27-b05",
+     "text": "Held quarterly business reviews with key accounts and grew revenue through upsells and renewals."
+    },
+    {
+     "bullet_id": "g27-b06",
+     "text": "Managed an account portfolio of $3M in annual revenue and its budget forecasts."
+    },
+    {
+     "bullet_id": "g27-b07",
+     "text": "Kept the pipeline current in Salesforce and forecast deals weekly."
+    },
+    {
+     "bullet_id": "g27-b08",
+     "text": "Fluent in English and Italian."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g28",
+   "resume_version_id": "g28-v1",
+   "company": "Harbor Logistics",
+   "title": "Ocean Operations Coordinator",
+   "bullets": [
+    {
+     "bullet_id": "g28-b01",
+     "text": "Coordinated 200 import and export ocean shipments a month with carriers, terminals and truckers."
+    },
+    {
+     "bullet_id": "g28-b02",
+     "text": "Prepared customs entries and commercial documents and classified goods under HTS codes."
+    },
+    {
+     "bullet_id": "g28-b03",
+     "text": "Handled shipment escalations for clients and partners and found the root cause of delays."
+    },
+    {
+     "bullet_id": "g28-b04",
+     "text": "Followed and rewrote standard operating procedures for booking and documentation."
+    },
+    {
+     "bullet_id": "g28-b05",
+     "text": "Used port community systems and terminal booking portals daily."
+    },
+    {
+     "bullet_id": "g28-b06",
+     "text": "Holds a BS in Supply Chain Management."
+    },
+    {
+     "bullet_id": "g28-b07",
+     "text": "Kept a compliance-first record with zero customs penalties in 2 years."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g29",
+   "resume_version_id": "g29-v1",
+   "company": "Gridline IoT",
+   "title": "Sales Operations Manager",
+   "bullets": [
+    {
+     "bullet_id": "g29-b01",
+     "text": "Ran sales operations for a 120-person enterprise sales team for 7 years."
+    },
+    {
+     "bullet_id": "g29-b02",
+     "text": "Administered Salesforce and Salesforce CPQ, building quote approval workflows."
+    },
+    {
+     "bullet_id": "g29-b03",
+     "text": "Rolled out a new opportunity stage process to 80 account executives with training and adoption tracking."
+    },
+    {
+     "bullet_id": "g29-b04",
+     "text": "Mapped the lead-to-cash process and removed hand-off delays between sales, finance and legal."
+    },
+    {
+     "bullet_id": "g29-b05",
+     "text": "Set up an intake queue that prioritized sales requests and cut response time in half."
+    },
+    {
+     "bullet_id": "g29-b06",
+     "text": "Presented territory and capacity models to the VP of Sales and CFO."
+    },
+    {
+     "bullet_id": "g29-b07",
+     "text": "Holds a Six Sigma Green Belt."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g30",
+   "resume_version_id": "g30-v1",
+   "company": "Larkspur Restaurants",
+   "title": "Tax Manager",
+   "bullets": [
+    {
+     "bullet_id": "g30-b01",
+     "text": "Managed multi-state sales and use tax compliance for 140 restaurant locations."
+    },
+    {
+     "bullet_id": "g30-b02",
+     "text": "Coordinated federal and state income tax returns and the quarterly ASC 740 tax provision with outside advisors."
+    },
+    {
+     "bullet_id": "g30-b03",
+     "text": "Led responses to three state sales tax audits and closed them with no material assessments."
+    },
+    {
+     "bullet_id": "g30-b04",
+     "text": "Configured Avalara tax rules for delivery-partner orders and kept them current as laws changed."
+    },
+    {
+     "bullet_id": "g30-b05",
+     "text": "Prepared monthly tax accruals, reconciliations and estimated payments."
+    },
+    {
+     "bullet_id": "g30-b06",
+     "text": "Holds a CPA license and a Master of Taxation; 7 years in public accounting and industry."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g31",
+   "resume_version_id": "g31-v1",
+   "company": "Maple Street Grocers",
+   "title": "Loss Prevention Manager",
+   "bullets": [
+    {
+     "bullet_id": "g31-b01",
+     "text": "Ran the loss prevention program for 60 stores, cutting shrink by 0.8 points in two years."
+    },
+    {
+     "bullet_id": "g31-b02",
+     "text": "Led investigations into internal theft and refund fraud using camera footage and exception-based reports."
+    },
+    {
+     "bullet_id": "g31-b03",
+     "text": "Set access control, alarm and camera standards for stores and the distribution center."
+    },
+    {
+     "bullet_id": "g31-b04",
+     "text": "Wrote crisis response and business continuity plans and led drills with store managers."
+    },
+    {
+     "bullet_id": "g31-b05",
+     "text": "Managed guard-service and investigation vendors against a $2M budget."
+    },
+    {
+     "bullet_id": "g31-b06",
+     "text": "Built incident dashboards for leadership showing theft and safety trends by region."
+    },
+    {
+     "bullet_id": "g31-b07",
+     "text": "Holds the CPP certification."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g32",
+   "resume_version_id": "g32-v1",
+   "company": "Daybreak Coffee Co.",
+   "title": "Loyalty and CRM Manager",
+   "bullets": [
+    {
+     "bullet_id": "g32-b01",
+     "text": "Owned a 4-million-member coffee loyalty program, from tier design to member offers."
+    },
+    {
+     "bullet_id": "g32-b02",
+     "text": "Managed a team of 5 lifecycle marketers and CRM analysts."
+    },
+    {
+     "bullet_id": "g32-b03",
+     "text": "Analyzed member behavior in SQL and Looker and ran holdout tests on every offer."
+    },
+    {
+     "bullet_id": "g32-b04",
+     "text": "Built program economics models showing discount cost, incremental visits and P&L impact."
+    },
+    {
+     "bullet_id": "g32-b05",
+     "text": "Ran lifecycle messaging in Braze with audiences synced from Snowflake through Hightouch."
+    },
+    {
+     "bullet_id": "g32-b06",
+     "text": "Launched next-best-offer personalization that raised visit frequency by 9%."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g33",
+   "resume_version_id": "g33-v1",
+   "company": "Corner Bean Cafes",
+   "title": "Shift Supervisor",
+   "bullets": [
+    {
+     "bullet_id": "g33-b01",
+     "text": "Prepared espresso drinks and food for 400 guests a shift on Eversys and La Marzocco machines."
+    },
+    {
+     "bullet_id": "g33-b02",
+     "text": "Opened and closed the cafe as key holder, including cash-up and cleaning checklists."
+    },
+    {
+     "bullet_id": "g33-b03",
+     "text": "Trained 10 new baristas on recipes, service standards and food safety."
+    },
+    {
+     "bullet_id": "g33-b04",
+     "text": "Handled guest complaints calmly and turned them into return visits."
+    },
+    {
+     "bullet_id": "g33-b05",
+     "text": "Ran local events with the marketing team to bring in new customers."
+    },
+    {
+     "bullet_id": "g33-b06",
+     "text": "Followed food safety and allergen procedures and logged fridge temperatures every shift."
+    },
+    {
+     "bullet_id": "g33-b07",
+     "text": "Cut milk and pastry waste by tracking par levels each morning."
+    },
+    {
+     "bullet_id": "g33-b08",
+     "text": "Worked early mornings, weekends and holidays."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g34",
+   "resume_version_id": "g34-v1",
+   "company": "Staywell Rentals",
+   "title": "Guest Support Specialist",
+   "bullets": [
+    {
+     "bullet_id": "g34-b01",
+     "text": "Resolved 60 guest and host cases a day by chat, email and phone for a short-term rental platform."
+    },
+    {
+     "bullet_id": "g34-b02",
+     "text": "Owned escalated cases end to end, from first contact to refund or rebooking."
+    },
+    {
+     "bullet_id": "g34-b03",
+     "text": "Handled weekend and evening on-call emergencies such as lockouts and safety issues."
+    },
+    {
+     "bullet_id": "g34-b04",
+     "text": "Kept a 96% customer satisfaction score while handling a higher case volume than the team average."
+    },
+    {
+     "bullet_id": "g34-b05",
+     "text": "Wrote help articles and process notes for new team members and coached three new hires."
+    },
+    {
+     "bullet_id": "g34-b06",
+     "text": "Speaks English and French."
+    },
+    {
+     "bullet_id": "g34-b07",
+     "text": "Worked 4 years in hotel front office and guest relations before moving to support."
+    },
+    {
+     "bullet_id": "g34-b08",
+     "text": "Used Zendesk and Salesforce Service Cloud as the CRM."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g35",
+   "resume_version_id": "g35-v1",
+   "company": "Civic Signal News",
+   "title": "Senior Video Producer",
+   "bullets": [
+    {
+     "bullet_id": "g35-b01",
+     "text": "Managed a team of 6 video journalists and editors producing daily news explainers."
+    },
+    {
+     "bullet_id": "g35-b02",
+     "text": "Edited scripts and gave notes at rough-cut and fine-cut stages."
+    },
+    {
+     "bullet_id": "g35-b03",
+     "text": "Produced digital news video for 10 years, including field shoots and on-deadline edits."
+    },
+    {
+     "bullet_id": "g35-b04",
+     "text": "Launched a new short-form vertical video format that doubled weekly views."
+    },
+    {
+     "bullet_id": "g35-b05",
+     "text": "Booked guests and ran studio recordings for a weekly politics show."
+    },
+    {
+     "bullet_id": "g35-b06",
+     "text": "Managed the show's budget, freelancer spend and production calendar."
+    },
+    {
+     "bullet_id": "g35-b07",
+     "text": "Grew the show's YouTube channel by optimizing titles, thumbnails and retention."
+    },
+    {
+     "bullet_id": "g35-b08",
+     "text": "Partnered with standards editors on fact-checking before publication."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g36",
+   "resume_version_id": "g36-v1",
+   "company": "Loop Media",
+   "title": "Social Video Producer",
+   "bullets": [
+    {
+     "bullet_id": "g36-b01",
+     "text": "Curated and packaged 5 vertical videos a day for TikTok, Reels and Shorts accounts."
+    },
+    {
+     "bullet_id": "g36-b02",
+     "text": "Edited quickly in CapCut and Premiere Pro, writing hooks and on-screen captions."
+    },
+    {
+     "bullet_id": "g36-b03",
+     "text": "Jumped on trends and memes within hours and repackaged archive clips when they trended again."
+    },
+    {
+     "bullet_id": "g36-b04",
+     "text": "Secured permissions and credited creators under our licensing rules."
+    },
+    {
+     "bullet_id": "g36-b05",
+     "text": "Read watch time and completion rates to decide what to post next."
+    },
+    {
+     "bullet_id": "g36-b06",
+     "text": "Cut social edits from templates and organized footage for freelance editors."
+    },
+    {
+     "bullet_id": "g36-b07",
+     "text": "Shared cuts on Frame.io and turned around notes the same day."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g37",
+   "resume_version_id": "g37-v1",
+   "company": "Northgate Automation",
+   "title": "Controls Technician",
+   "bullets": [
+    {
+     "bullet_id": "g37-b01",
+     "text": "Wired and terminated instrumentation and data acquisition cabinets for a rocket engine test stand."
+    },
+    {
+     "bullet_id": "g37-b02",
+     "text": "Built Mil-spec cable assemblies and checked continuity with multimeters and megohmmeters."
+    },
+    {
+     "bullet_id": "g37-b03",
+     "text": "Programmed and troubleshot Allen-Bradley PLCs and HMIs in Studio 5000 using ladder logic."
+    },
+    {
+     "bullet_id": "g37-b04",
+     "text": "Built industrial control panels to UL 508A and NFPA 79 and redlined electrical schematics in EPLAN."
+    },
+    {
+     "bullet_id": "g37-b05",
+     "text": "Installed conduit, cable tray and 480VAC power distribution equipment."
+    },
+    {
+     "bullet_id": "g37-b06",
+     "text": "Commissioned automated conveyor and pneumatic press cells on a production line."
+    },
+    {
+     "bullet_id": "g37-b07",
+     "text": "Wrote work instructions and organized the automation lab using 5S."
+    },
+    {
+     "bullet_id": "g37-b08",
+     "text": "Holds forklift certification and works nights and weekends during critical tests."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g38",
+   "resume_version_id": "g38-v1",
+   "company": "Skyreach Avionics",
+   "title": "Reliability Test Technician",
+   "bullets": [
+    {
+     "bullet_id": "g38-b01",
+     "text": "Ran thermal, humidity, salt fog and vibration tests on airborne RF terminals."
+    },
+    {
+     "bullet_id": "g38-b02",
+     "text": "Processed field returns and traced failures to root cause with design engineers."
+    },
+    {
+     "bullet_id": "g38-b03",
+     "text": "Troubleshot RF and power-supply boards down to component level."
+    },
+    {
+     "bullet_id": "g38-b04",
+     "text": "Improved the returns lab workflow, cutting failure-analysis turnaround from 10 to 4 days."
+    },
+    {
+     "bullet_id": "g38-b05",
+     "text": "Has 4 years of quality and test experience in consumer electronics manufacturing."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g39",
+   "resume_version_id": "g39-v1",
+   "company": "Lumacraft Devices",
+   "title": "Mechanical Engineer",
+   "bullets": [
+    {
+     "bullet_id": "g39-b01",
+     "text": "Designed injection-molded and sheet-metal parts for a desktop fabrication machine from prototype to mass production."
+    },
+    {
+     "bullet_id": "g39-b02",
+     "text": "Ran FEA and thermal simulations to validate enclosures and motion structures."
+    },
+    {
+     "bullet_id": "g39-b03",
+     "text": "Created CAD models and manufacturing drawings with GD&T in SolidWorks."
+    },
+    {
+     "bullet_id": "g39-b04",
+     "text": "Worked with suppliers in Shenzhen on tooling, first articles and yield."
+    },
+    {
+     "bullet_id": "g39-b05",
+     "text": "Built and tested prototypes of motion systems and sensors by hand."
+    },
+    {
+     "bullet_id": "g39-b06",
+     "text": "Wrote Python scripts to analyze test-rig data."
+    },
+    {
+     "bullet_id": "g39-b07",
+     "text": "Has 6 years of product development experience across two full product cycles."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g40",
+   "resume_version_id": "g40-v1",
+   "company": "Tidewave Robotics",
+   "title": "Electrical Engineer",
+   "bullets": [
+    {
+     "bullet_id": "g40-b01",
+     "text": "Designed mixed-signal and power PCBs in Altium for an autonomous underwater vehicle."
+    },
+    {
+     "bullet_id": "g40-b02",
+     "text": "Brought up and debugged boards in the lab with oscilloscopes and logic analyzers."
+    },
+    {
+     "bullet_id": "g40-b03",
+     "text": "Wrote microcontroller firmware to test sensors, motor drivers and CAN interfaces."
+    },
+    {
+     "bullet_id": "g40-b04",
+     "text": "Designed battery power distribution and power budgets for 12-hour missions."
+    },
+    {
+     "bullet_id": "g40-b05",
+     "text": "Integrated sonar, acoustic modem and INS interfaces over Ethernet and RS-485."
+    },
+    {
+     "bullet_id": "g40-b06",
+     "text": "Wrote interface control documents and test procedures for each subsystem."
+    },
+    {
+     "bullet_id": "g40-b07",
+     "text": "Added Wi-Fi and Bluetooth connectivity to a consumer device and took it through FCC certification."
+    },
+    {
+     "bullet_id": "g40-b08",
+     "text": "Holds an MS in Electrical Engineering; 8 years in embedded hardware."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g41",
+   "resume_version_id": "g41-v1",
+   "company": "Kestrel Aerospace",
+   "title": "Flight Test Engineer",
+   "bullets": [
+    {
+     "bullet_id": "g41-b01",
+     "text": "Served as test conductor for 60 developmental UAS flight tests at government ranges."
+    },
+    {
+     "bullet_id": "g41-b02",
+     "text": "Wrote test plans, test cards and safety reviews with program management."
+    },
+    {
+     "bullet_id": "g41-b03",
+     "text": "Collected telemetry and ran first-pass data analysis after each flight."
+    },
+    {
+     "bullet_id": "g41-b04",
+     "text": "Integrated payloads with release equipment and verified MIL-STD interfaces."
+    },
+    {
+     "bullet_id": "g41-b05",
+     "text": "Wrote Python scripts on Linux to parse flight logs."
+    },
+    {
+     "bullet_id": "g41-b06",
+     "text": "Holds an active Secret clearance and a BS in Aerospace Engineering."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g42",
+   "resume_version_id": "g42-v1",
+   "company": "Vantage Systems",
+   "title": "Embedded Security Engineer",
+   "bullets": [
+    {
+     "bullet_id": "g42-b01",
+     "text": "Assessed firmware and embedded Linux devices for vulnerabilities and led remediation with product teams."
+    },
+    {
+     "bullet_id": "g42-b02",
+     "text": "Built secure boot and firmware signing in C and Rust for an IoT gateway."
+    },
+    {
+     "bullet_id": "g42-b03",
+     "text": "Set up a secure SDLC with threat modeling and code scanning for 15 teams."
+    },
+    {
+     "bullet_id": "g42-b04",
+     "text": "Added anti-tamper protections after reverse-engineering competitor hardware."
+    },
+    {
+     "bullet_id": "g42-b05",
+     "text": "Ran incident response for a cloud credential leak."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g43",
+   "resume_version_id": "g43-v1",
+   "company": "Bayline Shipyards",
+   "title": "Master Scheduler",
+   "bullets": [
+    {
+     "bullet_id": "g43-b01",
+     "text": "Built and maintained the resource-loaded integrated master schedule for a 6-vessel shipbuilding program in Primavera P6."
+    },
+    {
+     "bullet_id": "g43-b02",
+     "text": "Led a team of 4 schedulers embedded with engineering, supply chain and production."
+    },
+    {
+     "bullet_id": "g43-b03",
+     "text": "Ran critical path and float analysis and reported milestone slippage to the program manager weekly."
+    },
+    {
+     "bullet_id": "g43-b04",
+     "text": "Tied schedule milestones to contract line items and supported earned value reporting."
+    },
+    {
+     "bullet_id": "g43-b05",
+     "text": "Modeled dock, berth and crane capacity against labor demand to level resources."
+    },
+    {
+     "bullet_id": "g43-b06",
+     "text": "Has 8 years of scheduling experience in marine construction."
+    }
+   ]
+  },
+  {
+   "candidate_id": "g44",
+   "resume_version_id": "g44-v1",
+   "company": "Sunridge Family Health",
+   "title": "Primary Care Physician",
+   "bullets": [
+    {
+     "bullet_id": "g44-b01",
+     "text": "Provided comprehensive outpatient primary care to a panel of 1,400 older adults."
+    },
+    {
+     "bullet_id": "g44-b02",
+     "text": "Led a team-based care model with nurses, health coaches and behavioral health staff."
+    },
+    {
+     "bullet_id": "g44-b03",
+     "text": "Planned care and documented visits in Epic."
+    },
+    {
+     "bullet_id": "g44-b04",
+     "text": "Board certified in Internal Medicine; licensed in Arizona and California."
+    },
+    {
+     "bullet_id": "g44-b05",
+     "text": "Has 5 years of primary care experience after residency."
     }
    ]
   }

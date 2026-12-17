@@ -1,141 +1,216 @@
 {
- "run_at": "2026-12-17T05:34:29+00:00",
+ "run_at": "2026-12-17T06:12:29+00:00",
  "embedder": "hashing-v1-1536",
- "jds_available": 30,
+ "jds_available": 100,
  "jds_missing": [],
  "retrieval": {
   "bm25": {
-   "queries": 113,
-   "precision@3": 0.6179941002949852,
-   "mrr": 0.6593903638151425,
-   "recall@5": 0.7020648967551621
+   "queries": 497,
+   "precision@3": 0.6512407780013414,
+   "mrr": 0.6438024975248315,
+   "recall@5": 0.6941649899396378
   },
   "dense": {
-   "queries": 113,
-   "precision@3": 0.46017699115044247,
-   "mrr": 0.4860935524652339,
-   "recall@5": 0.49557522123893805
+   "queries": 497,
+   "precision@3": 0.36217303822937624,
+   "mrr": 0.3666171632972438,
+   "recall@5": 0.4104627766599598
   },
   "hybrid": {
-   "queries": 113,
-   "precision@3": 0.6061946902654868,
-   "mrr": 0.5818794774546986,
-   "recall@5": 0.6533923303834808
+   "queries": 497,
+   "precision@3": 0.5150905432595574,
+   "mrr": 0.5225216377630864,
+   "recall@5": 0.5818242790073777
   },
   "bm25 [mixed]": {
-   "queries": 38,
-   "precision@3": 0.7105263157894737,
-   "mrr": 0.8026315789473685,
-   "recall@5": 0.8421052631578947
+   "queries": 216,
+   "precision@3": 0.6959876543209877,
+   "mrr": 0.701984126984127,
+   "recall@5": 0.7330246913580247
   },
   "dense [mixed]": {
-   "queries": 38,
-   "precision@3": 0.4868421052631579,
-   "mrr": 0.5572263993316625,
-   "recall@5": 0.5526315789473685
+   "queries": 216,
+   "precision@3": 0.35648148148148145,
+   "mrr": 0.3689153439153439,
+   "recall@5": 0.41203703703703703
   },
   "hybrid [mixed]": {
-   "queries": 38,
-   "precision@3": 0.7368421052631579,
-   "mrr": 0.6785087719298246,
-   "recall@5": 0.8026315789473685
+   "queries": 216,
+   "precision@3": 0.5254629629629629,
+   "mrr": 0.5294826572604351,
+   "recall@5": 0.6134259259259259
   },
   "bm25 [semantic]": {
-   "queries": 39,
-   "precision@3": 0.2948717948717949,
-   "mrr": 0.3128205128205128,
-   "recall@5": 0.3717948717948718
+   "queries": 114,
+   "precision@3": 0.32456140350877194,
+   "mrr": 0.304713171818435,
+   "recall@5": 0.37280701754385964
   },
   "dense [semantic]": {
-   "queries": 39,
-   "precision@3": 0.15384615384615385,
-   "mrr": 0.16524216524216526,
-   "recall@5": 0.19230769230769232
+   "queries": 114,
+   "precision@3": 0.10087719298245613,
+   "mrr": 0.10100598719019771,
+   "recall@5": 0.12280701754385964
   },
   "hybrid [semantic]": {
-   "queries": 39,
-   "precision@3": 0.2692307692307692,
-   "mrr": 0.25347985347985347,
-   "recall@5": 0.2948717948717949
+   "queries": 114,
+   "precision@3": 0.20614035087719298,
+   "mrr": 0.21097187412976887,
+   "recall@5": 0.2631578947368421
   },
   "bm25 [lexical]": {
-   "queries": 36,
-   "precision@3": 0.8703703703703703,
-   "mrr": 0.883641975308642,
-   "recall@5": 0.9120370370370371
+   "queries": 167,
+   "precision@3": 0.8163672654690619,
+   "mrr": 0.8000237619998098,
+   "recall@5": 0.8632734530938123
   },
   "dense [lexical]": {
-   "queries": 36,
-   "precision@3": 0.7638888888888888,
-   "mrr": 0.7585978835978836,
-   "recall@5": 0.7638888888888888
+   "queries": 167,
+   "precision@3": 0.5479041916167665,
+   "mrr": 0.5449600798403194,
+   "recall@5": 0.6047904191616766
   },
   "hybrid [lexical]": {
-   "queries": 36,
-   "precision@3": 0.8333333333333334,
-   "mrr": 0.8356481481481481,
-   "recall@5": 0.8842592592592592
+   "queries": 167,
+   "precision@3": 0.7125748502994012,
+   "mrr": 0.7261928523904572,
+   "recall@5": 0.7584830339321358
   }
  },
  "retrieval_by_sector": {
-  "education": 1.0,
-  "finance": 0.386,
-  "government": 0.25,
-  "healthcare": 0.688,
-  "hospitality": 0.562,
-  "logistics": 0.682,
-  "manufacturing": 0.792,
-  "media": 1.0,
-  "technology": 0.367
+  "education": 0.719,
+  "finance": 0.422,
+  "government": 0.534,
+  "healthcare": 0.471,
+  "hospitality": 0.509,
+  "logistics": 0.598,
+  "manufacturing": 0.565,
+  "media": 0.63,
+  "technology": 0.309
  },
  "retrieval_by_jd": {
   "jd01": 0.333,
   "jd02": 0.0,
   "jd03": 0.125,
   "jd04": 0.0,
-  "jd05": 0.625,
-  "jd06": 0.625,
-  "jd07": 1.0,
+  "jd05": 0.375,
+  "jd06": 0.375,
+  "jd07": 0.75,
   "jd08": 0.25,
   "jd09": 1.0,
-  "jd10": 0.875,
+  "jd10": 0.625,
   "jd11": 0.25,
   "jd12": 0.75,
-  "jd13": 0.625,
-  "jd14": 0.375,
+  "jd13": 0.375,
+  "jd14": 0.0,
   "jd15": 0.25,
   "jd16": 0.625,
-  "jd17": 1.0,
+  "jd17": 0.5,
   "jd18": 1.0,
   "jd19": 0.875,
-  "jd20": 0.75,
+  "jd20": 0.5,
   "jd21": 0.333,
-  "jd22": 0.375,
-  "jd23": 0.75,
-  "jd24": 1.0,
-  "jd25": 1.0,
+  "jd22": 0.25,
+  "jd23": 0.375,
+  "jd24": 0.75,
+  "jd25": 0.833,
   "jd26": 0.875,
   "jd27": 1.0,
   "jd28": 0.5,
   "jd29": 0.167,
-  "jd30": 0.333
+  "jd30": 0.167,
+  "jd31": 0.262,
+  "jd32": 0.643,
+  "jd33": 0.429,
+  "jd34": 0.5,
+  "jd35": 0.812,
+  "jd36": 0.0,
+  "jd37": 0.5,
+  "jd38": 0.4,
+  "jd39": 0.25,
+  "jd40": 0.0,
+  "jd41": 0.7,
+  "jd42": 0.4,
+  "jd43": 0.429,
+  "jd44": 0.0,
+  "jd45": 0.5,
+  "jd46": 0.188,
+  "jd47": 0.25,
+  "jd48": 0.0,
+  "jd49": 0.167,
+  "jd50": 0.625,
+  "jd51": 0.857,
+  "jd52": 0.25,
+  "jd53": 0.0,
+  "jd54": 0.963,
+  "jd55": 0.583,
+  "jd56": 1.0,
+  "jd57": 0.625,
+  "jd58": 0.8,
+  "jd59": 0.583,
+  "jd60": 0.167,
+  "jd61": 0.5,
+  "jd62": 0.375,
+  "jd63": 0.812,
+  "jd64": 0.75,
+  "jd65": 1.0,
+  "jd66": 0.167,
+  "jd67": 0.25,
+  "jd68": 0.2,
+  "jd69": 0.429,
+  "jd70": 0.25,
+  "jd71": 0.833,
+  "jd72": 0.6,
+  "jd73": 0.0,
+  "jd74": 0.7,
+  "jd75": 0.3,
+  "jd76": 0.5,
+  "jd77": 0.857,
+  "jd78": 1.0,
+  "jd79": 0.333,
+  "jd80": 0.625,
+  "jd81": 0.625,
+  "jd82": 0.5,
+  "jd83": 0.333,
+  "jd84": 0.0,
+  "jd85": 0.667,
+  "jd86": 0.25,
+  "jd87": 0.5,
+  "jd88": 0.667,
+  "jd89": 0.667,
+  "jd90": 0.786,
+  "jd91": 0.125,
+  "jd92": 0.6,
+  "jd93": 0.667,
+  "jd94": 0.65,
+  "jd95": 0.571,
+  "jd96": 0.2,
+  "jd97": 0.2,
+  "jd98": 0.5,
+  "jd99": 0.833,
+  "jd100": 1.0
  },
- "gaps_checked": 3,
+ "gaps_checked": 12,
  "career_goals": {
   "by_case": {
    "cg1": {
     "track": "Backend & Distributed Systems",
-    "expected": 10,
-    "predicted": 8,
-    "precision": 0.875,
-    "recall": 0.7,
+    "expected": 20,
+    "predicted": 21,
+    "precision": 0.7619047619047619,
+    "recall": 0.8,
     "missed": [
      "jd01",
      "jd06",
-     "jd13"
+     "jd13",
+     "jd40"
     ],
     "extra": [
-     "jd17"
+     "jd17",
+     "jd88",
+     "jd89",
+     "jd90",
+     "jd91"
     ]
    },
    "cg2": {
@@ -152,33 +227,47 @@
    },
    "cg3": {
     "track": "Program & Technical Leadership",
-    "expected": 2,
-    "predicted": 2,
-    "precision": 1.0,
-    "recall": 1.0,
-    "missed": [],
-    "extra": []
+    "expected": 5,
+    "predicted": 7,
+    "precision": 0.5714285714285714,
+    "recall": 0.8,
+    "missed": [
+     "jd53"
+    ],
+    "extra": [
+     "jd54",
+     "jd64",
+     "jd65"
+    ]
    },
    "cg4": {
     "track": "Supply Chain Operations",
-    "expected": 2,
+    "expected": 5,
     "predicted": 0,
     "precision": 0.0,
     "recall": 0.0,
     "missed": [
      "jd20",
-     "jd28"
+     "jd28",
+     "jd57",
+     "jd58",
+     "jd87"
     ],
     "extra": []
    },
    "cg5": {
     "track": "Corporate Finance",
-    "expected": 0,
-    "predicted": 0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "missed": [],
-    "extra": []
+    "expected": 2,
+    "predicted": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "missed": [
+     "jd63",
+     "jd98"
+    ],
+    "extra": [
+     "jd31"
+    ]
    }
   },
   "track_by_jd": {
@@ -211,14 +300,84 @@
    "jd27": null,
    "jd28": null,
    "jd29": "Program & Technical Leadership",
-   "jd30": "Program & Technical Leadership"
+   "jd30": "Program & Technical Leadership",
+   "jd31": "Corporate Finance",
+   "jd32": null,
+   "jd33": null,
+   "jd34": null,
+   "jd35": null,
+   "jd36": null,
+   "jd37": null,
+   "jd38": "Backend & Distributed Systems",
+   "jd39": "Backend & Distributed Systems",
+   "jd40": null,
+   "jd41": null,
+   "jd42": null,
+   "jd43": "Backend & Distributed Systems",
+   "jd44": "Backend & Distributed Systems",
+   "jd45": "Backend & Distributed Systems",
+   "jd46": "Backend & Distributed Systems",
+   "jd47": "Backend & Distributed Systems",
+   "jd48": "Backend & Distributed Systems",
+   "jd49": "Program & Technical Leadership",
+   "jd50": null,
+   "jd51": null,
+   "jd52": "Backend & Distributed Systems",
+   "jd53": null,
+   "jd54": "Program & Technical Leadership",
+   "jd55": null,
+   "jd56": null,
+   "jd57": null,
+   "jd58": null,
+   "jd59": null,
+   "jd60": null,
+   "jd61": null,
+   "jd62": null,
+   "jd63": null,
+   "jd64": "Program & Technical Leadership",
+   "jd65": "Program & Technical Leadership",
+   "jd66": null,
+   "jd67": null,
+   "jd68": null,
+   "jd69": null,
+   "jd70": null,
+   "jd71": null,
+   "jd72": null,
+   "jd73": null,
+   "jd74": null,
+   "jd75": null,
+   "jd76": null,
+   "jd77": null,
+   "jd78": null,
+   "jd79": null,
+   "jd80": null,
+   "jd81": null,
+   "jd82": null,
+   "jd83": null,
+   "jd84": null,
+   "jd85": null,
+   "jd86": null,
+   "jd87": null,
+   "jd88": "Backend & Distributed Systems",
+   "jd89": "Backend & Distributed Systems",
+   "jd90": "Backend & Distributed Systems",
+   "jd91": "Backend & Distributed Systems",
+   "jd92": null,
+   "jd93": null,
+   "jd94": null,
+   "jd95": null,
+   "jd96": "Program & Technical Leadership",
+   "jd97": null,
+   "jd98": null,
+   "jd99": null,
+   "jd100": null
   }
  },
  "excludes": {
-  "text_checks": 14,
+  "text_checks": 25,
   "text_failures": 0,
-  "known_gaps": 1,
-  "leak_cases_before_guard": 3,
+  "known_gaps": 2,
+  "leak_cases_before_guard": 5,
   "leak_cases_after_guard": 0,
   "rows": [
    {
@@ -348,6 +507,109 @@
    },
    {
     "case_id": "x06",
+    "expect": [],
+    "got": [],
+    "ok": true,
+    "known_gap": null
+   },
+   {
+    "case_id": "x07",
+    "expect": [
+     "Anti-money laundering"
+    ],
+    "got": [
+     "Anti-money laundering"
+    ],
+    "ok": true,
+    "known_gap": null
+   },
+   {
+    "case_id": "x07",
+    "expect": [
+     "Anti-money laundering"
+    ],
+    "got": [
+     "Anti-money laundering"
+    ],
+    "ok": true,
+    "known_gap": null
+   },
+   {
+    "case_id": "x07",
+    "expect": [],
+    "got": [],
+    "ok": true,
+    "known_gap": null
+   },
+   {
+    "case_id": "x08",
+    "expect": [
+     "PLC programming"
+    ],
+    "got": [
+     "PLC programming"
+    ],
+    "ok": true,
+    "known_gap": null
+   },
+   {
+    "case_id": "x08",
+    "expect": [
+     "PLC programming"
+    ],
+    "got": [
+     "PLC programming"
+    ],
+    "ok": true,
+    "known_gap": null
+   },
+   {
+    "case_id": "x08",
+    "expect": [],
+    "got": [],
+    "ok": true,
+    "known_gap": null
+   },
+   {
+    "case_id": "x09",
+    "expect": [
+     "Altium"
+    ],
+    "got": [
+     "Altium"
+    ],
+    "ok": true,
+    "known_gap": null
+   },
+   {
+    "case_id": "x09",
+    "expect": [],
+    "got": [],
+    "ok": true,
+    "known_gap": null
+   },
+   {
+    "case_id": "x10",
+    "expect": [
+     "Customer service"
+    ],
+    "got": [
+     "Customer service"
+    ],
+    "ok": true,
+    "known_gap": null
+   },
+   {
+    "case_id": "x10",
+    "expect": [
+     "Customer service"
+    ],
+    "got": [],
+    "ok": false,
+    "known_gap": "term matching is English-only; a French resume line is not flagged"
+   },
+   {
+    "case_id": "x10",
     "expect": [],
     "got": [],
     "ok": true,

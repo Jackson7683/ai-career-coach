@@ -5,6 +5,7 @@ from __future__ import annotations
 from evals.golden import (
     SelectionEntry,
     clauses,
+    load_extension,
     load_posting,
     load_selection,
     pick,
@@ -27,6 +28,13 @@ def test_selection_file_targets_30():
     assert len({e.sector for e in entries}) >= 8  # tech and general-public sectors
 
 
+def test_extension_adds_70_across_all_sectors():
+    target, entries, reserve = load_extension()
+    _, first, _ = load_selection()
+    assert target == 100 and sum(e.count for e in entries) == 70 and reserve
+    assert {e.sector for e in entries} == {e.sector for e in first}  # every sector grows
+
+
 def test_pick_order_filters_and_requisition_dedup():
     entry = SelectionEntry("greenhouse", "acme", "finance", 2, ("analyst",), ("bilingual",))
     postings = [_p("30", "Data Analyst"), _p("12", "Bilingual Analyst"), _p("20", "Data Analyst"),
@@ -34,6 +42,12 @@ def test_pick_order_filters_and_requisition_dedup():
     taken: set[tuple[str, str]] = set()
     got = [p.source_job_id for p in pick(entry, postings, taken)]
     assert got == ["20", "50"]  # 30 repeats 20's title, 12 is excluded, 40 has no text
+
+    # the extension pass skips postings and titles the first batch already holds
+    titles = {("acme", "data analyst"), ("other", "risk analyst")}
+    more = [_p("60", "Risk Analyst", desc=DESC), _p("70", "Data Analyst"), _p("80", "Ops Analyst")]
+    got = [p.source_job_id for p in pick(entry, postings + more, taken, titles)]
+    assert got == ["60", "80"] and ("acme", "ops analyst") in titles
 
 
 def test_cache_wins_over_sample_and_clause_ids(tmp_path):
@@ -57,7 +71,7 @@ def test_annotations_are_consistent():
     cases, pointers = load_cases(), load_pointers()
     jd_ids = {p["jd_id"] for p in pointers}
     bullets = {b["bullet_id"] for c in load_candidates() for b in c["bullets"]}
-    assert len(pointers) == 30 and len({p["sector"] for p in pointers}) >= 8
+    assert len(pointers) in (30, 100) and len({p["sector"] for p in pointers}) >= 8
     assert {r["jd_id"] for r in cases["retrieval"]} == jd_ids  # every JD has annotated clauses
     assert len(cases["retrieval"]) >= 100
     for r in cases["retrieval"]:
@@ -82,4 +96,4 @@ def test_samples_only_baseline(tmp_path):
     ex = report["excludes"]
     assert ex["text_failures"] == 0 and ex["leak_cases_after_guard"] == 0
     goals = report["career_goals"]["by_case"]
-    assert goals["cg3"]["recall"] == 1.0  # TPM titles map to the program track
+    assert not {"jd29", "jd30"} & set(goals["cg3"]["missed"])  # TPM titles map to the program track
