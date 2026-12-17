@@ -48,7 +48,7 @@
   - Load Jie's verified `Experience`/`ResumeBullet`s and encode hard `EXCLUDES` edges (e.g., `PostgreSQL`, `FIX protocol`, `Solidity`) + abstract `:CareerGoal` (`goal_mode`, `[:SEEKS_DRIVER]`, universal weights). Keep the inferred behavioral preference buffer separate from verified `Graph 3` facts.
   - **AC**: Query blocks all `EXCLUDES` skills 100% and isolates inferred signals from verified bullets.
 
-- [ ] **P2-4** | **Build `mcp-resume-parser` & `mcp-ats-scorer`** (`P1`, `5 pts`, Owner: `Claude Code`, Deps: `P2-1, P2-3`)
+- [~] **P2-4** | **Build `mcp-resume-parser` & `mcp-ats-scorer`** (`P1`, `5 pts`, Owner: `Claude Code`, Deps: `P2-1, P2-3`)
   - Create MCP servers to parse PDF/DOCX resumes into structured `Experience`/`Bullet` JSON and score ATS keyword coverage + section alignment.
   - **AC**: Outputs deterministic ATS + Skill-Graph match scores.
 
@@ -59,3 +59,10 @@
 - [ ] **P2-6** | **Assemble 30-Case Golden Dataset & Baseline Eval** (`P1`, `3 pts`, Owner: `Jie + Gemini`, Deps: `P1-6, P2-3`)
   - Curate `evals/golden_dataset/prod_cases.json` with 30 real JDs (including general-public non-tech roles), abstract `CareerGoal` test cases, verified bullet mappings, and adversarial `EXCLUDES` checks; run initial retrieval precision baseline.
   - **AC**: Dataset committed and baseline logged.
+
+## Tech Debt
+
+- [ ] **TD-1** | **Resume parser needs revisits** (`P2`, `2 pts`, Owner: `Claude Code + Jie`, Deps: `P2-4`)
+  - `mcp-resume-parser` is rule-based and has only been tuned against a handful of layouts (two fixtures plus one real resume, tested 2026-12-17). Expect to re-tune it as more real resumes come in. Issues found and fixed in P2-4: "Till date" end dates not read as current; a wrapped bullet's last line taken as the next job's company; date-first job headers with a right-aligned location; "Client:" sub-headers under staffing/consulting employers split into fake jobs; labelled skill lists inside the summary ("Technologies: ...") and certifications under an "ADDITIONAL" heading missed; education entries without "University" in the name merged; parsed skill names not matching the graph taxonomy (now aliased).
+  - Still open: a division or team glued to the location on right-aligned header lines stays in `location` (e.g. "Markets New York, NY"); year-only ranges guess January / December; `confidence` stayed high while the layout was misread, so it needs checks that catch these cases; the resume skill vocabulary (`skills_seed.json`) and the Neo4j taxonomy are still two lists; no LLM fallback for unreadable layouts yet.
+  - **AC**: A set of at least 10 varied, anonymized resume layouts (tech and non-tech, PDF and DOCX) parses with correct roles, companies and dates, and `confidence` drops when it doesn't.

@@ -3,7 +3,22 @@ name = "mcp-ats-scorer"
 version = "0.1.0"
 description = "MCP server: ATS keyword coverage and section alignment scorer."
 requires-python = ">=3.13"
-dependencies = []
+# api provides the Neo4j Skill-Graph queries (skill_coverage, EXCLUDES) for the graph score
+dependencies = [
+    "api",
+    "mcp>=2.3",
+    "mcp-resume-parser",
+    "pipelines",
+    "pydantic>=2.11",
+]
+
+[tool.uv.sources]
+api = { workspace = true }
+mcp-resume-parser = { workspace = true }
+pipelines = { workspace = true }
+
+[project.scripts]
+mcp-ats-scorer = "ats_scorer.server:main"
 
 [build-system]
 requires = ["hatchling"]

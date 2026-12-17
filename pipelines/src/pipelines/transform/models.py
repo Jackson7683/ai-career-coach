@@ -15,6 +15,7 @@ class JobSource(StrEnum):
     USAJOBS = "usajobs"
     MANUAL_URL = "manual_url"
     MANUAL_PDF = "manual_pdf"
+    MANUAL_TEXT = "manual_text"  # pasted JD text (P2-4 ATS scoring)
 
 
 class WorkplaceType(StrEnum):

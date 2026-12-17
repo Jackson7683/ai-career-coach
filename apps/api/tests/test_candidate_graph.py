@@ -202,7 +202,7 @@ def _count(driver, query: str, **params) -> int:
 
 def test_seed_matches_p2_2_footprint(graph):
     counts = seed_counts(graph)
-    assert counts.as_dict() == {"categories": 10, "canonical_skills": 85, "aliases": 45, "certifications": 16,
+    assert counts.as_dict() == {"categories": 10, "canonical_skills": 85, "aliases": 52, "certifications": 16,
                                 "drivers": 8, "tracks": 5, "archetypes": 18, "transfers": 55}
     apply_seed(graph)  # idempotent
     assert seed_counts(graph) == counts

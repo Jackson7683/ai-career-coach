@@ -1,0 +1,32 @@
+ALEX RIVERA
+Brooklyn, NY | alex.rivera@example.com | (555) 010-0199 | linkedin.com/in/alex-rivera-example
+
+SUMMARY
+Backend engineer with 9 years building low-latency trading and healthcare data systems.
+
+PROFESSIONAL EXPERIENCE
+Northwind Capital | New York, NY
+VP Engineering                                    Jan 2020 – Present
+• Built a low-latency order routing engine in Java handling 40k messages per second at p99
+  under 2 ms across three exchanges.
+• Introduced Kafka event streams between trading and risk services, replacing nightly
+  file drops and cutting reconciliation time by 70%.
+• Mentored 6 engineers and ran the on-call rotation.
+
+Senior Software Engineer, Contoso Health — Boston, MA    Mar 2016 - Dec 2019
+- Led a team of four engineers delivering Python services for claims intake under HIPAA controls.
+- Migrated 300 stored procedures to a Redshift warehouse, reducing batch time by 60%.
+- Responsible for code reviews
+
+Software Engineer at Fabrikam Logistics    06/2013 – 02/2016
+- Built route optimization services in Go for a fleet of 1,200 trucks.
+
+EDUCATION
+B.S. Computer Science, State University of New York — 2013
+
+SKILLS
+Languages: Java, Python, Go, SQL
+Data: Kafka, Redshift, Sybase | Docker, Kubernetes
+
+CERTIFICATIONS
+AWS Solutions Architect – Associate (2021)

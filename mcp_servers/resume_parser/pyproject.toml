@@ -3,7 +3,19 @@ name = "mcp-resume-parser"
 version = "0.1.0"
 description = "MCP server: deterministic PDF/DOCX resume parser."
 requires-python = ">=3.13"
-dependencies = []
+# DOCX is read with the standard library (zipfile + ElementTree), so no lxml.
+dependencies = [
+    "mcp>=2.3",
+    "pipelines",
+    "pydantic>=2.11",
+    "pypdf>=6.0",
+]
+
+[tool.uv.sources]
+pipelines = { workspace = true }
+
+[project.scripts]
+mcp-resume-parser = "resume_parser.server:main"
 
 [build-system]
 requires = ["hatchling"]
