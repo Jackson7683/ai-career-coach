@@ -48,7 +48,7 @@
   - Load Jie's verified `Experience`/`ResumeBullet`s and encode hard `EXCLUDES` edges (e.g., `PostgreSQL`, `FIX protocol`, `Solidity`) + abstract `:CareerGoal` (`goal_mode`, `[:SEEKS_DRIVER]`, universal weights). Keep the inferred behavioral preference buffer separate from verified `Graph 3` facts.
   - **AC**: Query blocks all `EXCLUDES` skills 100% and isolates inferred signals from verified bullets.
 
-- [~] **P2-4** | **Build `mcp-resume-parser` & `mcp-ats-scorer`** (`P1`, `5 pts`, Owner: `Claude Code`, Deps: `P2-1, P2-3`)
+- [x] **P2-4** | **Build `mcp-resume-parser` & `mcp-ats-scorer`** (`P1`, `5 pts`, Owner: `Claude Code`, Deps: `P2-1, P2-3`)
   - Create MCP servers to parse PDF/DOCX resumes into structured `Experience`/`Bullet` JSON and score ATS keyword coverage + section alignment.
   - **AC**: Outputs deterministic ATS + Skill-Graph match scores.
 
