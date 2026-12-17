@@ -2,7 +2,15 @@
 
 from __future__ import annotations
 
-from evals.golden import SelectionEntry, clauses, load_posting, load_selection, pick, pointer, save_posting
+from evals.golden import (
+    SelectionEntry,
+    clauses,
+    load_posting,
+    load_selection,
+    pick,
+    pointer,
+    save_posting,
+)
 from pipelines.transform import JobPosting, JobSource
 
 DESC = "About us\nWe make things.\nRequirements\n- 3+ years of SQL reporting\n- Excellent written communication\n"
